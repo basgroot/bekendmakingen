@@ -80,7 +80,7 @@ The raw JSON record is nested under `recordData.gzd.originalData`:
 
 ## `municipalities.json`
 
-Located at the repository root. Contains **342 municipalities** (matching the CBS count for 1 January 2026).
+Located at the repository root. Contains **341 municipalities** (matching the CBS count for 1 January 2027).
 
 ### Structure
 
@@ -122,11 +122,13 @@ Located at the repository root. Contains **342 municipalities** (matching the CB
 The municipality list is validated against the CBS (Centraal Bureau voor de Statistiek) annual classifications:
 
 - **Baseline**: https://www.cbs.nl/nl-nl/onze-diensten/methoden/classificaties/overig/gemeentelijke-indelingen-per-jaar/indeling-per-jaar/gemeentelijke-indeling-op-1-januari-2017
-- **Current (2026)**: https://www.cbs.nl/nl-nl/onze-diensten/methoden/classificaties/overig/gemeentelijke-indelingen-per-jaar/indeling-per-jaar/gemeentelijke-indeling-op-1-januari-2026 — 342 municipalities, unchanged from 2025.
+- **Current (2027)**: https://www.cbs.nl/nl-nl/onze-diensten/methoden/classificaties/overig/gemeentelijke-indelingen-per-jaar/indeling-per-jaar/gemeentelijke-indeling-op-1-januari-2027 — 341 municipalities: Wijdemeren merged into Hilversum (2026 and 2025: 342).
 - Excel download: `Gemeenten alfabetisch {year}.xlsx` linked on each CBS page.
 - URL pattern: `.../gemeentelijke-indeling-op-1-januari-{year}` — replace `{year}` for other years.
 
 **When a municipality reorganisation occurs**: add the new municipality with an `origin` field listing predecessor names and the year of merger. Pre-2017 mergers are included if the municipality still exists today.
+
+The history of the predecessors lives in the files of the new municipality: there are no separate files for a dissolved municipality (no `weesp-*`, no `wijdemeren-*`). So after a merger, delete the predecessor's `history/` files and refetch the new municipality with `--full` for every year before the merger. Without `--full` the resume logic (`find_resume`) starts at the last publication already on disk for the new municipality, and the predecessors miss everything before that date. When a predecessor was itself formed by an earlier merger, keep that merger's names in the new `origin` list as well, so they remain searchable in the municipality combobox.
 
 ---
 
