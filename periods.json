@@ -30,6 +30,10 @@
             "description": "Met alle recente bekendmakingen (zo'n 6 weken)."
         },
         {
+            "key": "2026-11",
+            "val": "November 2026"
+        },
+        {
             "key": "2026-10",
             "val": "Oktober 2026"
         },
