@@ -1416,11 +1416,13 @@ window.initMap = async function initMap() {
      * @param {!object} publication Publication object.
      * @param {string} periodToShow Selected period.
      * @param {!object} position Coordinate.
-     * @param {!object} bounds Visible map.
+     * @param {?object|undefined} bounds Visible map. Undefined until the map is drawn for the first time.
      * @returns {void}
      */
     function prepareToAddMarker(publication, periodToShow, position, bounds) {
-        if (bounds.contains(position)) {
+        // Publications can arrive before the first "idle" of the map, when getBounds() is still undefined.
+        // Those are delayed as well: the idle handler adds them once the map is drawn.
+        if (bounds && bounds.contains(position)) {
             addMarker(publication, periodToShow, position);
         } else {
             appState.delayedMarkersArray.push({
