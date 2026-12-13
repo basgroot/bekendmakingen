@@ -74,8 +74,35 @@ window.initMap = async function initMap() {
     const MAX_MARKERS_PER_PUBLICATION = 100; // Upper bound on top of the spacing, for a trench of several kilometers.
     const MARKER_MERGE_SIZE_METERS = 50; // An area whose diagonal is shorter than this gets one marker in its middle: a marker icon is 35 pixels wide, which covers about 50 meters at the default zoom level of 16, so separate markers would only stack.
 
+    let originToMunicipalityCache = null;
+
+    /**
+     * Reverse lookup of the origin lists: former municipality name → municipality it merged into.
+     * Origins that are themselves a current municipality are left out (Amsterdam stays Amsterdam).
+     * A former municipality that was split over several municipalities maps to the last one in the list.
+     * Built once, after municipalities.json is loaded.
+     * @returns {!{[key: string]: string}} Former municipality name → current municipality key.
+     */
+    function getOriginToMunicipality() {
+        if (originToMunicipalityCache === null) {
+            originToMunicipalityCache = {};
+            Object.keys(appState.municipalities).forEach(function (municipalityName) {
+                const data = appState.municipalities[municipalityName];
+                if (data.origin && Array.isArray(data.origin.municipalities)) {
+                    data.origin.municipalities.forEach(function (originName) {
+                        if (appState.municipalities[originName] === undefined) {
+                            originToMunicipalityCache[originName] = municipalityName;
+                        }
+                    });
+                }
+            });
+        }
+        return originToMunicipalityCache;
+    }
+
     /**
      * Find the municipality by name, case insensitive. This must match: ?in=beverwijk
+     * A former municipality resolves to the municipality it merged into: ?in=Weesp → Amsterdam.
      * @param {string} municipalityName Municipality name from the URL query parameter.
      * @returns {string|boolean} Municipality key or false if not found.
      */
@@ -90,6 +117,14 @@ window.initMap = async function initMap() {
                 foundMunicipality = municipalityKey;
             }
         });
+        if (foundMunicipality === false) {
+            const originToMunicipality = getOriginToMunicipality();
+            Object.keys(originToMunicipality).forEach(function (originName) {
+                if (originName.toLowerCase() === municipalityToFind) {
+                    foundMunicipality = originToMunicipality[originName];
+                }
+            });
+        }
         return foundMunicipality;
     }
 
@@ -883,19 +918,7 @@ window.initMap = async function initMap() {
         const combobox = document.createElement("input");
         const datalist = document.createElement("datalist");
         const municipalityNames = Object.keys(appState.municipalities);
-        // Build a reverse lookup: origin municipality name → merged municipality name
-        const originToMunicipality = {};
-        municipalityNames.forEach(function (municipalityName) {
-            const data = appState.municipalities[municipalityName];
-            if (data.origin && Array.isArray(data.origin.municipalities)) {
-                data.origin.municipalities.forEach(function (originName) {
-                    // Only add origins that are not themselves a current municipality
-                    if (appState.municipalities[originName] === undefined) {
-                        originToMunicipality[originName] = municipalityName;
-                    }
-                });
-            }
-        });
+        const originToMunicipality = getOriginToMunicipality();
         const datalistId = "idDlMunicipality";
         combobox.id = "idCbxMunicipality";
         combobox.title = "Gemeente selecteren";
