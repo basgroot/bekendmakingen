@@ -279,6 +279,8 @@ Two invariants make that safe:
 
 `appState.activeMarkerRuns` counts the runs in flight and `appState.isMoreDataExpected` holds the last caller's `isMoreDataAvailable`. Only the last run to finish hides the loading indicator, sets `isFullyLoaded` and calls `tryOpenPublicationFromUrl` (`finishMarkerRun`). Without that counter the live response — which typically finishes in milliseconds — cleared the loading indicator while the history chunks were still placing markers. A stale run only decrements the counter; it must not clear the indicator of the view that replaced it.
 
+`map.getBounds()` is `undefined` until the first `idle` of the map. Publications can arrive before that: in a background tab, a hidden browser pane, from `file://` or from the browser cache. `prepareToAddMarker` treats missing bounds as "not in view" and moves them to `delayedMarkersArray`; the `idle` handler adds them once the map is drawn. Calling `bounds.contains()` without that check threw once per publication and dropped it.
+
 ### Effect
 
 Measured over `history/2026-07` + `2026-08`, 76.430 publications in all 342 municipalities: **699.351 → 294.302 markers (42%)**. Amsterdam over a six week window: 40.843 → 15.206. The worst extent loss of any single publication is 37 m. Computing the reduction costs about 24 ms for Amsterdam, spread over the chunks.
@@ -341,11 +343,13 @@ The extracted date is the deadline; 6 weeks (42 days) are subtracted to derive t
 
 | Parameter  | Values                              | Effect                                              |
 | ---------- | ----------------------------------- | --------------------------------------------------- |
-| `?in=`     | gemeente name                       | Pre-selects a municipality                          |
+| `?in=`     | gemeente name                       | Pre-selects a municipality (see below)              |
 | `?period=` | `3d`, `7d`, `14d`, `all`, `YYYY-MM` | Pre-selects a time period                           |
 | `?zoom=`   | number                              | Sets map zoom level                                 |
 | `?center=` | `lat,lng`                           | Sets map centre                                     |
 | `?pub=`    | licence ID (e.g. `gmb-2023-56454`)  | Opens the info window for that publication directly |
+
+`?in=` is matched case insensitive (`getMunicipalityFromUrl`). A former municipality from an `origin` list resolves to the municipality it merged into, and the URL is rewritten to the current name: `?in=Weesp` → `?in=Amsterdam`. The combobox uses the same lookup (`getOriginToMunicipality`). A former municipality that was split over several successors (Boarnsterhim) resolves to the last one in `municipalities.json`.
 
 ---
 
@@ -354,6 +358,23 @@ The extracted date is the deadline; 6 weeks (42 days) are subtracted to derive t
 Raw location data from the SRU API sometimes uses **RD New** (Rijksdriehoekstelsel, EPSG:28992). `map.js` contains a conversion function to transform RD coordinates to WGS84 (lat/lng) for Google Maps.
 
 History files always store coordinates in WGS84 (`"lat lng"` string format).
+
+---
+
+## Local testing
+
+The Google Maps API key in `index.html` is restricted by referrer. Besides the production sites (`bouwmelding.nl`, `basgroot.github.io`, `web.archive.org`) it allows exactly these local addresses:
+
+- `http://127.0.0.1:8765/*`: the static server from `.claude/launch.json` (`python -m http.server 8765 --bind 127.0.0.1`). Start it with `preview_start` and the name `bekendmakingen`.
+- `index.html` opened as a file from `C:/repos/bekendmakingen/`.
+
+Any other address fails with `RefererNotAllowedMapError` and the map stays blank: `http://localhost:8765` is a different referrer, so is another port, and so is a checkout in another folder. The data still loads, because `getData` reads `periods.json`, `municipalities.json` and `history/` from the CDN (`cdnHost`, the `main` branch), not from the local files. Only `map.min.js` and `map.min.css` come from the working tree, so run `npm run build` before testing a change to `map.js` (the pre-commit hook does it as well).
+
+Useful checks in the browser console:
+
+- `document.querySelectorAll("gmp-advanced-marker").length` counts the markers on the map.
+- `Remaining items to add to the map: N` (logged by the `idle` handler) is the number of delayed markers outside the view; it drops while panning.
+- To reproduce a race with the first `idle`, load the page while the browser pane or tab is hidden, then show it. Markers must appear and `Remaining items` must be above zero.
 
 ---
 
