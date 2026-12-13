@@ -38,7 +38,7 @@ Thank you for your interest in contributing! This project displays Dutch governm
    npx serve .
    ```
 
-   > **Note:** The Google Maps API key in `index.html` is domain-restricted. The map may not load on `localhost` unless you substitute your own unrestricted key for local development. Do not commit your personal API key.
+   > **Note:** The Google Maps API key in `index.html` is domain-restricted. Locally it only allows `http://127.0.0.1:8765` (`python -m http.server 8765 --bind 127.0.0.1`), not `localhost` or another port. Anywhere else the map does not load unless you substitute your own key for local development. Do not commit your personal API key.
 
 ## Development Workflow
 
