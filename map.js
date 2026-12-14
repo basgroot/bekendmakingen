@@ -34,6 +34,9 @@ window.initMap = async function initMap() {
         // Index of the keys of publicationsArray (see getPublicationKey), to
         // skip duplicates when the live request overlaps the history files:
         "loadedUrlDocs": new Set(),
+        // Day (in ms since 1970) that the zIndex of the markers of the current
+        // view counts from. Set by the first marker, reset by setPublications:
+        "zIndexOriginTime": null,
         // Index of the coordinates already taken by a marker, either placed or
         // queued in delayedMarkersArray. Mirrors those two arrays exactly, so
         // findUniquePosition does not have to scan them:
@@ -396,6 +399,38 @@ window.initMap = async function initMap() {
             return xmlDoc.querySelectorAll("al,kop");
         }
         return [];
+    }
+
+    /**
+     * Determine the zIndex of a marker, so newer publications are drawn on top
+     * of older ones, regardless of when their marker happens to be added
+     * (delayed off-screen markers, live data arriving after the history files).
+     *
+     * The date has no time component, so publications of the same day are
+     * ordered by their publication number (gmb-2026-581073 → 581073), which
+     * is handed out in sequence. The number is not usable across days: numbers
+     * reserved earlier are regularly published days later.
+     *
+     * Day × 1,000,000 + number does not fit the 32-bit zIndex when counted
+     * from 1970, so the days are counted from the first marker of the current
+     * view. A view spans a month or a few weeks; 32 bits allow ±5 years.
+     * @param {!object} publication Publication to draw.
+     * @returns {number} zIndex.
+     */
+    function getMarkerZIndex(publication) {
+        const msPerDay = 24 * 60 * 60 * 1000;
+        const licenseId = getLicenseIdFromUrl(publication.urlDoc);
+        const number = licenseId === false ? 0 : Number.parseInt(licenseId.split("-").pop(), 10) || 0;
+        const time = publication.date.getTime();
+        if (!Number.isFinite(time)) {
+            // Invalid date: must not become the origin, or every marker of the view gets NaN.
+            return 0;
+        }
+        if (appState.zIndexOriginTime === null) {
+            appState.zIndexOriginTime = time;
+        }
+        const day = Math.round((time - appState.zIndexOriginTime) / msPerDay);
+        return day * 1000000 + Math.min(number, 999999);
     }
 
     /**
@@ -1311,12 +1346,7 @@ window.initMap = async function initMap() {
         // https://developers.google.com/maps/documentation/javascript/reference/advanced-markers#AdvancedMarkerElementOptions
         const age = getDaysPassed(publication.date);
         const iconName = getIconName(publication.title, publication.type);
-        // Use the publication's modification date (in Unix seconds) as zIndex so
-        // that newer markers are always on top of older ones, regardless of when
-        // they happen to be added (e.g. delayed off-screen markers added later
-        // via the "idle" handler, or historical data appended after live data).
-        // Unix seconds (~1.77e9 in 2026) fit comfortably within 32-bit int range.
-        const markerZIndex = Math.floor(publication.date.getTime() / 1000);
+        const markerZIndex = getMarkerZIndex(publication);
         const marker = new AdvancedMarkerElement({
             "map": isMarkerVisible(age, periodToShow) ? appState.map : null,
             "gmpClickable": true,
@@ -2154,6 +2184,7 @@ window.initMap = async function initMap() {
     function setPublications(publications) {
         appState.publicationsArray = publications;
         appState.loadedUrlDocs = new Set();
+        appState.zIndexOriginTime = null;
         publications.forEach(function (publication) {
             appState.loadedUrlDocs.add(getPublicationKey(publication));
         });
