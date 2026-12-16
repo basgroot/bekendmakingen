@@ -259,5 +259,34 @@ class SruFetchTests(unittest.TestCase):
             self.assertIn("gmb-broken", output.getvalue())
 
 
+class BuildSourcesTests(unittest.TestCase):
+    """Which names are queried, and whether partially or exactly."""
+
+    def test_without_creators_every_name_is_a_partial_match(self):
+        self.assertEqual(
+            fetch_history.build_sources(["Amsterdam", "Weesp"], "Amsterdam", None),
+            [("Amsterdam", "Amsterdam"), ("Weesp", "Weesp")],
+        )
+
+    def test_creators_replace_the_own_name(self):
+        creators = ["Bergen (L)", "Bergen (Li)"]
+        self.assertEqual(fetch_history.build_sources(["Bergen"], "Bergen", creators), [("Bergen", creators)])
+
+    def test_origin_names_in_creators_are_covered_by_one_exact_query(self):
+        names = ["'s-Graveland", "Hilversum", "Loosdrecht", "Nederhorst den Berg", "Wijdemeren"]
+        creators = ["Hilversum", "Wijdemeren", "Loosdrecht"]
+        self.assertEqual(
+            fetch_history.build_sources(names, "Hilversum", creators),
+            [("'s-Graveland", "'s-Graveland"), ("Hilversum", creators), ("Nederhorst den Berg", "Nederhorst den Berg")],
+        )
+
+    def test_exact_query_is_kept_when_the_own_name_is_not_a_predecessor(self):
+        creators = ["Nieuw", "Oud"]
+        self.assertEqual(
+            fetch_history.build_sources(["Oud", "Ander"], "Nieuw", creators),
+            [("Nieuw", creators), ("Ander", "Ander")],
+        )
+
+
 if __name__ == "__main__":
     unittest.main()
