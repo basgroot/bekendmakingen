@@ -1,7 +1,9 @@
-# Deletes workflow runs older than 14 days, so the Actions tab and the storage
-# of their logs and artifacts do not keep growing.
+# Deletes workflow runs and deployments older than 14 days, so the Actions tab,
+# the Deployments list and the storage of logs and artifacts do not keep growing.
+# The newest deployment of each environment is always kept.
 # Runs every three days, three hours after history.yml.
 # Docs: https://cli.github.com/manual/gh_run_delete
+#       https://docs.github.com/rest/deployments/deployments#delete-a-deployment
 name: Cleanup old workflow runs
 
 on:
@@ -16,6 +18,7 @@ jobs:
     timeout-minutes: 30
     permissions:
       actions: write # required to list and delete workflow runs
+      deployments: write # required to deactivate and delete deployments
 
     steps:
       - name: Delete old workflow runs
@@ -34,4 +37,26 @@ jobs:
             [ -z "$id" ] && continue
             echo "Deleting run: $id"
             gh run delete "$id" --repo "$REPO"
+          done
+
+      - name: Delete old deployments
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          cutoff=$(date -u -d '14 days ago' +%s)
+
+          # Read the full list first (newest first), so deleting does not shift pages.
+          gh api --paginate "repos/$REPO/deployments?per_page=100" \
+            --jq '.[] | [.id, .environment, (.created_at | fromdateiso8601)] | @tsv' > deployments.tsv
+
+          # Skip the newest deployment of each environment, then keep the old ones.
+          awk -F'\t' -v cutoff="$cutoff" 'seen[$2]++ && $3 < cutoff { print $1 }' deployments.tsv |
+          while read -r id; do
+            [ -z "$id" ] && continue
+            echo "Deleting deployment: $id"
+            # A deployment must be inactive before it can be deleted.
+            gh api -X POST "repos/$REPO/deployments/$id/statuses" -f state=inactive --silent &&
+              gh api -X DELETE "repos/$REPO/deployments/$id" --silent ||
+              echo "::warning::Could not delete deployment $id"
           done
