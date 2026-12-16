@@ -1230,6 +1230,7 @@
     "Hilversum": {
         "code": "GM0402",
         "url": "https://www.hilversum.nl",
+        "creators": ["Hilversum", "Wijdemeren"],
         "center": {
             "lat": 52.22497,
             "lng": 5.17315
