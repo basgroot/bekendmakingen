@@ -259,6 +259,33 @@ class SruFetchTests(unittest.TestCase):
             self.assertIn("gmb-broken", output.getvalue())
 
 
+class GetNamesTests(unittest.TestCase):
+    """Which names are queried in which year around a merger."""
+
+    DATA = {"origin": {"year": 2022, "municipalities": ["Amsterdam", "Weesp"]}}
+
+    def test_without_origin_only_the_own_name(self):
+        self.assertEqual(fetch_history.get_names({}, "Utrecht", 2026), ["Utrecht"])
+
+    def test_before_the_transition_only_the_predecessors(self):
+        self.assertEqual(fetch_history.get_names(self.DATA, "Amsterdam", 2020), ["Amsterdam", "Weesp"])
+
+    def test_within_the_transition_predecessors_and_own_name(self):
+        for year in (2021, 2022, 2023):
+            self.assertEqual(fetch_history.get_names(self.DATA, "Amsterdam", year), ["Amsterdam", "Weesp"])
+
+    def test_new_name_is_added_within_the_transition(self):
+        data = {"origin": {"year": 2015, "municipalities": ["Gaasterlân-Sleat", "Lemsterland", "Skarsterlân"]}}
+        self.assertEqual(
+            fetch_history.get_names(data, "De Fryske Marren", 2014),
+            ["Gaasterlân-Sleat", "Lemsterland", "Skarsterlân", "De Fryske Marren"],
+        )
+        self.assertEqual(fetch_history.get_names(data, "De Fryske Marren", 2013), ["Gaasterlân-Sleat", "Lemsterland", "Skarsterlân"])
+
+    def test_after_the_transition_only_the_own_name(self):
+        self.assertEqual(fetch_history.get_names(self.DATA, "Amsterdam", 2024), ["Amsterdam"])
+
+
 class BuildSourcesTests(unittest.TestCase):
     """Which names are queried, and whether partially or exactly."""
 

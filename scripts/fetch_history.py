@@ -65,6 +65,9 @@ MAX_RETRIES = 15
 RETRY_DELAY_BASE = 5  # seconds, multiplied by attempt number
 REQUEST_TIMEOUT = 60
 DATE_SUFFIX = "T00:00:00.000Z"
+# Years around a merger in which both the predecessors and the new name are
+# queried, see get_names. Same value as in bekendmakingen-downloader.
+TRANSITION_YEARS = 1
 HISTORICAL_PERIOD = re.compile(r"^(\d{4})-(\d{2})$")
 
 # Month names as used in the period filter, matching the existing periods.json.
@@ -477,6 +480,28 @@ def parse_publications(xml_text, fallback_date, warnings):
 # --------------------------------------------------------------------------
 # Fetching
 # --------------------------------------------------------------------------
+
+
+def get_names(data, lookup_name, year):
+    """Return the names to query for a year, before build_sources turns them into queries.
+
+    Before a merger the predecessors are queried, after it the municipality
+    itself. The switch is not clean in practice: predecessors keep publishing
+    under their own name for months (Weesp until March 2022, Groesbeek all of
+    2015), and a new name can appear before the merger year (De Fryske Marren
+    from July 2015). Within TRANSITION_YEARS of the merger year both are
+    queried, as in get_sources of bekendmakingen-downloader; deduplicate drops a
+    record that is found twice.
+    """
+    if "origin" not in data:
+        return [lookup_name]
+    merger_year = data["origin"]["year"]
+    predecessors = list(data["origin"]["municipalities"])
+    if year < merger_year - TRANSITION_YEARS:
+        return predecessors
+    if year <= merger_year + TRANSITION_YEARS:
+        return predecessors + ([] if lookup_name in predecessors else [lookup_name])
+    return [lookup_name]
 
 
 def build_sources(names, lookup_name, creators):
@@ -916,10 +941,7 @@ def process(args, municipalities, limiter):
         storage_name = get_storage_name(key, data)
         lookup_name = get_lookup_name(key, data)
         creators = data.get("creators")
-        if "origin" in data and args.year < data["origin"]["year"]:
-            names = list(data["origin"]["municipalities"])
-        else:
-            names = [lookup_name]
+        names = get_names(data, lookup_name, args.year)
         targets.setdefault(storage_name, []).extend(build_sources(names, lookup_name, creators))
 
     written = []
