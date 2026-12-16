@@ -3,7 +3,7 @@
 # attestation is generated so consumers can verify the artifact was
 # produced by this repository and workflow.
 # Docs: https://docs.github.com/en/actions/security-guides/using-artifact-attestations-to-establish-provenance-for-builds
-name: "Attest build provenance"
+name: Attest build provenance
 
 on:
   push:
@@ -12,7 +12,7 @@ on:
 jobs:
   attest:
     name: Attest site artifact
-    runs-on: ubuntu-latest
+    runs-on: "ubuntu-latest"
     permissions:
       id-token: write # required to mint the OIDC token used for signing
       attestations: write # required to persist the attestation
@@ -25,7 +25,7 @@ jobs:
           # Only the files that go into the archive below are needed. Cone mode
           # always adds the files in the repository root, so img/ is the only
           # directory to ask for; history/ is not part of the attested artifact.
-          filter: blob:none
+          filter: "blob:none"
           sparse-checkout: |
             img
 
@@ -45,4 +45,4 @@ jobs:
       - name: Attest build provenance
         uses: actions/attest-build-provenance@v4
         with:
-          subject-path: bouwmelding-site.tar.gz
+          subject-path: "bouwmelding-site.tar.gz"

@@ -3,15 +3,15 @@ description: A municipality name, identifier, or period entry in the data files 
 title: "[Data]: "
 labels: ["data"]
 body:
-  - type: markdown
+  - type: "markdown"
     attributes:
       value: |
         Use this template to report incorrect or missing entries in
         `municipalities.json` or `periods.json`.
         If you know the fix, a pull request is the fastest route.
 
-  - type: dropdown
-    id: file
+  - type: "dropdown"
+    id: "file"
     attributes:
       label: Affected file
       options:
@@ -21,47 +21,47 @@ body:
     validations:
       required: true
 
-  - type: input
-    id: entry
+  - type: "input"
+    id: "entry"
     attributes:
       label: Affected entry
       description: The municipality name or period value that is wrong.
-      placeholder: "e.g. 'Nuenen, Gerwen en Nederwetten' or period '2026-03'"
+      placeholder: e.g. 'Nuenen, Gerwen en Nederwetten' or period '2026-03'
     validations:
       required: true
 
-  - type: input
-    id: gmb
+  - type: "input"
+    id: "gmb"
     attributes:
       label: Gemeenteblad (gmb) reference
       description: >
         The gmb publication URL or identifier from repository.overheid.nl
         that shows the correct data.
-      placeholder: "e.g. https://repository.overheid.nl/frbr/officielepublicaties/gmb/..."
+      placeholder: e.g. https://repository.overheid.nl/frbr/officielepublicaties/gmb/...
     validations:
       required: false
 
-  - type: textarea
-    id: current
+  - type: "textarea"
+    id: "current"
     attributes:
       label: Current (incorrect) value
       description: Paste the relevant line(s) from the JSON file as they are now.
-      render: json
+      render: "json"
     validations:
       required: true
 
-  - type: textarea
-    id: correct
+  - type: "textarea"
+    id: "correct"
     attributes:
       label: Correct value
       description: What should it be? Include a source or reference if possible.
     validations:
       required: true
 
-  - type: input
-    id: source
+  - type: "input"
+    id: "source"
     attributes:
       label: Source / reference
-      placeholder: "e.g. https://www.overheid.nl/..."
+      placeholder: e.g. https://www.overheid.nl/...
     validations:
       required: false

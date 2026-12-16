@@ -3,7 +3,7 @@
 # workflow and writes to the repository).
 # Results appear under the repo's Security -> Code scanning tab.
 # Docs: https://docs.github.com/en/code-security/code-scanning
-name: "CodeQL"
+name: CodeQL
 
 on:
   push:
@@ -16,7 +16,7 @@ on:
 jobs:
   analyze:
     name: Analyze (${{ matrix.language }})
-    runs-on: ubuntu-latest
+    runs-on: "ubuntu-latest"
     permissions:
       actions: read
       contents: read
@@ -39,7 +39,7 @@ jobs:
           # data, not code. Cone mode always adds the files in the repository
           # root, which is where map.js, index.html and the manifests live;
           # scripts/ holds the only Python file.
-          filter: blob:none
+          filter: "blob:none"
           sparse-checkout: |
             .github
             .githooks

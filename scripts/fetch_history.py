@@ -148,7 +148,8 @@ def get_lookup_name(key, data):
     split without renaming existing history files, which is why a municipality
     whose creator differs from its file name carries both fields: "Bergen
     (Limburg)" keeps lookupName "Bergen" so its files stay bergen-*.json, while
-    its creators list points at the real terms "Bergen (L)" and "Bergen (Li)".
+    its creators list points at the real terms "Bergen (L)" and "Bergen (Li)",
+    plus "Bergen (LI)", the name organisaties.overheid.nl uses since December 2026.
     """
     return data["lookupName"] if "lookupName" in data else key
 
