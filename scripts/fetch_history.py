@@ -479,6 +479,32 @@ def parse_publications(xml_text, fallback_date, warnings):
 # --------------------------------------------------------------------------
 
 
+def build_sources(names, lookup_name, creators):
+    """Turn the names to query into (label, creators) pairs.
+
+    The label is for logging, the creators select the records, see
+    build_creator_clause. Without a "creators" list every name is its own
+    partial match. With one, the municipality's own name and every origin name
+    that appears in the list are covered by a single exact query on that list,
+    and only the remaining origin names keep their partial match. The reason for
+    the list -- a partial match that catches an unrelated creator -- applies to
+    an old name just as much: "Loosdrecht" partially matches only "Plassenschap
+    Loosdrecht e.o.", so Hilversum lists it among its creators.
+    """
+    if not creators:
+        return [(name, name) for name in names]
+    sources = []
+    exact_added = False
+    for name in names:
+        if name == lookup_name or name in creators:
+            if not exact_added:
+                sources.append((lookup_name, creators))
+                exact_added = True
+        else:
+            sources.append((name, name))
+    return sources
+
+
 def build_creator_clause(creators):
     """Build the dt.creator part of the query.
 
@@ -882,13 +908,8 @@ def process(args, municipalities, limiter):
         keys = list(municipalities.keys())
 
     # Group by storage name: merged municipalities can map several source names
-    # onto one file when the requested year predates the merger. Every source is
-    # a (label, creators) pair; the label is for logging, the creators select the
-    # records. A municipality with a "creators" list uses it in place of its own
-    # name, also inside an origin list, because the reason for that list -- a
-    # partial match that swallows a neighbour -- applies to those years just as
-    # much. The other origin names are unrelated municipalities and keep their
-    # own partial match.
+    # onto one file when the requested year predates the merger. See
+    # build_sources for how the names are turned into queries.
     targets = {}
     for key in keys:
         data = municipalities[key]
@@ -899,8 +920,7 @@ def process(args, municipalities, limiter):
             names = list(data["origin"]["municipalities"])
         else:
             names = [lookup_name]
-        sources = [(name, creators if creators and name == lookup_name else name) for name in names]
-        targets.setdefault(storage_name, []).extend(sources)
+        targets.setdefault(storage_name, []).extend(build_sources(names, lookup_name, creators))
 
     written = []
     unchanged = []
