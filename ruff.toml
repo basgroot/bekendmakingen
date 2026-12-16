@@ -1,6 +1,6 @@
 # Static checks for scripts/fetch_history.py, the only Python in this repository.
 # It runs unattended from .github/workflows/history.yml with contents: write, so
-# a mistake there lands in production at 04:17 UTC without anyone watching.
+# a mistake there lands in production at 02:00 UTC without anyone watching.
 #
 # The rule set is spelled out instead of relying on ruff's defaults, because
 # those have widened between releases: on the current code the defaults of ruff

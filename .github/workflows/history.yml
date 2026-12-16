@@ -15,7 +15,7 @@
 # When a month is over, the script also adds it to periods.json so the period
 # filter offers it.
 # Docs: https://docs.github.com/en/actions/using-workflows/events-that-trigger-workflows#schedule
-name: "Update history"
+name: Update history
 
 # Months of history checked out and searched for a resume point. Must cover the
 # longest outage that should still repair itself; the script is told the same
@@ -25,37 +25,38 @@ env:
 
 on:
   schedule:
-    # 04:17 UTC on the 1st, 4th, 7th, ... 31st of the month. The step restarts
+    # 02:00 UTC on the 1st, 4th, 7th, ... 31st of the month: 03:00 Dutch time
+    # in winter, 04:00 in summer (cron has no time zone). The step restarts
     # every month, so the gap after the 31st is one day instead of three.
-    - cron: "17 4 */3 * *"
+    - cron: "0 2 */3 * *"
   workflow_dispatch:
     inputs:
       year:
         description: "Target year (default: current)"
         required: false
-        type: string
+        type: "string"
       month:
         description: "Target month (default: current)"
         required: false
-        type: string
+        type: "string"
       full:
-        description: "Request the whole target month instead of only what is missing"
+        description: Request the whole target month instead of only what is missing
         required: false
         default: false
-        type: boolean
+        type: "boolean"
       dry_run:
-        description: "Report what would change, commit nothing"
+        description: Report what would change, commit nothing
         required: false
         default: false
-        type: boolean
+        type: "boolean"
       # Lets a new runner image be tried out ahead of the ubuntu-latest switch,
       # ideally together with dry_run. Add the next label here when GitHub
       # announces one.
       runner:
-        description: "Runner image"
+        description: Runner image
         required: false
         default: "ubuntu-latest"
-        type: choice
+        type: "choice"
         options:
           - "ubuntu-latest"
           - "ubuntu-24.04"
@@ -136,7 +137,7 @@ jobs:
         with:
           fetch-depth: 1
           # Fetch only the blobs needed by the sparse checkout, not the full archive.
-          filter: blob:none
+          filter: "blob:none"
           sparse-checkout-cone-mode: false
           sparse-checkout: ${{ steps.period.outputs.sparse }}
 
@@ -182,7 +183,7 @@ jobs:
       # The script also updates periods.json when a completed month is not
       # offered there yet, so that file is part of the commit as well.
       - name: Commit and push
-        if: ${{ always() && steps.checkout.outcome == 'success' && inputs.dry_run != true }}
+        if: always() && steps.checkout.outcome == 'success' && inputs.dry_run != true
         env:
           FETCH_OUTCOME: ${{ steps.fetch.outcome }}
         run: |

@@ -1,3 +1,7 @@
+# Deletes workflow runs older than 14 days, so the Actions tab and the storage
+# of their logs and artifacts do not keep growing.
+# Runs every three days, three hours after history.yml.
+# Docs: https://cli.github.com/manual/gh_run_delete
 name: Cleanup old workflow runs
 
 on:
@@ -5,13 +9,14 @@ on:
     - cron: "17 5 */3 * *"
   workflow_dispatch:
 
-permissions:
-  actions: write
-
 jobs:
   cleanup:
-    runs-on: ubuntu-latest
+    name: Delete old workflow runs
+    runs-on: "ubuntu-latest"
     timeout-minutes: 30
+    permissions:
+      actions: write # required to list and delete workflow runs
+
     steps:
       - name: Delete old workflow runs
         env:

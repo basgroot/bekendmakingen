@@ -4,7 +4,7 @@
 # byte-compiles and lints the Python in scripts/ and tests the history writer
 # and staged validation used by the unattended history.yml workflow.
 # Docs: https://docs.github.com/en/actions/automating-builds-and-tests
-name: "CI"
+name: CI
 
 on:
   push:
@@ -15,7 +15,7 @@ on:
 jobs:
   lint:
     name: Lint, format & build
-    runs-on: ubuntu-latest
+    runs-on: "ubuntu-latest"
     permissions:
       contents: read
 
@@ -32,7 +32,7 @@ jobs:
           # This set matches what the linters actually read: eslint.config.mjs
           # ignores history/, and .prettierignore excludes history/, img/,
           # manual/ and .opencode/.
-          filter: blob:none
+          filter: "blob:none"
           sparse-checkout: |
             .github
             .githooks
@@ -58,7 +58,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v7
         with:
-          node-version-file: package.json
+          node-version-file: "package.json"
           node-version: "lts/*"
           cache: "npm"
 
@@ -89,7 +89,7 @@ jobs:
 
   python:
     name: Python checks & tests
-    runs-on: ubuntu-latest
+    runs-on: "ubuntu-latest"
     permissions:
       contents: read
 
@@ -100,7 +100,7 @@ jobs:
           # Same reasoning as the job above: history/ makes a full checkout
           # expensive. Cone mode always adds the repository root, which is where
           # ruff.toml lives, so scripts/ is all that has to be asked for.
-          filter: blob:none
+          filter: "blob:none"
           sparse-checkout: |
             scripts
 
@@ -123,7 +123,7 @@ jobs:
           python-version: "3.x"
 
       # The real CPython compiler for the target version, not a third-party
-      # parser. A syntax error in a script that runs unattended at 04:17 UTC with
+      # parser. A syntax error in a script that runs unattended at 02:00 UTC with
       # contents: write would otherwise first surface in production.
       - name: Byte-compile
         run: python -m compileall -q scripts/
