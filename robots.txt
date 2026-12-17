@@ -32,3 +32,5 @@ User-agent: PerplexityBot
 User-agent: PhindBot
 User-agent: YouBot
 Allow: /
+
+Sitemap: https://bouwmelding.nl/sitemap.xml

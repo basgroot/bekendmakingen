@@ -19,6 +19,9 @@ window.initMap = async function initMap() {
         "municipalities": null,
         // The selected (or initial) municipality:
         "activeMunicipality": "Hoorn",
+        // Did the page open without ?in=? Then the canonical URL is the homepage, not the
+        // municipality picked by geolocation (see updateCanonicalUrl):
+        "isOpenedWithoutMunicipality": !globalThis.URLSearchParams || !new globalThis.URLSearchParams(globalThis.location.search).has("in"),
         // The zoom level when starting the app:
         "initialZoomLevel": 16,
         // The initial period to show:
@@ -1984,6 +1987,7 @@ window.initMap = async function initMap() {
             globalThis.history.replaceState(null, "", globalThis.location.pathname + "?" + urlSearchParams.toString());
         }
         document.title = "Bekendmakingen " + appState.activeMunicipality;
+        updateCanonicalUrl();
         updateSiteInfo();
         // Update the meta tags for the preview on social media:
         const ogTitle = document.querySelector('meta[property="og:title"]');
@@ -1994,6 +1998,33 @@ window.initMap = async function initMap() {
         if (twitterTitle) {
             twitterTitle.setAttribute("content", document.title);
         }
+    }
+
+    /**
+     * Point search engines to one URL per municipality, without zoom, center, period or pub.
+     * The host and path are those of the current page, because the site is served on several
+     * hosts (bouwmelding.nl, GitHub Pages under /bekendmakingen/). On bouwmelding.nl the URL
+     * matches the one in sitemap.xml (see scripts/generate-sitemap.mjs).
+     * @returns {void}
+     */
+    function updateCanonicalUrl() {
+        // Drop a trailing "index.html", so /index.html and / share one canonical URL:
+        const siteUrl = globalThis.location.origin + globalThis.location.pathname.replace(/index\.html$/, "");
+        if (!globalThis.URLSearchParams) {
+            return;
+        }
+        let canonical = document.querySelector('link[rel="canonical"]');
+        if (!canonical) {
+            canonical = document.createElement("link");
+            canonical.setAttribute("rel", "canonical");
+            document.head.appendChild(canonical);
+        }
+        canonical.setAttribute(
+            "href",
+            appState.isOpenedWithoutMunicipality ? siteUrl : (
+                siteUrl + "?" + new globalThis.URLSearchParams({ "in": appState.activeMunicipality }).toString()
+            )
+        );
     }
 
     /**

@@ -76,16 +76,18 @@ jobs:
       # `git commit --no-verify`. Rebuilding here and comparing catches that,
       # and it also catches a dependabot bump of terser or clean-css that
       # changes the output without anyone touching the sources.
-      - name: Verify minified assets are up to date
+      # sitemap.xml is generated from municipalities.json the same way, so a
+      # merger of municipalities that is not reflected in the sitemap fails here.
+      - name: Verify minified assets and sitemap are up to date
         run: |
           npm run build
-          if ! git diff --quiet -- map.min.js map.min.css; then
-            echo "ERROR: the committed minified assets do not match their sources."
-            git diff --stat -- map.min.js map.min.css
-            echo "Run 'npm run build' and commit map.min.js and/or map.min.css."
+          if ! git diff --quiet -- map.min.js map.min.css sitemap.xml; then
+            echo "ERROR: the committed build output does not match its sources."
+            git diff --stat -- map.min.js map.min.css sitemap.xml
+            echo "Run 'npm run build' and commit map.min.js, map.min.css and/or sitemap.xml."
             exit 1
           fi
-          echo "map.min.js and map.min.css are up to date."
+          echo "map.min.js, map.min.css and sitemap.xml are up to date."
 
   python:
     name: Python checks & tests
