@@ -14,7 +14,7 @@ This skill describes the architecture, data sources, and key logic of the `beken
 - **Single-page app**: pure HTML + JS (`map.js`) + CSS (`map.css`), no framework.
 - **Runtime dependencies**: Google Maps JavaScript API (loaded at runtime via API key in `index.html`).
 - **Build**: `npm run build` runs terser → cleancss to produce `map.min.js` and `map.min.css`. Prettier and ESLint run via the pre-commit hook, not the build script.
-- **Hosting**: static files; history data served from CDN.
+- **Hosting**: static files; data and icons served from GitHub Pages (`cdnHost` in `map.js`). Not jsDelivr: that refuses repositories above 50 MB (HTTP 403).
 
 ---
 
@@ -136,7 +136,7 @@ The history of the predecessors lives in the files of the new municipality: ther
 
 ## `history/` — cached publication data
 
-Pre-fetched and cached SRU data for the period **2013–2026**, served as static JSON from CDN for historical period queries (avoiding live API calls for past months).
+Pre-fetched and cached SRU data for the period **2013–2026**, served as static JSON from GitHub Pages for historical period queries (avoiding live API calls for past months).
 
 `periods.json` and `history/` must stay in step: every month offered in the period filter needs a file, and only **completed** months are offered. The running month always has data on disk (the update workflow writes it every three days) but is deliberately absent from `periods.json`, because the recent view already covers it through the live API. `scripts/fetch_history.py` adds a month to `periods.json` automatically once the month is over.
 
@@ -370,7 +370,7 @@ The Google Maps API key in `index.html` is restricted by referrer. Besides the p
 - `http://127.0.0.1:8765/*`: the static server from `.claude/launch.json` (`python -m http.server 8765 --bind 127.0.0.1`). Start it with `preview_start` and the name `bekendmakingen`.
 - `index.html` opened as a file from `C:/repos/bekendmakingen/`.
 
-Any other address fails with `RefererNotAllowedMapError` and the map stays blank: `http://localhost:8765` is a different referrer, so is another port, and so is a checkout in another folder. The data still loads, because `getData` reads `periods.json`, `municipalities.json` and `history/` from the CDN (`cdnHost`, the `main` branch), not from the local files. Only `map.min.js` and `map.min.css` come from the working tree, so run `npm run build` before testing a change to `map.js` (the pre-commit hook does it as well).
+Any other address fails with `RefererNotAllowedMapError` and the map stays blank: `http://localhost:8765` is a different referrer, so is another port, and so is a checkout in another folder. The data still loads, because `getData` reads `periods.json`, `municipalities.json` and `history/` from GitHub Pages (`cdnHost`, the `main` branch), not from the local files. Only `map.min.js` and `map.min.css` come from the working tree, so run `npm run build` before testing a change to `map.js` (the pre-commit hook does it as well).
 
 Useful checks in the browser console:
 

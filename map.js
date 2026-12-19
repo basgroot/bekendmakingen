@@ -73,7 +73,7 @@ window.initMap = async function initMap() {
         "userZoomingTimeout": null
     };
 
-    const cdnHost = "https://cdn.jsdelivr.net/gh/basgroot/bekendmakingen@main"; // Request refresh: https://www.jsdelivr.com/tools/purge
+    const cdnHost = "https://basgroot.github.io/bekendmakingen"; // GitHub Pages. Not jsDelivr: that refuses repositories above 50 MB.
     const MAX_RETRIES = 7; // Max number of retries for fetching publications, to work around temporary network or server issues.
     const MARKER_CHUNK_SIZE = 200; // Publications per chunk. After each chunk the thread is handed back, so the map can draw.
     const MARKER_SPACING_METERS = 25; // One marker per this many meters of outline. Lower means more markers on the same area.
@@ -1316,7 +1316,7 @@ window.initMap = async function initMap() {
         const iconContainer = document.createElement("div");
         const icon = document.createElement("img");
         icon.src = sourceUrl;
-        icon.crossOrigin = "anonymous"; // Fix OpaqueResponseBlocking when using CDN-hosted icons, to allow canvas extraction for color shifting on hover.
+        icon.crossOrigin = "anonymous"; // Fix OpaqueResponseBlocking when using icons hosted on another domain, to allow canvas extraction for color shifting on hover.
         icon.width = width;
         icon.height = height;
         icon.alt = "";
@@ -2987,7 +2987,7 @@ window.initMap = async function initMap() {
     }
 
     /**
-     * Download JSON from the CDN.
+     * Download JSON.
      * @param {string} path Path and file name to retrieve.
      * @param {function} callback Function when request is successful.
      * @returns {!Promise<*>} Promise that resolves with the parsed JSON, or
@@ -3020,7 +3020,7 @@ window.initMap = async function initMap() {
     /**
      * Path of the history file of the active municipality for one month.
      * @param {string} period Month, formatted as "YYYY-MM".
-     * @returns {string} Path below the CDN host.
+     * @returns {string} Path below cdnHost.
      */
     function getHistoryPath(period) {
         const lookupMunicipality =
