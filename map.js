@@ -994,6 +994,15 @@ window.initMap = async function initMap() {
                 loadData(true);
             }
         });
+        // Picking an option from the datalist only fires "input"; "change" waits for Enter or blur.
+        // Leave the field right away, so "change" fires and the data is loaded immediately.
+        // Typing always has another inputType, so "Bergen" doesn't interrupt "Bergen op Zoom".
+        combobox.addEventListener("input", function (event) {
+            const isOptionPicked = event.inputType === undefined || event.inputType === "insertReplacementText";
+            if (isOptionPicked && (appState.municipalities[combobox.value] !== undefined || originToMunicipality[combobox.value] !== undefined)) {
+                combobox.blur();
+            }
+        });
         // Clear the field on focus so the full list is shown again (Chrome/Edge).
         combobox.addEventListener("focus", function () {
             combobox.dataset.previousValue = combobox.value;
@@ -1714,6 +1723,15 @@ window.initMap = async function initMap() {
         if (startRecord <= publications.length) {
             console.log("Adding markers " + startRecord + " to " + publications.length);
         }
+        // Place the markers in the order they are stacked (see getMarkerZIndex). Otherwise publications
+        // without a location, which share one row, cover their neighbours on both sides and the row
+        // seems to have gaps. Only the new records are sorted: the earlier ones are already placed.
+        const newPublications = publications.splice(startRecord - 1).sort(function (a, b) {
+            return getMarkerZIndex(a) - getMarkerZIndex(b);
+        });
+        newPublications.forEach(function (publication) {
+            publications.push(publication);
+        });
         appState.isMoreDataExpected = isMoreDataAvailable;
         appState.activeMarkerRuns += 1;
         addMarkerChunk(publications, startRecord, publications.length);
