@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="350" height="450" viewBox="0 0 350 450">
+  <title>Gemeentegrond: perceel met verkoopbord</title>
+  <path d="M175 12 C85 12 18 78 18 165 C18 267 92 361 175 438 C258 361 332 267 332 165 C332 78 265 12 175 12 Z" fill="#58824a" stroke="#173444" stroke-width="10" stroke-linejoin="round"/>
+  <circle cx="175" cy="165" r="122" fill="#ffffff"/>
+  <path d="M116 72 H234 A8 8 0 0 1 242 80 V154 A8 8 0 0 1 234 162 H183 V214 H167 V162 H116 A8 8 0 0 1 108 154 V80 A8 8 0 0 1 116 72 Z" fill="#173444"/>
+  <path d="M200 94 A27 27 0 1 0 200 140 M148 110 H186 M148 124 H182" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M152 190 H118 L86 232 H264 L232 190 H198" fill="none" stroke="#173444" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

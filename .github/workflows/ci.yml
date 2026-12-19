@@ -1,6 +1,7 @@
 # Lint and format check for every push and pull request to main.
-# Runs ESLint and Prettier via `npm run check`, then rebuilds the minified
-# assets and fails when they differ from what is committed. A second job
+# Runs ESLint and Prettier via `npm run check` and the unit tests via `npm test`,
+# then rebuilds the minified assets and fails when they differ from what is
+# committed. A second job
 # byte-compiles and lints the Python in scripts/ and tests the history writer
 # and staged validation used by the unattended history.yml workflow.
 # Docs: https://docs.github.com/en/actions/automating-builds-and-tests
@@ -36,6 +37,7 @@ jobs:
             .githooks
             .opencode
             scripts
+            test
 
       # `eslint .` and `prettier --check .` both exit 0 when they find no
       # files, so a sparse checkout that silently went wrong would turn this
@@ -45,7 +47,7 @@ jobs:
           for FILE in map.js map.css map.min.js map.min.css \
                       index.html package.json package-lock.json eslint.config.mjs \
                       .prettierrc .prettierignore .githooks/pre-commit.cjs \
-                      scripts/minify-css.mjs .github/workflows/ci.yml \
+                      scripts/minify-css.mjs test/bezwaartermijn.test.mjs test/iconen.test.mjs .github/workflows/ci.yml \
                       .claude/skills/bekendmakingen/SKILL.md .opencode/skills/bekendmakingen/SKILL.md; do
             [ -f "$FILE" ] || { echo "ERROR: $FILE is missing from the sparse checkout"; exit 1; }
           done
@@ -67,6 +69,10 @@ jobs:
 
       - name: Run lint and format check
         run: npm run check
+
+      # Runs functions taken from map.js on the publications in test/fixtures/.
+      - name: Run unit tests
+        run: npm test
 
       # map.min.js and map.min.css are committed build output, and they are what
       # the site actually serves. Nothing else in this job looks at them:

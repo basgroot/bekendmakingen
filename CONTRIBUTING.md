@@ -64,6 +64,14 @@ To auto-fix lint issues:
 npm run lint:fix
 ```
 
+### Tests
+
+```bash
+npm test
+```
+
+This runs the objection period (bezwaartermijn) code of `map.js` on real publications stored in `test/fixtures/`. When you add a wording to `map.js`, save the XML of a publication that uses it there and add a line to `test/bezwaartermijn.test.mjs`. The choice of the marker icon (`getIconName`) is tested with real titles in `test/iconen.test.mjs`.
+
 ### Build Artifacts
 
 The deployed JavaScript and CSS are committed as `map.min.js` and `map.min.css`. If you change `map.js` or `map.css`, rebuild them before committing:
@@ -88,6 +96,7 @@ The pre-commit hook installed by `npm install` also rebuilds the matching minifi
 
    ```bash
    npm run check
+   npm test
    npm run build
    ```
 
@@ -104,7 +113,7 @@ The pre-commit hook installed by `npm install` also rebuilds the matching minifi
 - Keep pull requests focused -- one logical change per PR.
 - Describe **what** you changed and **why** in the PR description.
 - Reference any related issues using `Closes #123` syntax.
-- Ensure `npm run check` passes before requesting review.
+- Ensure `npm run check` and `npm test` pass before requesting review.
 - PRs that introduce new external dependencies will require discussion first (the project intentionally has zero runtime dependencies).
 
 ## Reporting Bugs

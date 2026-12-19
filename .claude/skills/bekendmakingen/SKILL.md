@@ -221,26 +221,55 @@ Extracts a canonical type string from the raw SRU record, in this order:
 
 ### Step 2 — `getIconName(title, type)`
 
-Maps type + title keywords to an icon name:
+Maps type + title keywords to an icon name. The order of the checks matters: the first match wins. First the specific checks:
 
-| Icon           | Condition                                                                                      |
-| -------------- | ---------------------------------------------------------------------------------------------- |
-| `aanvraag`     | Title contains `aanvraag` or `verlenging`                                                      |
-| `bar`          | Type `brandveilig gebruik`, or title contains `exploitatievergunning` / `alcoholwetvergunning` |
-| `evenement`    | Title contains `evenement` or `loterij`                                                        |
-| `hotel`        | Title contains `bed & breakfast` or `vakantieverhuur`                                          |
-| `boomkap`      | Type `kappen`, or title contains `houtopstand` / `(kap)`                                       |
-| `laadpaal`     | Type `laadpaal`, or title contains `oplaadplaats` / `opladen` / `laadpaal`                     |
-| `tvm`          | Type `tvm`, or title contains `apv vergunning` / `parkeervakken` / `tvm`                       |
-| `verkeer`      | Type `verkeersbesluit` or `uitweg en inrit`                                                    |
-| `kamerverhuur` | Title contains `onttrekkingsvergunning` / `omzettingsvergunning`                               |
-| `boot`         | Title contains `water`                                                                         |
-| `reclame`      | Type `reclame`                                                                                 |
-| `milieu`       | Type `milieu` or `natuur`                                                                      |
-| `constructie`  | Type `bouwen` or `slopen`                                                                      |
-| `wetboek`      | Fallback (meldingen, verordeningen, overige besluiten)                                         |
+| Icon            | Condition                                                                                                                                                                                                  |
+| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `aanvraag`      | Title contains `aanvraag` (not `besluit op aanvraag` / `intrekking aanvraag`), `verlenging` or `opschorten beslistermijn`                                                                                  |
+| `ingetrokken`   | Title contains `intrekken`, `intrekking` or `buiten behandeling`                                                                                                                                           |
+| `bar`           | Type `brandveilig gebruik`, or title contains `exploitatievergunning` / `alcoholwetvergunning`                                                                                                             |
+| `evenement`     | Title contains `evenement` or `loterij`                                                                                                                                                                    |
+| `hotel`         | Title contains `bed & breakfast` or `vakantieverhuur`                                                                                                                                                      |
+| `boomkap`       | Type `kappen`, or title contains `houtopstand` / `(kap)`                                                                                                                                                   |
+| `laadpaal`      | Type `laadpaal`, or title contains `oplaadplaats` / `opladen` / `laadpaal`                                                                                                                                 |
+| `tvm`           | Type `tvm`, or title contains `apv vergunning` / `parkeervakken` / `tvm`                                                                                                                                   |
+| `gehandicapten` | Title contains `gehandicaptenparkeerplaats` or a spelling of it (not for regulation or policy)                                                                                                             |
+| `verkeer`       | Type `verkeersbesluit` or `uitweg en inrit`                                                                                                                                                                |
+| `omgevingsplan` | Type `ruimtelijk plan of omgevingsdocument`                                                                                                                                                                |
+| `uitschrijving` | Type `uitschrijving basisregistratie personen`                                                                                                                                                             |
+| `kamerverhuur`  | Title contains `onttrekkingsvergunning` / `omzettingsvergunning`                                                                                                                                           |
+| `boot`          | Type for activities in `oppervlaktewater`, or title is about a mooring, ship, bank protection or the separate word `water`. Not just `water`: that also matches Oudewater, Wateringen and waterzorgheffing |
+| `reclame`       | Type `reclame`                                                                                                                                                                                             |
+| `milieu`        | Type `milieu` or `natuur`                                                                                                                                                                                  |
+| `constructie`   | Type `bouwen` or `slopen`                                                                                                                                                                                  |
 
-Icons are SVG files in `img/`.
+Many publications only have a generic type (`andere vergunning`, `ruimtelijke ordening`). For those a second round follows:
+
+| Icon            | Condition                                                                                                                                                                      |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `omgevingsplan` | Title contains `bestemmingsplan`, `omgevingsvisie`, `voorbereidingsbesluit`, a change of the `omgevingsplan`, … (not for a permit or notification that deviates from the plan) |
+| `wetboek`       | Type is regulation or policy (`regelgeving` list), or title contains `subsidie` / `belasting`                                                                                  |
+| `uitschrijving` | Title contains `vertrokken … onbekend`, `basisregistratie personen` or `adresgegevens`                                                                                         |
+| `camera`        | Title contains `cameratoezicht`, `cameragebied`, …                                                                                                                             |
+| `kansspel`      | Title contains `kansspel`, `speelautomaat` or `aanwezigheidsvergunning` (before `bar`)                                                                                         |
+| `voertuigwrak`  | Title contains `voertuigwrak`, `autowrak`, …, or a vehicle combined with `bestuursdwang`, `verwijderen`, `wegslepen`, …                                                        |
+| `hotel`         | Title contains `toeristische verhuur`, `bed and breakfast` or `b&b`                                                                                                            |
+| `standplaats`   | Title contains `standplaats`, `venten` or `ventvergunning`                                                                                                                     |
+| `evenement`     | Type starts with `evenement`, or title contains `festiviteit` / `carbid`                                                                                                       |
+| `bar`           | Type starts with `exploitatie`, or title contains `alcohol…`, `horeca…`, `terrasvergunning`                                                                                    |
+| `boomkap`       | Title contains the word `kappen`, `vellen`, `kapvergunning`, …                                                                                                                 |
+| `kamerverhuur`  | Title contains `kamerverhuur`, `kamerbewoning`, `woningomzetting`, `splitsingsvergunning`, `opkoopbescherming`, `leegstandwet`, …                                              |
+| `tvm`           | Title contains `tijdelijke verkeersmaatregel`                                                                                                                                  |
+| `verkeer`       | Type `verkeersbesluit of -mededeling`, or title contains `inrit`, `uitrit`, `uitweg`, `verkeersbesluit`                                                                        |
+| `reclame`       | Title contains `reclame`, `spandoek`, `driehoeksbord`                                                                                                                          |
+| `container`     | Title contains `container`, `steiger`, `kraan`, `hoogwerker`, `bouwkeet`, `bouwdepot`, … (an object on the road)                                                               |
+| `grond`         | Title contains `gemeentegrond`, `snippergroen`, …, or a sale, lease or rent combined with `grond`, `perceel`, `kavel`, …                                                       |
+| `milieu`        | Title is about soil, groundwater, sludge, burning, discharge or mobile crushing, or contains `activiteiten leefomgeving`                                                       |
+| `kabels`        | Title contains `kabel`, `leiding` (not `opleiding`), `glasvezel`, `instemmingsbesluit`, …                                                                                      |
+| `constructie`   | Title is about asbestos or demolition, or type `ruimtelijke ordening` with a building term in the title                                                                        |
+| `wetboek`       | Fallback                                                                                                                                                                       |
+
+Every icon has four files: `img/<name>.svg` (350×450, popup), `img/<name>.png` and `img/<name>-highlight.png` (35×45, map) and `img/src/<name>.png` (700×900). The map loads the PNG files from GitHub Pages (`cdnHost`), so a new icon is missing on a local map until it is on `main`. The choice is tested with real titles in `test/iconen.test.mjs`.
 
 ---
 
@@ -338,6 +367,7 @@ The extracted date is the deadline; 6 weeks (42 days) are subtracted to derive t
   - Bekendgemaakt date (from XML body)
   - **"Resterend aantal dagen voor bezwaar: N."** (if N > 0) or **"Geen bezwaar meer mogelijk."**
 - If no bezwaartermijn can be determined: only the publication date is shown.
+- If the XML cannot be retrieved (error, or no response within 10 seconds): the publication date and a message that the bezwaartermijn could not be retrieved (`showBezwaartermijnUnavailable`). A response that arrives later replaces the message.
 
 ---
 

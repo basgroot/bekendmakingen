@@ -27,6 +27,16 @@ Klik op de knop **Kopieer link** in een info-window om de huidige URL (inclusief
 - <img src="img/tvm.svg" alt="T.v.m." width="40"/> Reservering parkeerplek, of tijdelijke verkeersmaatregel.
 - <img src="img/reclame.svg" alt="Reclamevergunning" width="40"/> Reclamevergunning.
 - <img src="img/verkeer.svg" alt="Verkeersbesluit" width="40"/> Verkeersbesluit.
+- <img src="img/gehandicapten.svg" alt="Gehandicaptenparkeerplaats" width="40"/> Gehandicaptenparkeerplaats.
+- <img src="img/container.svg" alt="Object op de weg" width="40"/> Container, steiger, hijskraan of ander object op de weg.
+- <img src="img/grond.svg" alt="Gemeentegrond" width="40"/> Verkoop, verhuur of gebruik van gemeentegrond.
+- <img src="img/standplaats.svg" alt="Standplaatsvergunning" width="40"/> Standplaats.
+- <img src="img/omgevingsplan.svg" alt="Ruimtelijk plan" width="40"/> Omgevingsplan, bestemmingsplan of ander ruimtelijk plan.
+- <img src="img/uitschrijving.svg" alt="Uitschrijving basisregistratie personen" width="40"/> Uitschrijving uit de basisregistratie personen.
+- <img src="img/kabels.svg" alt="Kabels en leidingen" width="40"/> Kabels en leidingen.
+- <img src="img/camera.svg" alt="Cameratoezicht" width="40"/> Cameratoezicht.
+- <img src="img/voertuigwrak.svg" alt="Voertuigwrak" width="40"/> Voertuigwrak, of te verwijderen voertuig.
+- <img src="img/kansspel.svg" alt="Kansspelautomaat" width="40"/> Kansspelautomaat of klein kansspel.
 - <img src="img/constructie.svg" alt="Bouwvergunning" width="40"/> Bouwvergunning.
 - <img src="img/wetboek.svg" alt="Wetboek" width="40"/> De rest. Meldingen, verordeningen en overige besluiten.
 - <img src="img/ingetrokken.svg" alt="Ingetrokken aanvraag" width="40"/> Vergunningsaanvraag is ingetrokken.

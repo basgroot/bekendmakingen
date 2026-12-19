@@ -21,14 +21,17 @@
         "lint:fix": "eslint . --fix",
         "format": "prettier --write .",
         "format:check": "prettier --check .",
-        "check": "npm run lint && npm run format:check"
+        "check": "npm run lint && npm run format:check",
+        "test": "node --test \"test/**/*.test.mjs\""
     },
     "devDependencies": {
         "@eslint/js": "^10.0.1",
         "clean-css": "^5.3.3",
         "eslint": "^10.17.0",
         "eslint-plugin-jsdoc": "^65.8.5",
+        "espree": "^11.2.0",
         "globals": "^17.15.0",
+        "jsdom": "^31.3.0",
         "prettier": "^3.10.3",
         "terser": "^5.51.4"
     }

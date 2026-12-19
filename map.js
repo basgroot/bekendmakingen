@@ -355,6 +355,7 @@ window.initMap = async function initMap() {
                 ['<nadruk type="vet">', ""], // Hoorn https://repository.overheid.nl/frbr/officielepublicaties/gmb/2023/gmb-2023-74922/1/xml/gmb-2023-74922.xml
                 ['<nadruk type="cur">', ""], // Hoorn https://repository.overheid.nl/frbr/officielepublicaties/gmb/2022/gmb-2022-577976/1/xml/gmb-2022-577976.xml
                 ['<nadruk type="ondlijn">', ""], // Hoorn https://repository.overheid.nl/frbr/officielepublicaties/gmb/2023/gmb-2023-32648/1/xml/gmb-2023-32648.xml
+                ["<nadruk>", ""], // Almere https://repository.overheid.nl/frbr/officielepublicaties/gmb/2026/gmb-2026-546947/1/xml/gmb-2026-546947.xml
                 ["</nadruk>", ""], // Hoorn
                 [" :", ":"] // Den Helder https://repository.overheid.nl/frbr/officielepublicaties/gmb/2023/gmb-2023-81009/1/xml/gmb-2023-81009.xml
             ];
@@ -584,9 +585,12 @@ window.initMap = async function initMap() {
          * @returns {!object} Object with parsed date, if valid.
          */
         function parseDate(value) {
+            // Arnhem uses YYYY-MM-DD: https://repository.overheid.nl/frbr/officielepublicaties/gmb/2026/gmb-2026-519317/1/xml/gmb-2026-519317.xml
+            value = value.replace(/^(\d{4})-(\d{2})-(\d{2})(?!\d)/, "$3-$2-$1");
             // Accept DD-MM-YYYY, DD/MM/YYYY, DD.MM.YYYY or DD MM YYYY.
-            // A date may be followed by publication text or a time, but not more digits.
-            const match = /^(\d{2})([ ./-])(\d{2})\2(\d{4})(?=$|[\s.,;:)])/.exec(value);
+            // A date may be followed by publication text or a time, but not more digits. The space
+            // after the date is sometimes missing ("14 januari 2027laten weten").
+            const match = /^(\d{2})([ ./-])(\d{2})\2(\d{4})(?!\d)/.exec(value);
             if (match !== null) {
                 const day = Number(match[1]);
                 const month = Number(match[3]);
@@ -632,6 +636,7 @@ window.initMap = async function initMap() {
                 "de gemeente heeft op ",
                 "de gemeente opmeer heeft op ", // Opmeer https://repository.overheid.nl/frbr/officielepublicaties/gmb/2023/gmb-2023-79622/1/xml/gmb-2023-79622.xml
                 "besluit verzonden: ", // Zaandam https://repository.overheid.nl/frbr/officielepublicaties/gmb/2022/gmb-2022-580371/1/xml/gmb-2022-580371.xml
+                "besluit verzonden op: ", // Amsterdam https://repository.overheid.nl/frbr/officielepublicaties/gmb/2026/gmb-2026-585877/1/xml/gmb-2026-585877.xml
                 "besluitdatum: ", // Landsmeer https://repository.overheid.nl/frbr/officielepublicaties/gmb/2023/gmb-2023-74508/1/xml/gmb-2023-74508.xml
                 "gemeente amstelveen heeft op ", // Amstelveen https://repository.overheid.nl/frbr/officielepublicaties/gmb/2023/gmb-2023-95322/1/xml/gmb-2023-95322.xml
                 "verzonden op: ", // Dijk en Waard https://repository.overheid.nl/frbr/officielepublicaties/gmb/2023/gmb-2023-85385/1/xml/gmb-2023-85385.xml
@@ -645,6 +650,21 @@ window.initMap = async function initMap() {
                 "bekendmakingsdatum: ", // Heemskerk https://repository.overheid.nl/frbr/officielepublicaties/gmb/2023/gmb-2023-67866/1/xml/gmb-2023-67866.xml
                 "datum besluit: ", // Edam-Volendam https://repository.overheid.nl/frbr/officielepublicaties/gmb/2023/gmb-2023-74723/1/xml/gmb-2023-74723.xml
                 "datum verzending besluit: ", // Almere https://repository.overheid.nl/frbr/officielepublicaties/gmb/2023/gmb-2023-31954/1/xml/gmb-2023-31954.xml
+                "datum verzending: ", // Eindhoven https://repository.overheid.nl/frbr/officielepublicaties/gmb/2026/gmb-2026-518340/1/xml/gmb-2026-518340.xml
+                "datum bekendmaking besluit: ", // Den Haag https://repository.overheid.nl/frbr/officielepublicaties/gmb/2026/gmb-2026-510313/1/xml/gmb-2026-510313.xml
+                "definitieve beschikking verzonden: ", // Nijmegen https://repository.overheid.nl/frbr/officielepublicaties/gmb/2026/gmb-2026-566417/1/xml/gmb-2026-566417.xml
+                "de omgevingsvergunning is op ", // Breda https://repository.overheid.nl/frbr/officielepublicaties/gmb/2026/gmb-2026-521655/1/xml/gmb-2026-521655.xml
+                "verleend: ", // Breda https://repository.overheid.nl/frbr/officielepublicaties/gmb/2026/gmb-2026-547477/1/xml/gmb-2026-547477.xml
+                "datum besluit verzonden/bekendmaking: ", // Amersfoort https://repository.overheid.nl/frbr/officielepublicaties/gmb/2026/gmb-2026-533483/1/xml/gmb-2026-533483.xml
+                "datum besluit verzonden/bekendmaking:", // Amersfoort https://repository.overheid.nl/frbr/officielepublicaties/gmb/2026/gmb-2026-554604/1/xml/gmb-2026-554604.xml
+                "het besluit is op ", // Leeuwarden https://repository.overheid.nl/frbr/officielepublicaties/gmb/2026/gmb-2026-509850/1/xml/gmb-2026-509850.xml
+                "datum besluit verzonden: ", // Roosendaal https://repository.overheid.nl/frbr/officielepublicaties/gmb/2026/gmb-2026-508823/1/xml/gmb-2026-508823.xml
+                "besluitdatum ", // Ede https://repository.overheid.nl/frbr/officielepublicaties/gmb/2026/gmb-2026-534135/1/xml/gmb-2026-534135.xml
+                "bekendgemaakt/verzonden op op ", // Venlo https://repository.overheid.nl/frbr/officielepublicaties/gmb/2026/gmb-2026-558078/1/xml/gmb-2026-558078.xml
+                "bekendgemaakt/verzonden op ", // Venlo https://repository.overheid.nl/frbr/officielepublicaties/gmb/2026/gmb-2026-509441/1/xml/gmb-2026-509441.xml
+                "bekendgemaakt op ", // Venlo https://repository.overheid.nl/frbr/officielepublicaties/gmb/2026/gmb-2026-574887/1/xml/gmb-2026-574887.xml
+                "- verzenddatum: ", // Haarlemmermeer https://repository.overheid.nl/frbr/officielepublicaties/gmb/2026/gmb-2026-511345/1/xml/gmb-2026-511345.xml
+                "- verzenddatum:", // Haarlemmermeer https://repository.overheid.nl/frbr/officielepublicaties/gmb/2026/gmb-2026-523962/1/xml/gmb-2026-523962.xml
                 "de burgemeester van den helder maakt bekend, dat hij op " // Den Helder https://repository.overheid.nl/frbr/officielepublicaties/gmb/2023/gmb-2023-20399/1/xml/gmb-2023-20399.xml
             ];
             const identifiersStartWithObjectionStart = [
@@ -653,6 +673,12 @@ window.initMap = async function initMap() {
             const identifiersWithDeadline = [
                 "als u het niet eens bent met dit besluit dan kunt u binnen zes weken na de verzenddatum bezwaar maken. op onze website kunt u lezen hoe u online of per post uw bezwaar kunt indienen. uw bezwaarschrift moet vóór ", // Alkmaar
                 "u kunt het college van de gemeente heemstede tot en met ", // Heemstede https://repository.overheid.nl/frbr/officielepublicaties/gmb/2023/gmb-2023-77700/1/xml/gmb-2023-77700.xml
+                "tegen dit besluit kunt u bezwaar maken. het bezwaarschrift moet uiterlijk ", // Utrecht https://repository.overheid.nl/frbr/officielepublicaties/gmb/2026/gmb-2026-590204/1/xml/gmb-2026-590204.xml
+                "als u belanghebbende bent en u het niet eens bent met het besluit, dan kunt u dat tot en met ", // Tilburg https://repository.overheid.nl/frbr/officielepublicaties/gmb/2026/gmb-2026-568879/1/xml/gmb-2026-568879.xml
+                "u kunt de gemeente tilburg tot ", // Tilburg https://repository.overheid.nl/frbr/officielepublicaties/gmb/2026/gmb-2026-510915/1/xml/gmb-2026-510915.xml
+                "u kunt de gemeente leeuwarden tot ", // Leeuwarden https://repository.overheid.nl/frbr/officielepublicaties/gmb/2026/gmb-2026-568964/1/xml/gmb-2026-568964.xml
+                "u kunt burgemeester en wethouders tot ", // Dordrecht https://repository.overheid.nl/frbr/officielepublicaties/gmb/2026/gmb-2026-515241/1/xml/gmb-2026-515241.xml
+                "u kunt de gemeente tot en met ", // Tilburg https://repository.overheid.nl/frbr/officielepublicaties/gmb/2026/gmb-2026-546337/1/xml/gmb-2026-546337.xml
                 "u kunt de gemeente tot " // Dijk en Waard https://repository.overheid.nl/frbr/officielepublicaties/gmb/2023/gmb-2023-76678/1/xml/gmb-2023-76678.xml
             ];
             const identifiersMiddle = [
@@ -663,9 +689,20 @@ window.initMap = async function initMap() {
                 " (verzenddatum ", // Groningen https://repository.overheid.nl/frbr/officielepublicaties/gmb/2023/gmb-2023-79536/1/xml/gmb-2023-79536.xml
                 ", verleend op ", // Beverwijk https://repository.overheid.nl/frbr/officielepublicaties/gmb/2023/gmb-2023-81123/1/xml/gmb-2023-81123.xml
                 " (datum besluit ", // Rotterdam https://repository.overheid.nl/frbr/officielepublicaties/gmb/2023/gmb-2023-92486/1/xml/gmb-2023-92486.xml
+                " het besluit is op ", // Amersfoort https://repository.overheid.nl/frbr/officielepublicaties/gmb/2026/gmb-2026-510371/1/xml/gmb-2026-510371.xml
+                " de verzenddatum van de omgevingsvergunning is ", // Leeuwarden https://repository.overheid.nl/frbr/officielepublicaties/gmb/2026/gmb-2026-519289/1/xml/gmb-2026-519289.xml
+                " de verzenddatum is ", // Leeuwarden https://repository.overheid.nl/frbr/officielepublicaties/gmb/2026/gmb-2026-553331/1/xml/gmb-2026-553331.xml
+                ", verzenddatum: ", // Leeuwarden https://repository.overheid.nl/frbr/officielepublicaties/gmb/2026/gmb-2026-549520/1/xml/gmb-2026-549520.xml
+                " naar de aanvrager verzonden: ", // Delft https://repository.overheid.nl/frbr/officielepublicaties/gmb/2026/gmb-2026-514033/1/xml/gmb-2026-514033.xml
                 "de termijn voor het indienen van een bezwaarschrift start op " // Aalsmeer https://repository.overheid.nl/frbr/officielepublicaties/gmb/2023/gmb-2023-63996/1/xml/gmb-2023-63996.xml
             ];
             const identifiersAfter = [
+                " (op dezelfde dag verzonden)", // Rotterdam https://repository.overheid.nl/frbr/officielepublicaties/gmb/2026/gmb-2026-513766/1/xml/gmb-2026-513766.xml
+                " een besluit genomen op de aanvraag", // Enschede https://repository.overheid.nl/frbr/officielepublicaties/gmb/2026/gmb-2026-565720/1/xml/gmb-2026-565720.xml
+                " een besluit verzonden op de aanvraag", // Zoetermeer https://repository.overheid.nl/frbr/officielepublicaties/gmb/2026/gmb-2026-510536/1/xml/gmb-2026-510536.xml
+                " een besluit (buitenplanse omgevingsplanactiviteit) verzonden op de aanvraag", // Zoetermeer https://repository.overheid.nl/frbr/officielepublicaties/gmb/2026/gmb-2026-558140/1/xml/gmb-2026-558140.xml
+                ", is een evenementenvergunning verleend", // Zwolle https://repository.overheid.nl/frbr/officielepublicaties/gmb/2026/gmb-2026-517138/1/xml/gmb-2026-517138.xml
+                " een aanvraag omgevingsvergunning verleend", // Hilversum https://repository.overheid.nl/frbr/officielepublicaties/gmb/2026/gmb-2026-520233/1/xml/gmb-2026-520233.xml
                 " is een omgevingsvergunning verleend" // Noordoostpolder https://repository.overheid.nl/frbr/officielepublicaties/gmb/2023/gmb-2023-93843/1/xml/gmb-2023-93843.xml
             ];
             const identifierNextValueIsDate = "datum bekendmaking besluit:"; // Den Haag https://repository.overheid.nl/frbr/officielepublicaties/gmb/2023/gmb-2023-79557/1/xml/gmb-2023-79557.xml
@@ -682,6 +719,14 @@ window.initMap = async function initMap() {
                 return {
                     "isValid": false,
                     "isNextValueBekendmakingsDate": true
+                };
+            }
+            // "Gemeente Amstelveen heeft op <datum> een aanvraag .. ontvangen" starts like a decision, but
+            // there is nothing to object to yet: https://repository.overheid.nl/frbr/officielepublicaties/gmb/2026/gmb-2026-510185/1/xml/gmb-2026-510185.xml
+            if (/^(de )?gemeente ([^.]+ )?heeft op [^.]* aanvraag [^.]*ontvangen/.test(value)) {
+                return {
+                    "isValid": false,
+                    "isNextValueBekendmakingsDate": false
                 };
             }
             value = convertMonthNames(value);
@@ -738,7 +783,8 @@ window.initMap = async function initMap() {
                     // Noordoostpolder has this in the title: https://repository.overheid.nl/frbr/officielepublicaties/gmb/2023/gmb-2023-93843/1/xml/gmb-2023-93843.xml
                     pos = value.indexOf(identifiersAfter[i]);
                     if (pos !== -1) {
-                        value = identifier + value.substring(pos - 10, pos);
+                        // A one-digit day leaves a leading space: "op 1 maart 2023 is een ..".
+                        value = identifier + value.substring(pos - 10, pos).trim();
                         break;
                     }
                 }
@@ -817,14 +863,11 @@ window.initMap = async function initMap() {
                         if (datumBekendgemaakt.isValid) {
                             isBezwaartermijnFound = true;
                             let deadline = new Date(datumBekendgemaakt.date.getTime());
-                            let dateLabel;
+                            let dateLabel = "";
                             if (datumBekendgemaakt.isDateOfDeadline) {
-                                // Preserve the date stated by the publication, including "before".
-                                dateLabel =
-                                    datumBekendgemaakt.isExclusiveDeadline ?
-                                        "In publicatie genoemde grensdatum (vóór): "
-                                    :   "In publicatie genoemde einddatum: ";
+                                // An inclusive date equals the deadline shown below; only a "before" date differs from it.
                                 if (datumBekendgemaakt.isExclusiveDeadline) {
+                                    dateLabel = "In publicatie genoemde grensdatum (vóór): ";
                                     deadline.setDate(deadline.getDate() - 1);
                                 }
                             } else {
@@ -842,9 +885,7 @@ window.initMap = async function initMap() {
                                 "Gepubliceerd: " +
                                 publication.date.toLocaleDateString("nl-NL", dateFormatOptions) +
                                 ".\n" +
-                                dateLabel +
-                                datumBekendgemaakt.date.toLocaleDateString("nl-NL", dateFormatOptions) +
-                                ".\n" +
+                                (dateLabel === "" ? "" : dateLabel + datumBekendgemaakt.date.toLocaleDateString("nl-NL", dateFormatOptions) + ".\n") +
                                 (isStop ? "Indicatieve einddatum bij zes weken: " : "Einddatum voor bezwaar (tot en met): ") +
                                 deadline.toLocaleDateString("nl-NL", dateFormatOptions) +
                                 ".";
@@ -880,6 +921,30 @@ window.initMap = async function initMap() {
     }
 
     /**
+     * Tell in the popup that the bezwaartermijn could not be retrieved. Without this message an outage
+     * of the government API looks the same as a publication without a bezwaartermijn.
+     * @param {string} licenseId License ID.
+     * @param {!object} publication Publication object.
+     * @returns {void}
+     */
+    function showBezwaartermijnUnavailable(licenseId, publication) {
+        const licenseIdElm = document.getElementById(licenseId);
+        // The popup can be closed already, or filled by a response that did arrive.
+        if (licenseIdElm === null || licenseIdElm.textContent.trim() !== "") {
+            return;
+        }
+        const dateFormatOptions = { "weekday": "long", "year": "numeric", "month": "long", "day": "numeric" };
+        licenseIdElm.textContent = "Gepubliceerd: " + publication.date.toLocaleDateString("nl-NL", dateFormatOptions) + ".";
+        licenseIdElm.appendChild(document.createElement("br"));
+        const bold = document.createElement("b");
+        bold.textContent =
+            "Een eventuele bezwaartermijn kon niet worden opgehaald bij de overheid. Probeer het later opnieuw of bekijk de officiële bekendmaking.";
+        licenseIdElm.appendChild(bold);
+        licenseIdElm.appendChild(document.createElement("br"));
+        licenseIdElm.appendChild(document.createElement("br"));
+    }
+
+    /**
      * Call the government API for a specific license, to get more details. This is done to get the date the license is granted.
      * @param {string} licenseId License ID.
      * @param {!object} publication Publication object.
@@ -898,20 +963,28 @@ window.initMap = async function initMap() {
         }
         // Endpoint: https://repository.overheid.nl/frbr/officielepublicaties/gmb/2022/gmb-2022-425209/1/xml/gmb-2022-425209.xml
         console.debug("Retrieving " + publication.urlApi + "..");
+        // During an outage the API can take minutes to fail. The request is not aborted: when the
+        // response arrives after all, it replaces the message.
+        const timeoutId = globalThis.setTimeout(function () {
+            showBezwaartermijnUnavailable(licenseId, publication);
+        }, 10000);
         fetch(publication.urlApi, {
             "method": "GET"
         })
             .then(function (response) {
-                if (response.ok) {
-                    response.text().then(function (xml) {
-                        parseBekendmaking(xml, publication, licenseId);
-                    });
-                } else {
-                    console.error(response);
+                if (!response.ok) {
+                    throw new Error("HTTP " + response.status + " for " + publication.urlApi);
                 }
+                return response.text();
+            })
+            .then(function (xml) {
+                globalThis.clearTimeout(timeoutId);
+                parseBekendmaking(xml, publication, licenseId);
             })
             .catch(function (error) {
+                globalThis.clearTimeout(timeoutId);
                 console.error(error);
+                showBezwaartermijnUnavailable(licenseId, publication);
             });
     }
 
@@ -1135,10 +1208,45 @@ window.initMap = async function initMap() {
      * @returns {string} Icon file name without extension.
      */
     function getIconName(title, type) {
+        // An example of every icon. The period is needed: without it, only the last 14 days are loaded.
+        // - aanvraag: https://bouwmelding.nl/?in=Amsterdam&period=2026-11&pub=gmb-2026-534553
+        // - ingetrokken: https://bouwmelding.nl/?in=Amsterdam&period=2026-11&pub=gmb-2026-510001
+        // - bar: https://bouwmelding.nl/?in=Amsterdam&period=2026-11&pub=gmb-2026-508673
+        // - evenement: https://bouwmelding.nl/?in=Eindhoven&period=2026-11&pub=gmb-2026-512694
+        // - hotel: https://bouwmelding.nl/?in=Amsterdam&period=2026-11&pub=gmb-2026-510330
+        // - boomkap: https://bouwmelding.nl/?in=Apeldoorn&period=2026-11&pub=gmb-2026-509636
+        // - laadpaal: https://bouwmelding.nl/?in=Amsterdam&period=2026-11&pub=gmb-2026-512236
+        // - tvm: https://bouwmelding.nl/?in=Amsterdam&period=2026-11&pub=gmb-2026-508502
+        // - gehandicapten: https://bouwmelding.nl/?in=Amsterdam&period=2026-11&pub=gmb-2026-510405
+        // - verkeer: https://bouwmelding.nl/?in=Haarlem&period=2026-11&pub=gmb-2026-509365
+        // - omgevingsplan: https://bouwmelding.nl/?in=Amsterdam&period=2026-11&pub=gmb-2026-535788
+        // - uitschrijving: https://bouwmelding.nl/?in=Deventer&period=2026-11&pub=gmb-2026-512248
+        // - kamerverhuur: https://bouwmelding.nl/?in=Amsterdam&period=2026-11&pub=gmb-2026-512799
+        // - boot: https://bouwmelding.nl/?in=Amsterdam&period=2026-11&pub=gmb-2026-512054
+        // - reclame: https://bouwmelding.nl/?in=Leiden&period=2026-11&pub=gmb-2026-543958
+        // - milieu: https://bouwmelding.nl/?in=Amsterdam&period=2026-11&pub=gmb-2026-535018
+        // - constructie: https://bouwmelding.nl/?in=Apeldoorn&period=2026-11&pub=gmb-2026-509565
+        // - camera: https://bouwmelding.nl/?in=Gouda&period=2026-11&pub=gmb-2026-528825
+        // - kansspel: https://bouwmelding.nl/?in=Amsterdam&period=2026-11&pub=gmb-2026-547923
+        // - voertuigwrak: https://bouwmelding.nl/?in=Gouda&period=2026-11&pub=gmb-2026-535662
+        // - standplaats: https://bouwmelding.nl/?in=Deventer&period=2026-11&pub=gmb-2026-526295
+        // - container: https://bouwmelding.nl/?in=Eindhoven&period=2026-11&pub=gmb-2026-509956
+        // - grond: https://bouwmelding.nl/?in=Amsterdam&period=2026-11&pub=gmb-2026-536741
+        // - kabels: https://bouwmelding.nl/?in=Harlingen&period=2026-11&pub=gmb-2026-556242
+        // - wetboek: https://bouwmelding.nl/?in=Amsterdam&period=2026-11&pub=gmb-2026-550242
         const exploitatievergunningen = ["brandveilig gebruik"];
         const milieuvergunningen = ["milieu", "natuur"];
         const verkeersvergunningen = ["uitweg en inrit"];
         const bouwvergunningen = ["bouwen", "slopen"];
+        const regelgeving = [
+            "algemeen verbindend voorschrift (verordening)",
+            "beleidsregel",
+            "delegatie- of mandaatbesluit",
+            "gemeenschappelijke regeling",
+            "participatie",
+            "vergadering of stuk van het bestuur",
+            "verkiezingen"
+        ];
         title = title.toLowerCase();
         if (
             (title.includes("aanvraag") && !title.includes("besluit op aanvraag") && !title.includes("intrekking aanvraag")) ||
@@ -1170,14 +1278,31 @@ window.initMap = async function initMap() {
             // Verify this after 'laadpaal':
             return "tvm";
         }
+        if (!regelgeving.includes(type) && /(gehandicapten|invaliden) ?parkeerpl/.test(title)) {
+            // Verify this before 'verkeer', because most of these are a verkeersbesluit:
+            return "gehandicapten";
+        }
         if (type === "verkeersbesluit" || verkeersvergunningen.includes(type)) {
             // Verify this after 'parkeervakken/tvm':
             return "verkeer";
         }
+        if (type === "ruimtelijk plan of omgevingsdocument") {
+            return "omgevingsplan";
+        }
+        if (type === "uitschrijving basisregistratie personen") {
+            return "uitschrijving";
+        }
         if (title.includes("onttrekkingsvergunning") || title.includes("omzettingsvergunning")) {
             return "kamerverhuur"; // EpicPupper, CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0, via Wikimedia Commons
         }
-        if (title.includes("water")) {
+        if (
+            type === "vergunning voor activiteiten op of in oppervlaktewater" ||
+            type === "melding van activiteiten op of in oppervlaktewater" ||
+            /oppervlaktewater|vaarwater|waterperceel|ligplaats|woonbo[ot]|woonsch[ie]p(en)?\b|vaartuig|wrakkenwet|watergang|aanlegsteiger|beschoeiing|\bwater(?=$|[\s,.;:)])/.test(
+                title.replace(/hemel ?water|grond ?water|afval ?water|verbrandingsmotoren.*$/g, "")
+            )
+        ) {
+            // Not just "water", because that also matches Oudewater, Wateringen and waterzorgheffing:
             return "boot"; // Barbetorte, CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0, via Wikimedia Commons
         }
         if (type === "reclame") {
@@ -1187,6 +1312,113 @@ window.initMap = async function initMap() {
             return "milieu";
         }
         if (bouwvergunningen.includes(type)) {
+            return "constructie";
+        }
+        if (
+            (type === "participatie" || !regelgeving.includes(type)) &&
+            /bestemmingsplan|omgevingsvisie|omgevingsprogramma|voorbereidingsbesluit|(wijziging(en)?|wijzigen|ontwerp|vaststelling|vaststellen|vastgesteld)( van)?( het| de)?[ -]?(tam-)?omgevingsplan|omgevingsplanwijziging|wijzigingsbesluit omgevingsplan/.test(
+                title
+            ) &&
+            !/vergunning|melding|afwijk|subsidie/.test(title)
+        ) {
+            // Verify this before the regulations, because residents can respond to a plan (participatie):
+            return "omgevingsplan";
+        }
+        // The type is not specific enough. Rules and policy keep the book, whatever their subject is:
+        if (regelgeving.includes(type) || /subsidie|belasting(en)?\b/.test(title)) {
+            return "wetboek";
+        }
+        if (
+            /vertrokken .*onbekend|onbekende? (bestemming|adres)|basisregistratie personen|adresgegevens/.test(title) &&
+            !title.includes("toezichthouder")
+        ) {
+            return "uitschrijving";
+        }
+        if (/cameratoezicht|cameragebied|bewakingscamera|toezichtcamera/.test(title)) {
+            return "camera";
+        }
+        if (/kansspel|speelautoma|gokkast|aanwezigheidsvergunning/.test(title)) {
+            // Verify this before 'bar', because most of these machines are in a bar:
+            return "kansspel";
+        }
+        if (
+            /voertuigwrak|autowrak|fietswrak|\bwrak(ken)?\b|weesfiets|recreatievoertuig/.test(title) ||
+            (/\baanhang(er|wagen)s?\b|\bcaravans?\b|\bcampers?\b|voertuig|\bkenteken\b|\bfiets(en)?\b/.test(title) &&
+                /bestuursdwang|verwijder|weghalen|wegslepen|weggesleept|te lang /.test(title))
+        ) {
+            return "voertuigwrak";
+        }
+        if (/toeristische verhuur|\bbed ?(and|en|&amp;) ?breakfast|\bb&b\b/.test(title)) {
+            return "hotel";
+        }
+        if (/standplaats|\bventen\b|ventvergunning/.test(title)) {
+            // Verify this before 'evenement', because these are often published as an event:
+            return "standplaats";
+        }
+        if (type.startsWith("evenement")) {
+            return "evenement";
+        }
+        if (type.startsWith("exploitatie") || /\balcohol|\bhoreca|\bterrasvergunning/.test(title)) {
+            return "bar";
+        }
+        if (/festiviteit|carbid/.test(title)) {
+            return "evenement";
+        }
+        if (/\b(kappen|vellen|kapvergunning|velvergunning|kapmelding)\b/.test(title)) {
+            return "boomkap";
+        }
+        if (
+            /kamerverhuur|kamerbewoning|woonvorming|opkoopbescherming|leegstands?wet|verhuurvergunning|woningomzetting|woningonttrekking|woningsplitsing|splitsingsvergunning|splitsen van (de |een |het )?(bestaande )?(boven|beneden)?(woning|woonhuis|appartement)/.test(
+                title
+            )
+        ) {
+            return "kamerverhuur";
+        }
+        if (title.includes("tijdelijke verkeersmaatregel")) {
+            return "tvm";
+        }
+        if (type === "verkeersbesluit of -mededeling" || /\b(in|uit)rit(ten)?\b|\buitweg(en)?\b|verkeersbesluit/.test(title)) {
+            return "verkeer";
+        }
+        if (/reclame|spandoek|driehoeksbord/.test(title)) {
+            return "reclame";
+        }
+        if (
+            /containers?\b|steigers?\b|hoogwerker|verhuislift|bouwplaats|bouwkeet|schaftkeet|bouwobject|bouwmateria|bouwdepot|opslagdepot|bouwhek|afzethek|betonwagen|betonpomp|betonmixer|obstakels? op|kraan\b|\b(objecten|voorwerpen) (op|aan|in|boven) /.test(
+                title
+            )
+        ) {
+            return "container";
+        }
+        if (
+            /gemeentegrond|didam[- ]arrest|snippergroen|restgroen|reststrook/.test(title) ||
+            (!title.includes("omgevingsvergunning") &&
+                /verkoop|verkopen|verhuur|verhuren|uitgifte|pacht|opstal|grondruil|koopovereenkomst|ingebruikgeving/.test(title) &&
+                /\bgrond(en)?\b|bouwgrond|perceel|percelen|kavel|onroerende? (zaak|zaken|goed)/.test(title.replace(/op grond van/g, "")))
+        ) {
+            return "grond";
+        }
+        if (
+            /\bbodem|grondwater|bagger|toepassen van grond|milieubelastend|activiteiten leefomgeving|milieumelding|sanering|stookontheffing|verbranden|maatwerkvoorschrift|mobiel breken|verbrandingsmotor|mobiele? puinbre|\blozen\b|\blozing/.test(
+                title
+            )
+        ) {
+            return "milieu";
+        }
+        if (
+            /kabels?\b|kabelgoot|bekabeling|\bleiding(en)?\b|(gas|water|druk|riool|riolerings|transport|warmte|hoofd|huisaansluit)leiding(en)?\b|glasvezel|telecomkast|telecommunicatie|proefsleu|instemmingsbesluit|warmtenet/.test(
+                title
+            )
+        ) {
+            return "kabels";
+        }
+        if (
+            /asbest|\bsloop|\bslopen\b/.test(title) ||
+            (type === "ruimtelijke ordening" &&
+                /\b(ver|aan|uit|op)?bouw(en)?\b|nieuwbouw|dakkapel|dakopbouw|bijgebouw|schuur|kozijn|zonnepane|warmtepomp|gevel|erfafscheiding|carport|overkapping|fundering|veranda|constructie/.test(
+                    title
+                ))
+        ) {
             return "constructie";
         }
         return "wetboek"; // By No machine-readable author provided. Chris-martin assumed (based on copyright claims). Own work assumed (based on copyright claims)., CC BY-SA 3.0, https://commons.wikimedia.org/w/index.php?curid=1010176
@@ -1518,15 +1750,65 @@ window.initMap = async function initMap() {
             console.error("Unknown period");
         }
         const detailsElm = siteInfoElm.querySelector("details");
+        const closeButton = document.getElementById("siteInfoClose");
         siteInfoElm.replaceChildren(
             boldTitle,
             " — Bekijk recent verleende vergunningen, aanvragen en andere bekendmakingen op de kaart. De gemeente ",
             municipalityLink,
             " wordt nu getoond. " + periodText
         );
+        if (closeButton) {
+            siteInfoElm.prepend(closeButton);
+            // Hidden until the next page load. The map takes over the space.
+            closeButton.onclick = function () {
+                siteInfoElm.hidden = true;
+            };
+        }
         if (detailsElm) {
             siteInfoElm.appendChild(detailsElm);
         }
+    }
+
+    /**
+     * List the most recent publications of the shown municipality in the "Meer informatie" section.
+     * @returns {void}
+     */
+    function updateRecentPublications() {
+        const maxPublications = 10;
+        const containerElm = document.getElementById("recentPublications");
+        if (!containerElm) {
+            return;
+        }
+        // Sort a copy, newest first: live publications are appended in batches.
+        const recentPublications = appState.publicationsArray
+            .slice()
+            .sort(function (a, b) {
+                return getMarkerZIndex(b) - getMarkerZIndex(a);
+            })
+            .slice(0, maxPublications);
+        containerElm.replaceChildren();
+        if (recentPublications.length === 0) {
+            return;
+        }
+        const heading = document.createElement("h2");
+        heading.textContent = "Nieuwste bekendmakingen in " + appState.activeMunicipality;
+        const list = document.createElement("ul");
+        recentPublications.forEach(function (publication) {
+            const item = document.createElement("li");
+            const dateText = publication.date.toLocaleDateString("nl-NL", { "year": "numeric", "month": "long", "day": "numeric" });
+            const parsedUrl = parseHttpUrl(publication.urlDoc);
+            let titleElm = document.createElement("span");
+            if (parsedUrl !== null) {
+                titleElm = document.createElement("a");
+                titleElm.href = parsedUrl.href;
+                titleElm.target = "_blank";
+                titleElm.rel = "noopener noreferrer";
+            }
+            titleElm.textContent = publication.title;
+            item.append(dateText + ": ", titleElm);
+            list.appendChild(item);
+        });
+        containerElm.append(heading, list);
     }
 
     /**
@@ -1732,6 +2014,7 @@ window.initMap = async function initMap() {
         newPublications.forEach(function (publication) {
             publications.push(publication);
         });
+        updateRecentPublications();
         appState.isMoreDataExpected = isMoreDataAvailable;
         appState.activeMarkerRuns += 1;
         addMarkerChunk(publications, startRecord, publications.length);
@@ -3100,6 +3383,7 @@ window.initMap = async function initMap() {
     function loadRecentPublications(municipality) {
         setLoadingIndicatorVisibility("show");
         setPublications([]);
+        updateRecentPublications(); // Don't show those of the previous municipality while loading.
         hideActiveMunicipalityMarker();
         // Reset the live start date: it is narrowed down per municipality below,
         // so without this a municipality without history would inherit the date

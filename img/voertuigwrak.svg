@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="350" height="450" viewBox="0 0 350 450">
+  <title>Voertuigwrak: auto aan een takelhaak</title>
+  <path d="M175 12 C85 12 18 78 18 165 C18 267 92 361 175 438 C258 361 332 267 332 165 C332 78 265 12 175 12 Z" fill="#a44d60" stroke="#173444" stroke-width="10" stroke-linejoin="round"/>
+  <circle cx="175" cy="165" r="122" fill="#ffffff"/>
+  <path d="M175 60 V84" fill="none" stroke="#173444" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M175 84 A14 14 0 1 1 160 100" fill="none" stroke="#173444" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="rotate(-14 175 180)">
+  <path d="M84 206 V176 Q84 166 94 163 L116 157 L138 130 Q142 125 149 125 H204 Q211 125 215 130 L236 158 L256 163 Q266 166 266 176 V206 Z" fill="#173444"/>
+  <path d="M134 157 L150 138 H171 V157 Z M181 138 H201 L215 157 H181 Z" fill="#ffffff"/>
+  <circle cx="124" cy="206" r="20" fill="#173444" stroke="#ffffff" stroke-width="8"/>
+  <circle cx="226" cy="206" r="20" fill="#173444" stroke="#ffffff" stroke-width="8"/>
+  </g>
+</svg>
