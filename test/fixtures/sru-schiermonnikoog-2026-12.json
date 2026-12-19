@@ -1,0 +1,557 @@
+{
+    "searchRetrieveResponse": {
+        "version": 2.0,
+        "numberOfRecords": 6,
+        "records": {
+            "record": [
+                {
+                    "recordSchema": "http:\/\/standaarden.overheid.nl\/sru\/",
+                    "recordPacking": "xml",
+                    "recordData": {
+                        "gzd": {
+                            "originalData": {
+                                "meta": {
+                                    "owmskern": {
+                                        "identifier": "gmb-2026-585111",
+                                        "title": "Melding voor een incidentele festiviteit voor mechanische muziek op 28 december 2026 aan Reeweg 25 te Schiermonnikoog",
+                                        "language": "nl",
+                                        "type": { "scheme": "OVERHEIDop.Rubriek", "$": "evenementmelding" },
+                                        "creator": { "scheme": "OVERHEID.Gemeente", "$": "Schiermonnikoog" },
+                                        "modified": "2026-12-17",
+                                        "authority": { "scheme": "OVERHEID.Gemeente", "$": "Schiermonnikoog" }
+                                    },
+                                    "owmsmantel": {
+                                        "available": "2026-12-17",
+                                        "date": "2026-12-17",
+                                        "hasVersion": {
+                                            "resourceIdentifier": "https:\/\/zoek.officielebekendmakingen.nl\/gmb-2026-585111.html",
+                                            "$": 1
+                                        },
+                                        "subject": {
+                                            "scheme": "OVERHEID.TaxonomieBeleidsagendaDecentraal",
+                                            "$": "Cultuur en recreatie | Organisatie en beleid"
+                                        },
+                                        "publisher": { "scheme": "OVERHEID.Gemeente", "$": "Schiermonnikoog" }
+                                    },
+                                    "tpmeta": {
+                                        "product-area": "officielepublicaties",
+                                        "content-area": "officielepublicaties\/gmb\/2026",
+                                        "jaargang": 2026,
+                                        "organisatietype": { "scheme": "OVERHEID.Organisatietype", "$": "gemeente" },
+                                        "publicatienummer": 585111,
+                                        "publicatienaam": "Gemeenteblad",
+                                        "gebiedsmarkering": {
+                                            "scheme": "OVERHEIDop.locatietype",
+                                            "Adres": {
+                                                "geometrie": "POINT(206760.905 609642.71)",
+                                                "locatiepunt": "53.4704617995266 6.16666063806982",
+                                                "locatiegebied": "53.470462,6.1666606",
+                                                "huisnummer": 25,
+                                                "ligtInGemeente": "Schiermonnikoog",
+                                                "postcode": "9166PW",
+                                                "straatnaam": "Reeweg",
+                                                "woonplaats": "Schiermonnikoog"
+                                            }
+                                        },
+                                        "datumTijdstipWijzigingWork": "2026-12-17T10:56:19.6912172+01:00",
+                                        "datumTijdstipWijzigingExpression": "2026-12-17T10:56:19.6912172+01:00"
+                                    }
+                                }
+                            },
+                            "enrichedData": {
+                                "url": "https:\/\/repository.overheid.nl\/frbr\/officielepublicaties\/gmb\/2026\/gmb-2026-585111\/1\/xml\/gmb-2026-585111.xml",
+                                "preferredUrl": "https:\/\/zoek.officielebekendmakingen.nl\/gmb-2026-585111.html",
+                                "itemUrl": [
+                                    {
+                                        "manifestation": "html",
+                                        "$": "https:\/\/repository.overheid.nl\/frbr\/officielepublicaties\/gmb\/2026\/gmb-2026-585111\/1\/html\/gmb-2026-585111.html"
+                                    },
+                                    {
+                                        "manifestation": "metadata",
+                                        "$": "https:\/\/repository.overheid.nl\/frbr\/officielepublicaties\/gmb\/2026\/gmb-2026-585111\/1\/metadata\/metadata.xml"
+                                    },
+                                    {
+                                        "manifestation": "metadataowms",
+                                        "$": "https:\/\/repository.overheid.nl\/frbr\/officielepublicaties\/gmb\/2026\/gmb-2026-585111\/1\/metadataowms\/metadata_owms.xml"
+                                    },
+                                    {
+                                        "manifestation": "odt",
+                                        "$": "https:\/\/repository.overheid.nl\/frbr\/officielepublicaties\/gmb\/2026\/gmb-2026-585111\/1\/odt\/gmb-2026-585111.odt"
+                                    },
+                                    {
+                                        "manifestation": "pdf",
+                                        "$": "https:\/\/repository.overheid.nl\/frbr\/officielepublicaties\/gmb\/2026\/gmb-2026-585111\/1\/pdf\/gmb-2026-585111.pdf"
+                                    },
+                                    {
+                                        "manifestation": "xml",
+                                        "$": "https:\/\/repository.overheid.nl\/frbr\/officielepublicaties\/gmb\/2026\/gmb-2026-585111\/1\/xml\/gmb-2026-585111.xml"
+                                    }
+                                ],
+                                "timestamp": "2026-12-17T10:58:06.105707+01:00"
+                            }
+                        }
+                    },
+                    "recordPosition": 1
+                },
+                {
+                    "recordSchema": "http:\/\/standaarden.overheid.nl\/sru\/",
+                    "recordPacking": "xml",
+                    "recordData": {
+                        "gzd": {
+                            "originalData": {
+                                "meta": {
+                                    "owmskern": {
+                                        "identifier": "gmb-2026-591766",
+                                        "title": "Voorbereidingsbesluit Torenstreek 1, Schiermonnikoog",
+                                        "language": "nl",
+                                        "type": { "scheme": "OVERHEIDop.Rubriek", "$": "ruimtelijk plan of omgevingsdocument" },
+                                        "creator": { "scheme": "OVERHEID.Gemeente", "$": "Schiermonnikoog" },
+                                        "modified": "2026-12-17"
+                                    },
+                                    "owmsmantel": {
+                                        "alternative": "Voorbereidingsbesluit Torenstreek 1, Schiermonnikoog",
+                                        "available": "2026-12-17",
+                                        "date": "2026-12-17",
+                                        "hasVersion": {
+                                            "resourceIdentifier": "https:\/\/zoek.officielebekendmakingen.nl\/gmb-2026-591766.html",
+                                            "$": 1
+                                        },
+                                        "subject": { "scheme": "OVERHEID.TaxonomieBeleidsagenda", "$": "Ruimte en infrastructuur" },
+                                        "publisher": { "scheme": "OVERHEID.Gemeente", "$": "Schiermonnikoog" }
+                                    },
+                                    "tpmeta": {
+                                        "product-area": "officielepublicaties",
+                                        "content-area": "officielepublicaties\/gmb\/2026",
+                                        "betreftRegeling": "CVDR773797_1",
+                                        "datumOndertekening": "2026-12-15",
+                                        "jaargang": 2026,
+                                        "organisatietype": { "scheme": "OVERHEID.Organisatietype", "$": "gemeente" },
+                                        "publicatienummer": 591766,
+                                        "publicatienaam": "Gemeenteblad",
+                                        "gebiedsmarkering": {
+                                            "scheme": "OVERHEIDop.locatietype",
+                                            "Gemeente": { "gemeentenaam": { "scheme": "OVERHEID.Gemeente", "$": "Schiermonnikoog" } }
+                                        },
+                                        "datumTijdstipWijzigingWork": "2026-12-17T11:09:41.1206341+01:00",
+                                        "datumTijdstipWijzigingExpression": "2026-12-17T11:09:41.1206341+01:00"
+                                    }
+                                }
+                            },
+                            "enrichedData": {
+                                "url": "https:\/\/repository.overheid.nl\/frbr\/officielepublicaties\/gmb\/2026\/gmb-2026-591766\/1\/xml\/gmb-2026-591766.xml",
+                                "preferredUrl": "https:\/\/zoek.officielebekendmakingen.nl\/gmb-2026-591766.html",
+                                "itemUrl": [
+                                    {
+                                        "manifestation": "html",
+                                        "$": "https:\/\/repository.overheid.nl\/frbr\/officielepublicaties\/gmb\/2026\/gmb-2026-591766\/1\/html\/gmb-2026-591766.html"
+                                    },
+                                    {
+                                        "manifestation": "metadata",
+                                        "$": "https:\/\/repository.overheid.nl\/frbr\/officielepublicaties\/gmb\/2026\/gmb-2026-591766\/1\/metadata\/metadata.xml"
+                                    },
+                                    {
+                                        "manifestation": "metadataowms",
+                                        "$": "https:\/\/repository.overheid.nl\/frbr\/officielepublicaties\/gmb\/2026\/gmb-2026-591766\/1\/metadataowms\/metadata_owms.xml"
+                                    },
+                                    {
+                                        "manifestation": "pdf",
+                                        "$": "https:\/\/repository.overheid.nl\/frbr\/officielepublicaties\/gmb\/2026\/gmb-2026-591766\/1\/pdf\/gmb-2026-591766.pdf"
+                                    },
+                                    {
+                                        "manifestation": "xml",
+                                        "$": "https:\/\/repository.overheid.nl\/frbr\/officielepublicaties\/gmb\/2026\/gmb-2026-591766\/1\/xml\/gmb-2026-591766.xml"
+                                    }
+                                ],
+                                "timestamp": "2026-12-17T11:27:14.721591+01:00"
+                            }
+                        }
+                    },
+                    "recordPosition": 2
+                },
+                {
+                    "recordSchema": "http:\/\/standaarden.overheid.nl\/sru\/",
+                    "recordPacking": "xml",
+                    "recordData": {
+                        "gzd": {
+                            "originalData": {
+                                "meta": {
+                                    "owmskern": {
+                                        "identifier": "gmb-2026-573183",
+                                        "title": "Aanvraag vergunning voor het geheel vervangen van de recreatiewoning (zaaknr. 584514)",
+                                        "language": "nl",
+                                        "type": { "scheme": "OVERHEIDop.Rubriek", "$": "omgevingsvergunning" },
+                                        "creator": { "scheme": "OVERHEID.Gemeente", "$": "Schiermonnikoog" },
+                                        "modified": "2026-12-10",
+                                        "authority": { "scheme": "OVERHEID.Gemeente", "$": "Schiermonnikoog" }
+                                    },
+                                    "owmsmantel": {
+                                        "available": "2026-12-10",
+                                        "date": "2026-12-10",
+                                        "hasVersion": {
+                                            "resourceIdentifier": "https:\/\/zoek.officielebekendmakingen.nl\/gmb-2026-573183.html",
+                                            "$": 1
+                                        },
+                                        "subject": {
+                                            "scheme": "OVERHEID.TaxonomieBeleidsagendaDecentraal",
+                                            "$": "Ruimte en infrastructuur | Organisatie en beleid"
+                                        },
+                                        "publisher": { "scheme": "OVERHEID.Gemeente", "$": "Schiermonnikoog" }
+                                    },
+                                    "tpmeta": {
+                                        "product-area": "officielepublicaties",
+                                        "content-area": "officielepublicaties\/gmb\/2026",
+                                        "activiteit": { "scheme": "OVERHEIDop.ActiviteitOmgevingsvergunning", "$": "bouwen" },
+                                        "jaargang": 2026,
+                                        "organisatietype": { "scheme": "OVERHEID.Organisatietype", "$": "gemeente" },
+                                        "publicatienummer": 573183,
+                                        "publicatienaam": "Gemeenteblad",
+                                        "gebiedsmarkering": {
+                                            "scheme": "OVERHEIDop.locatietype",
+                                            "Woonplaats": {
+                                                "geometrie": "MULTIPOLYGON(((221000 615500,220000 615750,219000 615500,219000 617500,217000 616000,208000 614500,204000 615500,203000 612500,199000 612000,201000 605000,208649 603300,219000 607098,219000 612750,220000 612750,221000 612500,221150 612600,222366 612459,222814 612559,223210 612860,223387 613173,223440 613769,223251 614584,222921 615080,222472 615452,222177 615505,221728 615535,221326 615529,221000 615500)))",
+                                                "geometrielabel": "Schiermonnikoog, Schiermonnikoog, Fryslân",
+                                                "ligtInGemeente": "Schiermonnikoog",
+                                                "gemeentenaam": "Schiermonnikoog"
+                                            }
+                                        },
+                                        "datumTijdstipWijzigingWork": "2026-12-10T09:10:58.2315673+01:00",
+                                        "datumTijdstipWijzigingExpression": "2026-12-10T09:10:58.2315673+01:00"
+                                    }
+                                }
+                            },
+                            "enrichedData": {
+                                "url": "https:\/\/repository.overheid.nl\/frbr\/officielepublicaties\/gmb\/2026\/gmb-2026-573183\/1\/xml\/gmb-2026-573183.xml",
+                                "preferredUrl": "https:\/\/zoek.officielebekendmakingen.nl\/gmb-2026-573183.html",
+                                "itemUrl": [
+                                    {
+                                        "manifestation": "html",
+                                        "$": "https:\/\/repository.overheid.nl\/frbr\/officielepublicaties\/gmb\/2026\/gmb-2026-573183\/1\/html\/gmb-2026-573183.html"
+                                    },
+                                    {
+                                        "manifestation": "metadata",
+                                        "$": "https:\/\/repository.overheid.nl\/frbr\/officielepublicaties\/gmb\/2026\/gmb-2026-573183\/1\/metadata\/metadata.xml"
+                                    },
+                                    {
+                                        "manifestation": "metadataowms",
+                                        "$": "https:\/\/repository.overheid.nl\/frbr\/officielepublicaties\/gmb\/2026\/gmb-2026-573183\/1\/metadataowms\/metadata_owms.xml"
+                                    },
+                                    {
+                                        "manifestation": "odt",
+                                        "$": "https:\/\/repository.overheid.nl\/frbr\/officielepublicaties\/gmb\/2026\/gmb-2026-573183\/1\/odt\/gmb-2026-573183.odt"
+                                    },
+                                    {
+                                        "manifestation": "pdf",
+                                        "$": "https:\/\/repository.overheid.nl\/frbr\/officielepublicaties\/gmb\/2026\/gmb-2026-573183\/1\/pdf\/gmb-2026-573183.pdf"
+                                    },
+                                    {
+                                        "manifestation": "xml",
+                                        "$": "https:\/\/repository.overheid.nl\/frbr\/officielepublicaties\/gmb\/2026\/gmb-2026-573183\/1\/xml\/gmb-2026-573183.xml"
+                                    }
+                                ],
+                                "timestamp": "2026-12-10T09:12:36.382577+01:00"
+                            }
+                        }
+                    },
+                    "recordPosition": 3
+                },
+                {
+                    "recordSchema": "http:\/\/standaarden.overheid.nl\/sru\/",
+                    "recordPacking": "xml",
+                    "recordData": {
+                        "gzd": {
+                            "originalData": {
+                                "meta": {
+                                    "owmskern": {
+                                        "identifier": "gmb-2026-575186",
+                                        "title": "Verkeersbesluit voor het intrekken van het verplaatsen van een bushaltebord aan Middenstreek te Schiermonnikoog",
+                                        "language": "nl",
+                                        "type": { "scheme": "OVERHEIDop.Rubriek", "$": "verkeersbesluit of -mededeling" },
+                                        "creator": { "scheme": "OVERHEID.Gemeente", "$": "Schiermonnikoog" },
+                                        "modified": "2026-12-10",
+                                        "authority": { "scheme": "OVERHEID.Gemeente", "$": "Schiermonnikoog" }
+                                    },
+                                    "owmsmantel": {
+                                        "alternative": "Gemeente Schiermonnikoog - intrekken van het verplaatsen van een bushaltebord - aan Middenstreek te Schiermonnikoog",
+                                        "available": "2026-12-10",
+                                        "date": "2026-12-10",
+                                        "hasVersion": {
+                                            "resourceIdentifier": "https:\/\/zoek.officielebekendmakingen.nl\/gmb-2026-575186.html",
+                                            "$": 1
+                                        },
+                                        "subject": { "scheme": "OVERHEID.TaxonomieBeleidsagendaDecentraal", "$": "Verkeer | Organisatie en beleid" },
+                                        "publisher": { "scheme": "OVERHEID.Gemeente", "$": "Schiermonnikoog" }
+                                    },
+                                    "tpmeta": {
+                                        "product-area": "officielepublicaties",
+                                        "content-area": "officielepublicaties\/gmb\/2026",
+                                        "jaargang": 2026,
+                                        "organisatietype": { "scheme": "OVERHEID.Organisatietype", "$": "gemeente" },
+                                        "publicatienummer": 575186,
+                                        "publicatienaam": "Gemeenteblad",
+                                        "typeVerkeersbesluit": {
+                                            "scheme": "OVERHEIDvb.TypeVerkeersbesluit",
+                                            "$": "plaatsing of verwijdering van verkeerstekens"
+                                        },
+                                        "vereisteVanBesluit": [
+                                            { "scheme": "OVERHEIDvb.VereisteVanBesluit", "$": "Het bepaalde in artikel 12 van het BABW" },
+                                            { "scheme": "OVERHEIDvb.VereisteVanBesluit", "$": "Wegenverkeerswet 1994, art. 15, lid 1" }
+                                        ],
+                                        "verkeersbordcode": "L3",
+                                        "wegcategorie": { "scheme": "OVERHEIDvb.Wegcategorie", "$": "Erftoegangsweg binnen de bebouwde kom" },
+                                        "weggebruiker": [
+                                            { "scheme": "OVERHEIDvb.Weggebruiker", "$": "bestuurders van een gelede vrachtwagen" },
+                                            {
+                                                "scheme": "OVERHEIDvb.Weggebruiker",
+                                                "$": "bestuurders van een motorrijwiel, scooter, personenauto of bestelauto"
+                                            },
+                                            {
+                                                "scheme": "OVERHEIDvb.Weggebruiker",
+                                                "$": "bestuurders van een ongelede vrachtwagen of ongelede autobus"
+                                            }
+                                        ],
+                                        "gebiedsmarkering": {
+                                            "scheme": "OVERHEIDop.locatietype",
+                                            "Weg": {
+                                                "geometrie": "MULTILINESTRING((205933 610474,206374 610510))",
+                                                "locatiegebied": "LINESTRING(6.1543282 53.47801,6.1609754 53.478291)",
+                                                "geometrielabel": "Middenstreek, Schiermonnikoog",
+                                                "ligtInGemeente": "Schiermonnikoog"
+                                            }
+                                        },
+                                        "datumTijdstipWijzigingWork": "2026-12-10T09:15:41.4935568+01:00",
+                                        "datumTijdstipWijzigingExpression": "2026-12-10T09:15:41.4935568+01:00"
+                                    }
+                                }
+                            },
+                            "enrichedData": {
+                                "url": "https:\/\/repository.overheid.nl\/frbr\/officielepublicaties\/gmb\/2026\/gmb-2026-575186\/1\/xml\/gmb-2026-575186.xml",
+                                "preferredUrl": "https:\/\/zoek.officielebekendmakingen.nl\/gmb-2026-575186.html",
+                                "itemUrl": [
+                                    {
+                                        "manifestation": "html",
+                                        "$": "https:\/\/repository.overheid.nl\/frbr\/officielepublicaties\/gmb\/2026\/gmb-2026-575186\/1\/html\/gmb-2026-575186.html"
+                                    },
+                                    {
+                                        "manifestation": "metadata",
+                                        "$": "https:\/\/repository.overheid.nl\/frbr\/officielepublicaties\/gmb\/2026\/gmb-2026-575186\/1\/metadata\/metadata.xml"
+                                    },
+                                    {
+                                        "manifestation": "metadataowms",
+                                        "$": "https:\/\/repository.overheid.nl\/frbr\/officielepublicaties\/gmb\/2026\/gmb-2026-575186\/1\/metadataowms\/metadata_owms.xml"
+                                    },
+                                    {
+                                        "manifestation": "odt",
+                                        "$": "https:\/\/repository.overheid.nl\/frbr\/officielepublicaties\/gmb\/2026\/gmb-2026-575186\/1\/odt\/gmb-2026-575186.odt"
+                                    },
+                                    {
+                                        "manifestation": "pdf",
+                                        "$": "https:\/\/repository.overheid.nl\/frbr\/officielepublicaties\/gmb\/2026\/gmb-2026-575186\/1\/pdf\/gmb-2026-575186.pdf"
+                                    },
+                                    {
+                                        "manifestation": "xml",
+                                        "$": "https:\/\/repository.overheid.nl\/frbr\/officielepublicaties\/gmb\/2026\/gmb-2026-575186\/1\/xml\/gmb-2026-575186.xml"
+                                    }
+                                ],
+                                "timestamp": "2026-12-10T09:20:29.236098+01:00"
+                            }
+                        }
+                    },
+                    "recordPosition": 4
+                },
+                {
+                    "recordSchema": "http:\/\/standaarden.overheid.nl\/sru\/",
+                    "recordPacking": "xml",
+                    "recordData": {
+                        "gzd": {
+                            "originalData": {
+                                "meta": {
+                                    "owmskern": {
+                                        "identifier": "gmb-2026-573197",
+                                        "title": "Toestemming voor het organiseren en houden van het evenement Midwinterfestival en het schenken van zwak-alcoholische dranken op 29 december op het Willemshof te Schiermonnikoog",
+                                        "language": "nl",
+                                        "type": { "scheme": "OVERHEIDop.Rubriek", "$": "evenementenvergunning" },
+                                        "creator": { "scheme": "OVERHEID.Gemeente", "$": "Schiermonnikoog" },
+                                        "modified": "2026-12-10",
+                                        "authority": { "scheme": "OVERHEID.Gemeente", "$": "Schiermonnikoog" }
+                                    },
+                                    "owmsmantel": {
+                                        "available": "2026-12-10",
+                                        "date": "2026-12-10",
+                                        "hasVersion": {
+                                            "resourceIdentifier": "https:\/\/zoek.officielebekendmakingen.nl\/gmb-2026-573197.html",
+                                            "$": 1
+                                        },
+                                        "subject": [
+                                            {
+                                                "scheme": "OVERHEID.TaxonomieBeleidsagendaDecentraal",
+                                                "$": "Cultuur en recreatie | Organisatie en beleid"
+                                            },
+                                            {
+                                                "scheme": "OVERHEID.TaxonomieBeleidsagendaDecentraal",
+                                                "$": "Openbare orde en veiligheid | Organisatie en beleid"
+                                            }
+                                        ],
+                                        "publisher": { "scheme": "OVERHEID.Gemeente", "$": "Schiermonnikoog" }
+                                    },
+                                    "tpmeta": {
+                                        "product-area": "officielepublicaties",
+                                        "content-area": "officielepublicaties\/gmb\/2026",
+                                        "jaargang": 2026,
+                                        "organisatietype": { "scheme": "OVERHEID.Organisatietype", "$": "gemeente" },
+                                        "publicatienummer": 573197,
+                                        "publicatienaam": "Gemeenteblad",
+                                        "gebiedsmarkering": {
+                                            "scheme": "OVERHEIDop.locatietype",
+                                            "Weg": {
+                                                "geometrie": "MULTILINESTRING((206468 610551,206454 610573,206420 610559),(206420 610559,206468 610551),(206380 610559,206420 610559))",
+                                                "locatiegebied": [
+                                                    "LINESTRING(6.1623977 53.47865,6.1621905 53.478849,6.1616761 53.478727)",
+                                                    "LINESTRING(6.1616761 53.478727,6.1623977 53.47865)",
+                                                    "LINESTRING(6.1610737 53.478731,6.1616761 53.478727)"
+                                                ],
+                                                "geometrielabel": "Willemshof, Schiermonnikoog",
+                                                "ligtInGemeente": "Schiermonnikoog"
+                                            }
+                                        },
+                                        "datumTijdstipWijzigingWork": "2026-12-10T09:11:13.2288662+01:00",
+                                        "datumTijdstipWijzigingExpression": "2026-12-10T09:11:13.2288662+01:00"
+                                    }
+                                }
+                            },
+                            "enrichedData": {
+                                "url": "https:\/\/repository.overheid.nl\/frbr\/officielepublicaties\/gmb\/2026\/gmb-2026-573197\/1\/xml\/gmb-2026-573197.xml",
+                                "preferredUrl": "https:\/\/zoek.officielebekendmakingen.nl\/gmb-2026-573197.html",
+                                "itemUrl": [
+                                    {
+                                        "manifestation": "html",
+                                        "$": "https:\/\/repository.overheid.nl\/frbr\/officielepublicaties\/gmb\/2026\/gmb-2026-573197\/1\/html\/gmb-2026-573197.html"
+                                    },
+                                    {
+                                        "manifestation": "metadata",
+                                        "$": "https:\/\/repository.overheid.nl\/frbr\/officielepublicaties\/gmb\/2026\/gmb-2026-573197\/1\/metadata\/metadata.xml"
+                                    },
+                                    {
+                                        "manifestation": "metadataowms",
+                                        "$": "https:\/\/repository.overheid.nl\/frbr\/officielepublicaties\/gmb\/2026\/gmb-2026-573197\/1\/metadataowms\/metadata_owms.xml"
+                                    },
+                                    {
+                                        "manifestation": "odt",
+                                        "$": "https:\/\/repository.overheid.nl\/frbr\/officielepublicaties\/gmb\/2026\/gmb-2026-573197\/1\/odt\/gmb-2026-573197.odt"
+                                    },
+                                    {
+                                        "manifestation": "pdf",
+                                        "$": "https:\/\/repository.overheid.nl\/frbr\/officielepublicaties\/gmb\/2026\/gmb-2026-573197\/1\/pdf\/gmb-2026-573197.pdf"
+                                    },
+                                    {
+                                        "manifestation": "xml",
+                                        "$": "https:\/\/repository.overheid.nl\/frbr\/officielepublicaties\/gmb\/2026\/gmb-2026-573197\/1\/xml\/gmb-2026-573197.xml"
+                                    }
+                                ],
+                                "timestamp": "2026-12-10T09:12:55.362593+01:00"
+                            }
+                        }
+                    },
+                    "recordPosition": 5
+                },
+                {
+                    "recordSchema": "http:\/\/standaarden.overheid.nl\/sru\/",
+                    "recordPacking": "xml",
+                    "recordData": {
+                        "gzd": {
+                            "originalData": {
+                                "meta": {
+                                    "owmskern": {
+                                        "identifier": "gmb-2026-573186",
+                                        "title": "Aanvraag vergunning voor het kappen van 2 bomen aan de Elimpad 8 (zaaknr. 584564)",
+                                        "language": "nl",
+                                        "type": { "scheme": "OVERHEIDop.Rubriek", "$": "omgevingsvergunning" },
+                                        "creator": { "scheme": "OVERHEID.Gemeente", "$": "Schiermonnikoog" },
+                                        "modified": "2026-12-10",
+                                        "authority": { "scheme": "OVERHEID.Gemeente", "$": "Schiermonnikoog" }
+                                    },
+                                    "owmsmantel": {
+                                        "available": "2026-12-10",
+                                        "date": "2026-12-10",
+                                        "hasVersion": {
+                                            "resourceIdentifier": "https:\/\/zoek.officielebekendmakingen.nl\/gmb-2026-573186.html",
+                                            "$": 1
+                                        },
+                                        "subject": {
+                                            "scheme": "OVERHEID.TaxonomieBeleidsagendaDecentraal",
+                                            "$": "Ruimte en infrastructuur | Organisatie en beleid"
+                                        },
+                                        "publisher": { "scheme": "OVERHEID.Gemeente", "$": "Schiermonnikoog" }
+                                    },
+                                    "tpmeta": {
+                                        "product-area": "officielepublicaties",
+                                        "content-area": "officielepublicaties\/gmb\/2026",
+                                        "activiteit": { "scheme": "OVERHEIDop.ActiviteitOmgevingsvergunning", "$": "bouwen" },
+                                        "jaargang": 2026,
+                                        "organisatietype": { "scheme": "OVERHEID.Organisatietype", "$": "gemeente" },
+                                        "publicatienummer": 573186,
+                                        "publicatienaam": "Gemeenteblad",
+                                        "gebiedsmarkering": {
+                                            "scheme": "OVERHEIDop.locatietype",
+                                            "Adres": {
+                                                "geometrie": "POINT(206120 611013)",
+                                                "locatiepunt": "53.4828346074107 6.1572313157176",
+                                                "locatiegebied": "53.482835,6.1572313",
+                                                "huisnummer": 8,
+                                                "ligtInGemeente": "Schiermonnikoog",
+                                                "postcode": "9166RT",
+                                                "straatnaam": "Elimpad",
+                                                "woonplaats": "Schiermonnikoog"
+                                            }
+                                        },
+                                        "datumTijdstipWijzigingWork": "2026-12-10T09:10:56.406546+01:00",
+                                        "datumTijdstipWijzigingExpression": "2026-12-10T09:10:56.406546+01:00"
+                                    }
+                                }
+                            },
+                            "enrichedData": {
+                                "url": "https:\/\/repository.overheid.nl\/frbr\/officielepublicaties\/gmb\/2026\/gmb-2026-573186\/1\/xml\/gmb-2026-573186.xml",
+                                "preferredUrl": "https:\/\/zoek.officielebekendmakingen.nl\/gmb-2026-573186.html",
+                                "itemUrl": [
+                                    {
+                                        "manifestation": "html",
+                                        "$": "https:\/\/repository.overheid.nl\/frbr\/officielepublicaties\/gmb\/2026\/gmb-2026-573186\/1\/html\/gmb-2026-573186.html"
+                                    },
+                                    {
+                                        "manifestation": "metadata",
+                                        "$": "https:\/\/repository.overheid.nl\/frbr\/officielepublicaties\/gmb\/2026\/gmb-2026-573186\/1\/metadata\/metadata.xml"
+                                    },
+                                    {
+                                        "manifestation": "metadataowms",
+                                        "$": "https:\/\/repository.overheid.nl\/frbr\/officielepublicaties\/gmb\/2026\/gmb-2026-573186\/1\/metadataowms\/metadata_owms.xml"
+                                    },
+                                    {
+                                        "manifestation": "odt",
+                                        "$": "https:\/\/repository.overheid.nl\/frbr\/officielepublicaties\/gmb\/2026\/gmb-2026-573186\/1\/odt\/gmb-2026-573186.odt"
+                                    },
+                                    {
+                                        "manifestation": "pdf",
+                                        "$": "https:\/\/repository.overheid.nl\/frbr\/officielepublicaties\/gmb\/2026\/gmb-2026-573186\/1\/pdf\/gmb-2026-573186.pdf"
+                                    },
+                                    {
+                                        "manifestation": "xml",
+                                        "$": "https:\/\/repository.overheid.nl\/frbr\/officielepublicaties\/gmb\/2026\/gmb-2026-573186\/1\/xml\/gmb-2026-573186.xml"
+                                    }
+                                ],
+                                "timestamp": "2026-12-10T09:12:29.407203+01:00"
+                            }
+                        }
+                    },
+                    "recordPosition": 6
+                }
+            ]
+        },
+        "echoedSearchRetrieveRequest": {
+            "query": "c.product-area==officielepublicaties AND dt.available>=2026-12-07 AND dt.creator=\"Schiermonnikoog\" sortBy dt.available \/sort.descending",
+            "startRecord": 1,
+            "maximumRecords": 100,
+            "recordXMLEscaping": "xml",
+            "recordSchema": "http:\/\/standaarden.overheid.nl\/sru\/"
+        },
+        "resultCountPrecision": "info:srw\/vocabulary\/resultCountPrecision\/1\/estimate"
+    }
+}

@@ -47,7 +47,7 @@ jobs:
           for FILE in map.js map.css map.min.js map.min.css \
                       index.html package.json package-lock.json eslint.config.mjs \
                       .prettierrc .prettierignore .githooks/pre-commit.cjs \
-                      scripts/minify-css.mjs test/bezwaartermijn.test.mjs test/iconen.test.mjs .github/workflows/ci.yml \
+                      scripts/minify-css.mjs test/bezwaartermijn.test.mjs test/gemeentes.test.mjs test/iconen.test.mjs test/markers.test.mjs test/periodes.test.mjs test/publicaties.test.mjs .github/workflows/ci.yml \
                       .claude/skills/bekendmakingen/SKILL.md .opencode/skills/bekendmakingen/SKILL.md; do
             [ -f "$FILE" ] || { echo "ERROR: $FILE is missing from the sparse checkout"; exit 1; }
           done

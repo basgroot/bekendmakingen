@@ -109,6 +109,8 @@ window.initMap = async function initMap() {
     /**
      * Find the municipality by name, case insensitive. This must match: ?in=beverwijk
      * A former municipality resolves to the municipality it merged into: ?in=Weesp → Amsterdam.
+     * Another name from the "creators" list works as well: ?in='s-Gravenhage → Den Haag.
+     * The province may be left out: ?in=Bergen → Bergen (Noord-Holland).
      * @param {string} municipalityName Municipality name from the URL query parameter.
      * @returns {string|boolean} Municipality key or false if not found.
      */
@@ -128,6 +130,27 @@ window.initMap = async function initMap() {
             Object.keys(originToMunicipality).forEach(function (originName) {
                 if (originName.toLowerCase() === municipalityToFind) {
                     foundMunicipality = originToMunicipality[originName];
+                }
+            });
+        }
+        if (foundMunicipality === false) {
+            Object.keys(appState.municipalities).forEach(function (municipalityKey) {
+                const creators = appState.municipalities[municipalityKey].creators;
+                if (
+                    Array.isArray(creators) &&
+                    creators.some(function (name) {
+                        return name.toLowerCase() === municipalityToFind;
+                    })
+                ) {
+                    foundMunicipality = municipalityKey;
+                }
+            });
+        }
+        if (foundMunicipality === false) {
+            // Without the province there are two: "Bergen" opens the last one, Bergen (Noord-Holland), which is the largest.
+            Object.keys(appState.municipalities).forEach(function (municipalityKey) {
+                if (municipalityKey.replace(/ \(.*\)$/, "").toLowerCase() === municipalityToFind) {
+                    foundMunicipality = municipalityKey;
                 }
             });
         }
@@ -229,7 +252,7 @@ window.initMap = async function initMap() {
         const container = document.createElement("div");
 
         const img = document.createElement("img");
-        img.src = "img/" + iconName + ".svg";
+        img.src = cdnHost + "/img/" + iconName + ".svg";
         img.className = "info_window_image";
         img.alt = "";
         container.appendChild(img);
@@ -2932,11 +2955,15 @@ window.initMap = async function initMap() {
              */
             function processCoordinate(list, gebiedsmarkering) {
                 /**
-                 * Append a "lat lng" coordinate to the outer list, skipping exact duplicates (common when the same point appears as both the first and last vertex of a closed polygon).
+                 * Append a "lat lng" coordinate to the outer list, skipping unusable coordinates and exact duplicates (common when the same point appears as both the first and last vertex of a closed polygon).
                  * @param {string} coordinate "lat lng" coordinate string.
                  * @returns {void}
                  */
                 function addCoordinateToList(coordinate) {
+                    if (createCoordinate(coordinate) === null) {
+                        // Without this check the list is not empty, so the publication would not get its marker on the municipality center either.
+                        return;
+                    }
                     // Prevent duplicates:
                     if (list.includes(coordinate)) {
                         console.debug("Coordinate already added: " + coordinate);
@@ -3177,15 +3204,15 @@ window.initMap = async function initMap() {
                     inputRecord.recordData.gzd.originalData.meta.hasOwnProperty("tpmeta") &&
                     inputRecord.recordData.gzd.originalData.meta.tpmeta.hasOwnProperty("gebiedsmarkering")
                 ) {
-                    if (Array.isArray(inputRecord.recordData.gzd.originalData.meta.tpmeta.gebiedsmarkering)) {
-                        // Process one by one.
-                        inputRecord.recordData.gzd.originalData.meta.tpmeta.gebiedsmarkering.forEach(function (gebiedsmarkering) {
+                    // The array wrapper is omitted when there is only one.
+                    [inputRecord.recordData.gzd.originalData.meta.tpmeta.gebiedsmarkering].flat().forEach(function (gebiedsmarkering) {
+                        try {
                             processCoordinate(publication.location, gebiedsmarkering);
-                        });
-                    } else {
-                        // Process one.
-                        processCoordinate(publication.location, inputRecord.recordData.gzd.originalData.meta.tpmeta.gebiedsmarkering);
-                    }
+                        } catch (error) {
+                            // A malformed location must not discard the publication. Keep the usable locations.
+                            console.error("Error processing gebiedsmarkering: " + JSON.stringify(gebiedsmarkering, null, 4) + " Error: " + error);
+                        }
+                    });
                 }
                 appendPublication(publication);
             } catch (error) {
@@ -3376,7 +3403,8 @@ window.initMap = async function initMap() {
      * immediately. Only the remaining days are then requested from the much
      * slower SRU API, starting at the beginning of the day of the most recent
      * publication found, so publications added to that day afterwards are not
-     * missed. Duplicates from that overlap are skipped by appendPublication.
+     * missed. When the file of an older month fails to load, the live request
+     * starts before that month instead. Duplicates from that overlap are skipped by appendPublication.
      * @param {string} municipality Municipality to load.
      * @returns {void}
      */
@@ -3394,7 +3422,7 @@ window.initMap = async function initMap() {
                 // Not an error: the file of the running month only exists once
                 // the update workflow has run for the first time that month.
                 console.log("No history file for " + period + " (yet)");
-                return { "publications": [] };
+                return null;
             });
         });
         Promise.all(requests)
@@ -3404,10 +3432,17 @@ window.initMap = async function initMap() {
                     return;
                 }
                 let latestDate = null;
+                let isFileMissing = false;
+                // Oldest month first. The live request has to cover the days of a missing
+                // file, so the files after it must not move the start date past that gap.
                 responses.forEach(function (responseJson) {
+                    if (responseJson === null) {
+                        isFileMissing = true;
+                        return;
+                    }
                     responseJson.publications.forEach(function (publication) {
                         publication.date = new Date(publication.date);
-                        if (latestDate === null || publication.date > latestDate) {
+                        if (!isFileMissing && (latestDate === null || publication.date > latestDate)) {
                             latestDate = publication.date;
                         }
                         if (publication.date >= appState.requestPeriod.startDate) {

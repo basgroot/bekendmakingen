@@ -164,6 +164,23 @@ class SruParsingTests(unittest.TestCase):
         self.assertEqual(pubs[0]["location"], ["52.15517 5.387206"])
         self.assertEqual(len(warnings), 1)
 
+    def test_every_segment_of_an_area_is_kept(self):
+        # gmb-2026-573197 (Schiermonnikoog): one road, three segments.
+        segments = (
+            "LINESTRING(6.1623977 53.47865,6.1621905 53.478849,6.1616761 53.478727)",
+            "LINESTRING(6.1616761 53.478727,6.1623977 53.47865)",
+            "LINESTRING(6.1610737 53.478731,6.1616761 53.478727)",
+        )
+        areas = "".join(f"<locatiegebied>{segment}</locatiegebied>" for segment in segments)
+        for tag in ("Weg", "Vlak"):
+            geometry = f"<gebiedsmarkering><{tag}>{areas}</{tag}></gebiedsmarkering>"
+            with self.subTest(tag=tag):
+                pubs, _, _ = self.parse(RECORD_RESPONSE.replace("<available>", geometry + "<available>"))
+                self.assertEqual(
+                    pubs[0]["location"],
+                    ["53.47865 6.1623977", "53.478849 6.1621905", "53.478727 6.1616761", "53.478731 6.1610737"],
+                )
+
     def test_unexpected_geometry_error_is_not_treated_as_a_bad_coordinate(self):
         geometry = "<gebiedsmarkering><Punt><geometrie>POINT(155000  463000)</geometrie></Punt></gebiedsmarkering>"
         xml = RECORD_RESPONSE.replace("<available>", geometry + "<available>")

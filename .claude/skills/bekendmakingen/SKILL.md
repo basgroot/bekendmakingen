@@ -269,7 +269,7 @@ Many publications only have a generic type (`andere vergunning`, `ruimtelijke or
 | `constructie`   | Title is about asbestos or demolition, or type `ruimtelijke ordening` with a building term in the title                                                                        |
 | `wetboek`       | Fallback                                                                                                                                                                       |
 
-Every icon has four files: `img/<name>.svg` (350×450, popup), `img/<name>.png` and `img/<name>-highlight.png` (35×45, map) and `img/src/<name>.png` (700×900). The map loads the PNG files from GitHub Pages (`cdnHost`), so a new icon is missing on a local map until it is on `main`. The choice is tested with real titles in `test/iconen.test.mjs`.
+Every icon has four files: `img/<name>.svg` (350×450, popup), `img/<name>.png` and `img/<name>-highlight.png` (35×45, map) and `img/src/<name>.png` (700×900). The map and the popup load these files from GitHub Pages (`cdnHost`), not from the web server of the site, so a new icon is missing everywhere, also on a local map, until it is on `main`. The choice is tested with real titles in `test/iconen.test.mjs`.
 
 ---
 
@@ -381,7 +381,7 @@ The extracted date is the deadline; 6 weeks (42 days) are subtracted to derive t
 | `?center=` | `lat,lng`                           | Sets map centre                                     |
 | `?pub=`    | licence ID (e.g. `gmb-2023-56454`)  | Opens the info window for that publication directly |
 
-`?in=` is matched case insensitive (`getMunicipalityFromUrl`). A former municipality from an `origin` list resolves to the municipality it merged into, and the URL is rewritten to the current name: `?in=Weesp` → `?in=Amsterdam`. The combobox uses the same lookup (`getOriginToMunicipality`). A former municipality that was split over several successors (Boarnsterhim) resolves to the last one in `municipalities.json`.
+`?in=` is matched case insensitive (`getMunicipalityFromUrl`). A former municipality from an `origin` list resolves to the municipality it merged into, and the URL is rewritten to the current name: `?in=Weesp` → `?in=Amsterdam`. So does a name from a `creators` list: `?in='s-Gravenhage` → `?in=Den Haag`. Without its province, `?in=Bergen` opens Bergen (Noord-Holland). The combobox uses the same lookup (`getOriginToMunicipality`). A former municipality that was split over several successors (Boarnsterhim) resolves to the last one in `municipalities.json`.
 
 ---
 

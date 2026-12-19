@@ -308,6 +308,11 @@ def get_description(gzd_elm):
     return "-"
 
 
+def get_elm_texts(element, local_name):
+    """Extract the text of every descendant matching local_name (namespace-agnostic)."""
+    return [child.text.strip() for child in find_elements(element, local_name) if child.text and child.text.strip()]
+
+
 def process_coordinate(coord_list, gebiedsmarkering):
     """Extract coordinates from a gebiedsmarkering element into coord_list."""
 
@@ -359,7 +364,8 @@ def process_coordinate(coord_list, gebiedsmarkering):
     locatiepunt = get_elm_text(gebiedsmarkering, "locatiepunt")
     punt_elm = find_element(gebiedsmarkering, "Punt")
     punt_geometrie = get_elm_text(punt_elm, "geometrie") if punt_elm is not None else None
-    locatiegebied = get_elm_text(gebiedsmarkering, "locatiegebied")
+    # A road of several segments has one locatiegebied per segment.
+    locatiegebieden = get_elm_texts(gebiedsmarkering, "locatiegebied")
 
     children = list(gebiedsmarkering)
     tag_name = local_tag(children[0]) if children else None
@@ -370,10 +376,12 @@ def process_coordinate(coord_list, gebiedsmarkering):
         process_point_legacy(punt_geometrie)
     elif tag_name == "Adres" and locatiepunt:
         add_coord(locatiepunt)
-    elif tag_name in ("Vlak", "Perceel", "Buurt", "Wijk", "GeometrieRef") and locatiegebied:
-        process_polygon(locatiegebied)
-    elif tag_name in ("Weg", "Lijn") and locatiegebied:
-        process_line(locatiegebied)
+    elif tag_name in ("Vlak", "Perceel", "Buurt", "Wijk", "GeometrieRef"):
+        for locatiegebied in locatiegebieden:
+            process_polygon(locatiegebied)
+    elif tag_name in ("Weg", "Lijn"):
+        for locatiegebied in locatiegebieden:
+            process_line(locatiegebied)
     elif tag_name in ("Gemeente", "Woonplaats", "Waterschap", "Provincie"):
         pass  # Ignore: too coarse to place on the map
 

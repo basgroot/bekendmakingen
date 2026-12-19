@@ -1,0 +1,298 @@
+// Tests how the live response of the SRU API becomes publications on the map (addPublications).
+//
+// The functions are cut out of map.js, because that file is a classic browser script that
+// cannot be imported (see bezwaartermijn.test.mjs). fixtures/sru-schiermonnikoog-2026-12.json
+// is a complete, real response, fetched on 2026-12-19. The expected values come from its
+// records, not from the output of map.js.
+
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { beforeEach, mock, test } from "node:test";
+import { runInThisContext } from "node:vm";
+import { parse } from "espree";
+
+const FUNCTION_NAMES = [
+    "addLeadingZero",
+    "addPublications",
+    "appendPublication",
+    "createCoordinate",
+    "formatDate",
+    "getLicenseIdFromUrl",
+    "getPublicationKey",
+    "getUrlApi"
+];
+const source = readFileSync(new URL("../map.js", import.meta.url), "utf8");
+const response = JSON.parse(readFileSync(new URL("fixtures/sru-schiermonnikoog-2026-12.json", import.meta.url), "utf8"));
+
+/**
+ * Collect the source of the functions under test from map.js.
+ * @returns {string} Source code of all functions in FUNCTION_NAMES.
+ */
+function extractFunctions() {
+    const found = new Map();
+    const queue = [parse(source, { "ecmaVersion": "latest", "range": true })];
+    while (queue.length > 0) {
+        const node = queue.pop();
+        if (node.type === "FunctionDeclaration" && FUNCTION_NAMES.includes(node.id.name)) {
+            assert.ok(!found.has(node.id.name), `map.js declares ${node.id.name} more than once`);
+            found.set(node.id.name, source.slice(...node.range));
+        }
+        queue.push(
+            ...Object.values(node)
+                .flat()
+                .filter((child) => typeof child?.type === "string")
+        );
+    }
+    for (const name of FUNCTION_NAMES) {
+        assert.ok(found.has(name), `map.js has no function ${name}; update FUNCTION_NAMES in this test`);
+    }
+    return [...found.values()].join("\n");
+}
+
+// map.js logs every unusual record; that noise is kept out of the test report.
+const silentConsole = { "debug": () => {}, "error": () => {}, "log": () => {}, "warn": () => {} };
+const appState = {};
+const addPublications = runInThisContext(`(function (appState, console) {\n${extractFunctions()}\nreturn addPublications;\n})`)(
+    appState,
+    silentConsole
+);
+
+beforeEach(() => {
+    appState.publicationsArray = [];
+    appState.loadedUrlDocs = new Set();
+});
+
+/**
+ * Build a record with the fields that matter for one test.
+ * @param {!object} meta Fields to replace per section: owmskern, owmsmantel and tpmeta.
+ * @param {string} url Link to the publication.
+ * @returns {!object} Raw SRU record.
+ */
+function createRecord(meta = {}, url = "https://zoek.officielebekendmakingen.nl/gmb-2026-1.html") {
+    return {
+        "recordData": {
+            "gzd": {
+                "originalData": {
+                    "meta": {
+                        "owmskern": { "title": "Titel", "type": { "$": "andere vergunning" }, ...meta.owmskern },
+                        "owmsmantel": { "available": "2026-04-24", "abstract": "Omschrijving", ...meta.owmsmantel },
+                        "tpmeta": { ...meta.tpmeta }
+                    }
+                },
+                "enrichedData": { "preferredUrl": url }
+            }
+        }
+    };
+}
+
+/**
+ * Run records through map.js, as the live request does.
+ * @param {!Array<!object>} records Raw SRU records.
+ * @returns {!Array<!object>} Publications.
+ */
+function load(...records) {
+    // addPublications() changes the records, so every test gets its own copy.
+    addPublications(structuredClone({ "searchRetrieveResponse": { "numberOfRecords": records.length, "records": { "record": records } } }));
+    return appState.publicationsArray;
+}
+
+/**
+ * Get the locations of a publication with the given area marker(s).
+ * @param {*} gebiedsmarkering Area marker, or a list of them.
+ * @returns {!Array<string>} Locations.
+ */
+function getLocations(gebiedsmarkering) {
+    const publications = load(createRecord({ "tpmeta": { gebiedsmarkering } }));
+    assert.equal(publications.length, 1, "the publication must not disappear");
+    return publications[0].location;
+}
+
+/**
+ * Describe the local calendar day, which is what the map shows.
+ * @param {!Date} date Date.
+ * @returns {string} YYYY-MM-DD.
+ */
+function toDay(date) {
+    return [date.getFullYear(), date.getMonth() + 1, date.getDate()].map((part) => String(part).padStart(2, "0")).join("-");
+}
+
+// [licence ID, publication date, type, number of locations, first location, last location]
+// prettier-ignore
+const realRecords = [
+    ["gmb-2026-585111", "2026-12-17", "evenementmelding", 1, "53.4704617995266 6.16666063806982", "53.4704617995266 6.16666063806982"], // Adres
+    ["gmb-2026-591766", "2026-12-17", "ruimtelijk plan of omgevingsdocument", 0, undefined, undefined], // Gemeente
+    ["gmb-2026-573183", "2026-12-10", "bouwen", 0, undefined, undefined], // Woonplaats
+    ["gmb-2026-575186", "2026-12-10", "verkeersbesluit", 2, "53.47801 6.1543282", "53.478291 6.1609754"], // Weg
+    ["gmb-2026-573197", "2026-12-10", "evenementenvergunning", 4, "53.47865 6.1623977", "53.478731 6.1610737"], // Weg in three parts
+    ["gmb-2026-573186", "2026-12-10", "bouwen", 1, "53.4828346074107 6.1572313157176", "53.4828346074107 6.1572313157176"] // Adres
+];
+
+for (const [id, day, type, count, first, last] of realRecords) {
+    test(`echt record ${id}`, () => {
+        addPublications(structuredClone(response));
+        const publication = appState.publicationsArray.find(({ urlDoc }) => urlDoc.endsWith(`/${id}.html`));
+        assert.ok(publication, "the publication is missing");
+        const [sheet, year] = id.split("-");
+        assert.equal(publication.urlApi, `https://repository.overheid.nl/frbr/officielepublicaties/${sheet}/${year}/${id}/1/xml/${id}.xml`);
+        assert.equal(toDay(publication.date), day);
+        assert.equal(publication.type, type);
+        assert.equal(publication.location.length, count);
+        assert.equal(publication.location.at(0), first);
+        assert.equal(publication.location.at(-1), last);
+    });
+}
+
+// prettier-ignore
+const trafficTypes = [
+    ["aanwijzen parkeerplaats voor het opladen van elektrische voertuigen", "laadpaal"],
+    ["tijdelijke verkeersmaatregel van kortere duur dan 4 maanden", "tvm"],
+    ["tijdelijke verkeersmaatregel van langere duur dan 4 maanden", "tvm"],
+    ["regelmatig terugkerende tijdelijke verkeersmaatregel", "tvm"],
+    ["plaatsing of verwijdering van verkeerstekens", "verkeersbesluit"],
+    ["aanbrengen van voorzieningen ter regeling van het verkeer (fysieke maatregel)", "verkeersbesluit"],
+    ["maatregel(en) tot wijziging van de inrichting van de weg", "verkeersbesluit"]
+];
+
+for (const [value, type] of trafficTypes) {
+    test(`type ${type}: ${value}`, () => {
+        assert.equal(load(createRecord({ "tpmeta": { "typeVerkeersbesluit": { "$": value } } }))[0].type, type);
+    });
+}
+
+test("type: eerste activiteit telt, en gaat voor de rubriek", () => {
+    assert.equal(load(createRecord({ "tpmeta": { "activiteit": [{ "$": "kappen" }, { "$": "bouwen" }] } }))[0].type, "kappen");
+});
+
+test("type: onbekende activiteit of verkeersmaatregel valt terug op de rubriek", () => {
+    const [first, second] = load(
+        createRecord({ "tpmeta": { "activiteit": { "$": "nieuw" } } }, "https://zoek.officielebekendmakingen.nl/gmb-2026-1.html"),
+        createRecord({ "tpmeta": { "typeVerkeersbesluit": { "$": "nieuw" } } }, "https://zoek.officielebekendmakingen.nl/gmb-2026-2.html")
+    );
+    assert.equal(first.type, "andere vergunning");
+    assert.equal(second.type, "andere vergunning");
+});
+
+test("type: rubriek in kleine letters, eerste uit een lijst, en anders onbekend", () => {
+    assert.equal(load(createRecord({ "owmskern": { "type": [{ "$": " Beleidsregel " }, { "$": "x" }] } }))[0].type, "beleidsregel");
+    appState.loadedUrlDocs.clear();
+    const record = createRecord();
+    delete record.recordData.gzd.originalData.meta.owmskern.type;
+    assert.equal(load(record)[1].type, "onbekend");
+});
+
+test("titel en omschrijving vullen elkaar aan als er een ontbreekt of een getal is", () => {
+    const [noTitle, noAbstract, nothing] = load(
+        createRecord({ "owmskern": { "title": 12 } }, "https://zoek.officielebekendmakingen.nl/gmb-2026-3.html"),
+        createRecord({ "owmsmantel": { "abstract": 2024 } }, "https://zoek.officielebekendmakingen.nl/gmb-2026-2.html"),
+        createRecord({ "owmskern": { "title": 1 }, "owmsmantel": { "abstract": 2 } }, "https://zoek.officielebekendmakingen.nl/gmb-2026-1.html")
+    ).sort((a, b) => b.urlDoc.localeCompare(a.urlDoc));
+    assert.deepEqual([noTitle.title, noTitle.description], ["Omschrijving", "Omschrijving"]);
+    assert.deepEqual([noAbstract.title, noAbstract.description], ["Titel", "Titel"]);
+    assert.deepEqual([nothing.title, nothing.description], ["andere vergunning", "-"]);
+});
+
+test("datum valt terug op de wijzigingsdatum, en anders op vandaag", () => {
+    const changed = createRecord({ "tpmeta": { "datumTijdstipWijzigingWork": "2026-04-22T12:17:00+02:00" } });
+    delete changed.recordData.gzd.originalData.meta.owmsmantel.available;
+    assert.equal(toDay(load(changed)[0].date), "2026-04-22");
+
+    const undated = createRecord({}, "https://zoek.officielebekendmakingen.nl/gmb-2026-2.html");
+    delete undated.recordData.gzd.originalData.meta.owmsmantel.available;
+    mock.timers.enable({ "apis": ["Date"], "now": new Date("2026-12-19T12:00:00+01:00") });
+    try {
+        assert.equal(toDay(load(undated)[1].date), "2026-12-19");
+    } finally {
+        mock.timers.reset();
+    }
+});
+
+test("nieuwste publicatie staat vooraan, ongeacht de volgorde van de API", () => {
+    const days = ["2026-04-22", "2026-04-24", "2026-04-23"];
+    const records = days.map((available, i) =>
+        createRecord({ "owmsmantel": { available } }, `https://zoek.officielebekendmakingen.nl/gmb-2026-${i}.html`)
+    );
+    assert.deepEqual(
+        load(...records).map(({ date }) => toDay(date)),
+        ["2026-04-24", "2026-04-23", "2026-04-22"]
+    );
+});
+
+test("publicatie die al geladen is komt er niet dubbel in", () => {
+    load(createRecord());
+    assert.equal(load(createRecord()).length, 1);
+});
+
+test("link buiten officielebekendmakingen.nl heeft geen detailpagina", () => {
+    assert.equal(load(createRecord({}, "https://example.com/1.html"))[0].urlApi, "UNAVAILABLE");
+});
+
+test("pagina met een enkel record is geen lijst", () => {
+    assert.equal(addPublications({ "searchRetrieveResponse": { "numberOfRecords": 501, "records": { "record": createRecord() } } }), true);
+    assert.equal(appState.publicationsArray.length, 1);
+});
+
+test("leeg of onvolledig antwoord levert niets op", () => {
+    assert.equal(addPublications({ "searchRetrieveResponse": { "numberOfRecords": 0 } }), false);
+    assert.equal(addPublications({ "searchRetrieveResponse": { "numberOfRecords": 3 } }), false);
+    assert.equal(addPublications({ "searchRetrieveResponse": { "numberOfRecords": 3, "records": {} } }), false);
+    assert.deepEqual(appState.publicationsArray, []);
+});
+
+// prettier-ignore
+const areaFormats = [
+    ["vlak met een gat", { "Vlak": { "locatiegebied": "POLYGON((5.1 52.1,5.2 52.1,5.1 52.1),(5.3 52.3,5.4 52.4))" } }, ["52.1 5.1", "52.1 5.2", "52.3 5.3", "52.4 5.4"]],
+    ["vlak als lijn", { "Vlak": { "locatiegebied": "LINESTRING(5.1 52.1,5.2 52.2)" } }, ["52.1 5.1", "52.2 5.2"]],
+    ["vlak als oude reeks punten", { "Vlak": { "locatiegebied": "51.976387,4.6128864 51.976192,4.6125665" } }, ["51.976387 4.6128864", "51.976192 4.6125665"]],
+    ["vlak als los punt", { "Vlak": { "locatiegebied": "52.087781,5.1068402" } }, ["52.087781 5.1068402"]],
+    ["weg als los punt", { "Weg": { "locatiegebied": "52.087781,5.1068402" } }, ["52.087781 5.1068402"]],
+    ["wijk", { "Wijk": { "locatiegebied": "POLYGON((5.1 52.1,5.2 52.2))" } }, ["52.1 5.1", "52.2 5.2"]],
+    ["hele gemeente", { "Gemeente": { "gemeentenaam": { "$": "Amsterdam" } } }, []],
+    ["onbekende vorm naast een punt", [{ "Nieuw": {} }, { "Punt": { "locatiepunt": "52.1 5.1" } }], ["52.1 5.1"]]
+];
+
+for (const [name, gebiedsmarkering, expected] of areaFormats) {
+    test(`locatie: ${name}`, () => {
+        assert.deepEqual(getLocations(gebiedsmarkering), expected);
+    });
+}
+
+// The API gives both notations for these points, so its own conversion is the expected value.
+// prettier-ignore
+const rijksdriehoekPoints = [
+    ["POINT(155000  463000)", 52.15517, 5.387206], // Amersfoort, the origin of the system
+    ["POINT(124328  484971)", 52.3517889103752, 4.93702311343523],
+    ["POINT(119920  492169)", 52.4162153771811, 4.87157596471018],
+    ["POINT(206120  611013)", 53.4828346074107, 6.1572313157176],
+    ["POLYGON ((126436.30360450692 478405.4228386071))", 52.2928947027649, 4.96852309600665]
+];
+
+for (const [geometrie, lat, lng] of rijksdriehoekPoints) {
+    test(`locatie: Rijksdriehoek ${geometrie}`, () => {
+        const locations = getLocations({ "Punt": { geometrie } });
+        assert.equal(locations.length, 1);
+        const [actualLat, actualLng] = locations[0].split(" ").map(Number);
+        // 0.00001 degrees is about one metre.
+        assert.ok(Math.abs(actualLat - lat) < 0.00001, `latitude ${actualLat} is not ${lat}`);
+        assert.ok(Math.abs(actualLng - lng) < 0.00001, `longitude ${actualLng} is not ${lng}`);
+    });
+}
+
+const goodPoint = { "Punt": { "locatiepunt": "52.1 5.1" } };
+// The publication stays, without this location; without any location it is placed on the municipality center.
+// prettier-ignore
+const brokenAreas = [
+    ["punt zonder getal", { "Punt": { "geometrie": "POINT(geen  463000)" } }],
+    ["vlak met half punt", { "Vlak": { "locatiegebied": "POLYGON((5.1))" } }],
+    ["vlak zonder inhoud", { "Vlak": { "locatiegebied": null } }],
+    ["vlak met een woord", { "Vlak": { "locatiegebied": "POLYGON((geen 52.2))" } }],
+    ["lege markering", null]
+];
+
+for (const [name, broken] of brokenAreas) {
+    test(`kapotte locatie: ${name}`, () => {
+        assert.deepEqual(getLocations([broken, goodPoint]), ["52.1 5.1"]);
+        appState.publicationsArray = [];
+        appState.loadedUrlDocs.clear();
+        assert.deepEqual(getLocations(broken), []);
+    });
+}

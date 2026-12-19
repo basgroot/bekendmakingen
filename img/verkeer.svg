@@ -1,6 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="350" height="450" viewBox="0 0 350 450">
-  <title>Verkeersbesluit: wegwijzer</title>
+  <title>Verkeersbesluit: auto en verkeersbord</title>
   <path d="M175 12 C85 12 18 78 18 165 C18 267 92 361 175 438 C258 361 332 267 332 165 C332 78 265 12 175 12 Z" fill="#4272a7" stroke="#173444" stroke-width="10" stroke-linejoin="round"/>
   <circle cx="175" cy="165" r="122" fill="#ffffff"/>
-  <path d="M166.03 203.64 L166.03 255.56 L183.02 255.56 L183.02 203.64Z M105.62 177.21 L120.73 197.04 L232.1 197.04 L232.1 157.39 L120.73 157.39Z M166.03 136.63 L166.03 151.73 L183.02 151.73 L183.02 136.63Z M116.95 91.32 L116.95 130.02 L228.33 130.02 L243.43 112.09 L243.43 109.26 L229.27 91.32Z M166.98 76.22 L166.03 84.71 L183.02 84.71 L183.02 78.11 L178.3 72.44 L173.58 71.5 L170.75 72.44Z" fill="#173444" fill-rule="evenodd"/>
+  <g transform="translate(147 186) scale(0.79)"><path d="M-62 -2 L-46 -48 Q-42 -60 -30 -60 H30 Q42 -60 46 -48 L62 -2 Q76 4 76 20 V58 Q76 64 70 64 H54 Q48 64 48 58 V48 H-48 V58 Q-48 64 -54 64 H-70 Q-76 64 -76 58 V20 Q-76 4 -62 -2 Z" fill="#173444"/><path d="M-43 -6 L-32 -42 Q-31 -45 -27 -45 H27 Q31 -45 32 -42 L43 -6 Z" fill="#ffffff"/><circle cx="-50" cy="22" r="11" fill="#ffffff"/><circle cx="50" cy="22" r="11" fill="#ffffff"/><path d="M-24 18 H24 V28 H-24 Z" fill="#ffffff"/></g>
+  <path d="M240 130 V250" fill="none" stroke="#173444" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="240" cy="108" r="30" fill="#173444"/>
+  <path d="M222 102 H258 V114 H222 Z" fill="#ffffff"/>
 </svg>
