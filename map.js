@@ -1039,6 +1039,58 @@ window.initMap = async function initMap() {
     }
 
     /**
+     * Pass scrolling on a control to the map behind it. A pinch on a touchpad arrives as a wheel event too,
+     * and the browser would zoom the whole page instead of the map.
+     * @param {!WheelEvent} event Wheel event on one of our own controls.
+     * @returns {void}
+     */
+    function forwardWheelToMap(event) {
+        const control = event.currentTarget;
+        const elementBehind = document.elementsFromPoint(event.clientX, event.clientY).find(function (element) {
+            return !element.contains(control);
+        });
+        if (elementBehind) {
+            event.preventDefault();
+            event.stopPropagation();
+            elementBehind.dispatchEvent(new WheelEvent("wheel", event));
+        }
+    }
+
+    /**
+     * Let a pinch on the site info below the map zoom the middle of the map, instead of the whole page.
+     * Normal scrolling is left alone, because the site info has a scrollbar of its own.
+     * @param {!WheelEvent} event Wheel event on the site info. A pinch on a touchpad has ctrlKey set.
+     * @returns {void}
+     */
+    function forwardPinchToMap(event) {
+        if (!event.ctrlKey) {
+            return;
+        }
+        const mapElm = document.getElementById("map");
+        const bounds = mapElm.getBoundingClientRect();
+        const clientX = bounds.left + bounds.width / 2;
+        const clientY = bounds.top + bounds.height / 2;
+        // An open info window keeps the wheel events to itself, so skip it.
+        const target = document.elementsFromPoint(clientX, clientY).find(function (element) {
+            return mapElm.contains(element) && element.closest(".gm-style-iw-a") === null;
+        });
+        if (target) {
+            event.preventDefault();
+            target.dispatchEvent(
+                new WheelEvent("wheel", {
+                    "bubbles": true,
+                    "cancelable": true,
+                    "clientX": clientX,
+                    "clientY": clientY,
+                    "ctrlKey": true,
+                    "deltaMode": event.deltaMode,
+                    "deltaY": event.deltaY
+                })
+            );
+        }
+    }
+
+    /**
      * Create the drop down with all municipalities of The Netherlands.
      * Uses an input + datalist so the user can type to filter the list.
      * @returns {void}
@@ -1112,6 +1164,7 @@ window.initMap = async function initMap() {
                 combobox.value = combobox.dataset.previousValue || appState.activeMunicipality;
             }
         });
+        combobox.addEventListener("wheel", forwardWheelToMap, { "passive": false });
         combobox.classList.add("controlStyle");
         combobox.classList.add("municipalityCombo");
         controlDiv.appendChild(label);
@@ -1185,6 +1238,7 @@ window.initMap = async function initMap() {
             currentOptGroup.appendChild(createOption(period.key, period.val, period.key === selectedPeriod));
         });
         combobox.addEventListener("change", updatePeriodFilter);
+        combobox.addEventListener("wheel", forwardWheelToMap, { "passive": false });
         combobox.classList.add("controlStyle");
         controlDiv.appendChild(periodLabel);
         controlDiv.appendChild(combobox);
@@ -2654,6 +2708,7 @@ window.initMap = async function initMap() {
             }, 750);
         };
         containerElm.addEventListener("wheel", markUserZooming, { "passive": true });
+        document.getElementById("siteInfo")?.addEventListener("wheel", forwardPinchToMap, { "passive": false });
         containerElm.addEventListener("pointerdown", markUserZooming);
         containerElm.addEventListener("dblclick", markUserZooming);
         containerElm.addEventListener("keydown", function (event) {

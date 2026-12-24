@@ -7,6 +7,7 @@ from contextlib import redirect_stdout
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
+from urllib.parse import unquote
 
 import fetch_history
 
@@ -330,6 +331,19 @@ class BuildSourcesTests(unittest.TestCase):
             fetch_history.build_sources(["Oud", "Ander"], "Nieuw", creators),
             [("Nieuw", creators), ("Ander", "Ander")],
         )
+
+
+class BuildUrlTests(unittest.TestCase):
+    """The query itself."""
+
+    def test_only_municipalities_are_requested(self):
+        # "Zeeland" is a village in Maashorst, but as a creator it is the province, and it also partially
+        # matches "Rechtbank Zeeland-West-Brabant". The name cannot separate them, only the type of organisation.
+        data = {"origin": {"year": 2022, "municipalities": ["Landerd", "Schaijk", "Uden", "Zeeland"]}}
+        names = fetch_history.get_names(data, "Maashorst", 2016)
+        for _, creators in fetch_history.build_sources(names, "Maashorst", None):
+            url = fetch_history.build_url(creators, "2016-05-01", "2016-05-31", 1, 500)
+            self.assertIn(' AND w.organisatietype any "gemeente deelgemeente" ', unquote(url))
 
 
 if __name__ == "__main__":

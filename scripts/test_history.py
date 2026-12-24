@@ -215,6 +215,28 @@ class ValidationTests(unittest.TestCase):
             self.assertEqual(result.returncode, 1)
             self.assertIn(temporary.name, result.stderr)
 
+    def test_cli_blocks_a_municipal_publication_in_two_municipalities(self):
+        script = str(Path(validate_history.__file__).resolve())
+
+        def validate(blad, second_month="11"):
+            with tempfile.TemporaryDirectory() as directory:
+                subprocess.run(["git", "init", "-q", directory], check=True)
+                folder = Path(directory) / "history" / "2026"
+                folder.mkdir(parents=True)
+                for name, month in (("bergen", "11"), ("súdwest-fryslân", second_month)):
+                    pub = publication()
+                    pub["date"] = f"2026-{month}-05T00:00:00.000Z"
+                    pub["urlDoc"] = f"https://zoek.officielebekendmakingen.nl/{blad}-2026-1.html"
+                    (folder / f"{name}-2026-{month}.json").write_text(fetch_history.render([pub]), encoding="utf-8")
+                subprocess.run(["git", "add", "--", "history/"], cwd=directory, check=True)
+                return subprocess.run([sys.executable, script], cwd=directory, capture_output=True, text=True)
+
+        result = validate("gmb")
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("bergen-2026-11.json", result.stderr)
+        self.assertEqual(validate("bgr").returncode, 0)
+        self.assertEqual(validate("gmb", "10").returncode, 0)
+
 
 if __name__ == "__main__":
     unittest.main()
