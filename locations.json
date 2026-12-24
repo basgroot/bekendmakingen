@@ -1,0 +1,3862 @@
+{
+    "Aa en Hunze": {
+        "type": "gemeente",
+        "code": "GM1680",
+        "url": "https://www.aa-en-hunze.nl",
+        "center": {
+            "lat": 52.93517,
+            "lng": 6.67284
+        }
+    },
+    "Aalsmeer": {
+        "type": "gemeente",
+        "code": "GM0358",
+        "url": "https://www.aalsmeer.nl",
+        "center": {
+            "lat": 52.26362,
+            "lng": 4.75971
+        }
+    },
+    "Aalten": {
+        "type": "gemeente",
+        "code": "GM0197",
+        "url": "https://www.aalten.nl",
+        "center": {
+            "lat": 51.92675,
+            "lng": 6.58121
+        },
+        "origin": {
+            "year": 2005,
+            "municipalities": ["Aalten", "Dinxperlo"]
+        }
+    },
+    "Achtkarspelen": {
+        "type": "gemeente",
+        "code": "GM0059",
+        "url": "https://www.achtkarspelen.nl",
+        "center": {
+            "lat": 53.21665,
+            "lng": 6.14134
+        }
+    },
+    "Alblasserdam": {
+        "type": "gemeente",
+        "code": "GM0482",
+        "url": "https://www.alblasserdam.nl",
+        "center": {
+            "lat": 51.86401,
+            "lng": 4.65805
+        }
+    },
+    "Albrandswaard": {
+        "type": "gemeente",
+        "code": "GM0613",
+        "url": "https://www.albrandswaard.nl",
+        "center": {
+            "lat": 51.85657,
+            "lng": 4.40027
+        }
+    },
+    "Alkmaar": {
+        "type": "gemeente",
+        "code": "GM0361",
+        "url": "https://www.alkmaar.nl",
+        "center": {
+            "lat": 52.63254,
+            "lng": 4.74403
+        },
+        "origin": {
+            "year": 2015,
+            "municipalities": ["Alkmaar", "Graft-De Rijp", "Schermer"]
+        }
+    },
+    "Almelo": {
+        "type": "gemeente",
+        "code": "GM0141",
+        "url": "https://www.almelo.nl",
+        "center": {
+            "lat": 52.3564,
+            "lng": 6.66365
+        }
+    },
+    "Almere": {
+        "type": "gemeente",
+        "code": "GM0034",
+        "url": "https://www.almere.nl",
+        "center": {
+            "lat": 52.37513,
+            "lng": 5.21538
+        }
+    },
+    "Alphen aan den Rijn": {
+        "type": "gemeente",
+        "code": "GM0484",
+        "url": "https://www.alphen-aan-den-rijn.nl",
+        "center": {
+            "lat": 52.12881,
+            "lng": 4.66264
+        },
+        "origin": {
+            "year": 2014,
+            "municipalities": ["Alphen aan den Rijn", "Boskoop", "Rijnwoude"]
+        }
+    },
+    "Alphen-Chaam": {
+        "type": "gemeente",
+        "code": "GM1723",
+        "url": "https://www.alphen-chaam.nl",
+        "center": {
+            "lat": 51.50391,
+            "lng": 4.8649
+        }
+    },
+    "Altena": {
+        "type": "gemeente",
+        "code": "GM1959",
+        "url": "https://www.altena.nl",
+        "center": {
+            "lat": 51.77181,
+            "lng": 4.96047
+        },
+        "origin": {
+            "year": 2019,
+            "municipalities": ["Aalburg", "Werkendam", "Woudrichem"]
+        }
+    },
+    "Ameland": {
+        "type": "gemeente",
+        "code": "GM0060",
+        "url": "https://www.ameland.nl",
+        "center": {
+            "lat": 53.44646,
+            "lng": 5.76963
+        }
+    },
+    "Amersfoort": {
+        "type": "gemeente",
+        "code": "GM0307",
+        "url": "https://www.amersfoort.nl",
+        "center": {
+            "lat": 52.15637,
+            "lng": 5.3897
+        }
+    },
+    "Amstelveen": {
+        "type": "gemeente",
+        "code": "GM0362",
+        "url": "https://www.amstelveen.nl",
+        "center": {
+            "lat": 52.30291,
+            "lng": 4.86035
+        }
+    },
+    "Amsterdam": {
+        "type": "gemeente",
+        "code": "GM0363",
+        "url": "https://www.amsterdam.nl",
+        "center": {
+            "lat": 52.37316,
+            "lng": 4.89167
+        },
+        "origin": {
+            "year": 2022,
+            "municipalities": ["Amsterdam", "Weesp"]
+        }
+    },
+    "Apeldoorn": {
+        "type": "gemeente",
+        "code": "GM0200",
+        "url": "https://www.apeldoorn.nl",
+        "center": {
+            "lat": 52.21261,
+            "lng": 5.96148
+        }
+    },
+    "Arnhem": {
+        "type": "gemeente",
+        "code": "GM0202",
+        "url": "https://www.arnhem.nl",
+        "center": {
+            "lat": 51.98171,
+            "lng": 5.90799
+        }
+    },
+    "Assen": {
+        "type": "gemeente",
+        "code": "GM0106",
+        "url": "https://www.assen.nl",
+        "center": {
+            "lat": 52.99563,
+            "lng": 6.56131
+        }
+    },
+    "Asten": {
+        "type": "gemeente",
+        "code": "GM0743",
+        "url": "https://www.asten.nl",
+        "center": {
+            "lat": 51.40364,
+            "lng": 5.74575
+        }
+    },
+    "Baarle-Nassau": {
+        "type": "gemeente",
+        "code": "GM0744",
+        "url": "https://www.baarle-nassau.nl",
+        "center": {
+            "lat": 51.44319,
+            "lng": 4.9305
+        }
+    },
+    "Baarn": {
+        "type": "gemeente",
+        "code": "GM0308",
+        "url": "https://www.baarn.nl",
+        "center": {
+            "lat": 52.21128,
+            "lng": 5.28649
+        }
+    },
+    "Barendrecht": {
+        "type": "gemeente",
+        "code": "GM0489",
+        "url": "https://www.barendrecht.nl",
+        "center": {
+            "lat": 51.85483,
+            "lng": 4.53966
+        }
+    },
+    "Barneveld": {
+        "type": "gemeente",
+        "code": "GM0203",
+        "url": "https://www.barneveld.nl",
+        "center": {
+            "lat": 52.13978,
+            "lng": 5.58673
+        }
+    },
+    "Beek": {
+        "type": "gemeente",
+        "code": "GM0888",
+        "url": "https://www.beek.nl",
+        "center": {
+            "lat": 50.9399,
+            "lng": 5.79563
+        }
+    },
+    "Beekdaelen": {
+        "type": "gemeente",
+        "code": "GM1954",
+        "url": "https://www.beekdaelen.nl",
+        "center": {
+            "lat": 50.91941,
+            "lng": 5.88674
+        },
+        "origin": {
+            "year": 2019,
+            "municipalities": ["Nuth", "Onderbanken", "Schinnen"]
+        }
+    },
+    "Beesel": {
+        "type": "gemeente",
+        "code": "GM0889",
+        "url": "https://www.beesel.nl",
+        "center": {
+            "lat": 51.2838,
+            "lng": 6.0777
+        }
+    },
+    "Berg en Dal": {
+        "type": "gemeente",
+        "code": "GM1945",
+        "url": "https://www.berg-en-dal.nl",
+        "center": {
+            "lat": 51.77758,
+            "lng": 5.93281
+        },
+        "origin": {
+            "year": 2015,
+            "municipalities": ["Groesbeek", "Millingen aan de Rijn", "Ubbergen"]
+        }
+    },
+    "Bergeijk": {
+        "type": "gemeente",
+        "code": "GM1724",
+        "url": "https://www.bergeijk.nl",
+        "center": {
+            "lat": 51.32227,
+            "lng": 5.35814
+        }
+    },
+    "Bergen (Limburg)": {
+        "type": "gemeente",
+        "code": "GM0893",
+        "url": "https://www.bergen.nl",
+        "lookupName": "Bergen",
+        "creators": ["Bergen (L)", "Bergen (Li)", "Bergen (LI)"],
+        "center": {
+            "lat": 51.60343,
+            "lng": 6.04959
+        }
+    },
+    "Bergen (Noord-Holland)": {
+        "type": "gemeente",
+        "code": "GM0373",
+        "url": "https://www.bergen-nh.nl",
+        "lookupName": "Bergen NH",
+        "center": {
+            "lat": 52.66935,
+            "lng": 4.70043
+        },
+        "origin": {
+            "year": 2001,
+            "municipalities": ["Bergen NH", "Egmond", "Schoorl"]
+        }
+    },
+    "Bergen op Zoom": {
+        "type": "gemeente",
+        "code": "GM0748",
+        "url": "https://www.bergen-op-zoom.nl",
+        "center": {
+            "lat": 51.49453,
+            "lng": 4.28709
+        }
+    },
+    "Berkelland": {
+        "type": "gemeente",
+        "code": "GM1859",
+        "url": "https://www.berkelland.nl",
+        "center": {
+            "lat": 52.11624,
+            "lng": 6.52474
+        },
+        "origin": {
+            "year": 2005,
+            "municipalities": ["Borculo", "Eibergen", "Neede", "Ruurlo"]
+        }
+    },
+    "Bernheze": {
+        "type": "gemeente",
+        "code": "GM1721",
+        "url": "https://www.bernheze.nl",
+        "center": {
+            "lat": 51.67832,
+            "lng": 5.50811
+        }
+    },
+    "Best": {
+        "type": "gemeente",
+        "code": "GM0753",
+        "url": "https://www.best.nl",
+        "center": {
+            "lat": 51.51213,
+            "lng": 5.39427
+        }
+    },
+    "Beuningen": {
+        "type": "gemeente",
+        "code": "GM0209",
+        "url": "https://www.beuningen.nl",
+        "center": {
+            "lat": 51.86174,
+            "lng": 5.76936
+        }
+    },
+    "Beverwijk": {
+        "type": "gemeente",
+        "code": "GM0375",
+        "url": "https://www.beverwijk.nl",
+        "center": {
+            "lat": 52.47852,
+            "lng": 4.65459
+        }
+    },
+    "Bladel": {
+        "type": "gemeente",
+        "code": "GM1728",
+        "url": "https://www.bladel.nl",
+        "center": {
+            "lat": 51.36649,
+            "lng": 5.2152
+        }
+    },
+    "Blaricum": {
+        "type": "gemeente",
+        "code": "GM0376",
+        "url": "https://www.blaricum.nl",
+        "center": {
+            "lat": 52.27266,
+            "lng": 5.24312
+        }
+    },
+    "Bloemendaal": {
+        "type": "gemeente",
+        "code": "GM0377",
+        "url": "https://www.bloemendaal.nl",
+        "center": {
+            "lat": 52.40506,
+            "lng": 4.61865
+        },
+        "origin": {
+            "year": 2009,
+            "municipalities": ["Bennebroek", "Bloemendaal"]
+        }
+    },
+    "Bodegraven-Reeuwijk": {
+        "type": "gemeente",
+        "code": "GM1901",
+        "url": "https://www.bodegraven-reeuwijk.nl",
+        "center": {
+            "lat": 52.08488,
+            "lng": 4.74713
+        },
+        "origin": {
+            "year": 2011,
+            "municipalities": ["Bodegraven", "Reeuwijk"]
+        }
+    },
+    "Boekel": {
+        "type": "gemeente",
+        "code": "GM0755",
+        "url": "https://www.boekel.nl",
+        "center": {
+            "lat": 51.60289,
+            "lng": 5.67399
+        }
+    },
+    "Borger-Odoorn": {
+        "type": "gemeente",
+        "code": "GM1681",
+        "url": "https://www.borger-odoorn.nl",
+        "center": {
+            "lat": 52.924,
+            "lng": 6.7914
+        }
+    },
+    "Borne": {
+        "type": "gemeente",
+        "code": "GM0147",
+        "url": "https://www.borne.nl",
+        "center": {
+            "lat": 52.30028,
+            "lng": 6.75713
+        }
+    },
+    "Borsele": {
+        "type": "gemeente",
+        "code": "GM0654",
+        "url": "https://www.borsele.nl",
+        "center": {
+            "lat": 51.44895,
+            "lng": 3.81938
+        }
+    },
+    "Boxtel": {
+        "type": "gemeente",
+        "code": "GM0757",
+        "url": "https://www.boxtel.nl",
+        "center": {
+            "lat": 51.58869,
+            "lng": 5.32627
+        }
+    },
+    "Breda": {
+        "type": "gemeente",
+        "code": "GM0758",
+        "url": "https://www.breda.nl",
+        "center": {
+            "lat": 51.59539,
+            "lng": 4.77963
+        }
+    },
+    "Bronckhorst": {
+        "type": "gemeente",
+        "code": "GM1876",
+        "url": "https://www.bronckhorst.nl",
+        "center": {
+            "lat": 52.05225,
+            "lng": 6.31071
+        },
+        "origin": {
+            "year": 2005,
+            "municipalities": ["Hengelo (Gld)", "Hummelo en Keppel", "Steenderen", "Vorden", "Zelhem"]
+        }
+    },
+    "Brummen": {
+        "type": "gemeente",
+        "code": "GM0213",
+        "url": "https://www.brummen.nl",
+        "center": {
+            "lat": 52.0932,
+            "lng": 6.15438
+        }
+    },
+    "Brunssum": {
+        "type": "gemeente",
+        "code": "GM0899",
+        "url": "https://www.brunssum.nl",
+        "center": {
+            "lat": 50.94564,
+            "lng": 5.97141
+        }
+    },
+    "Bunnik": {
+        "type": "gemeente",
+        "code": "GM0312",
+        "url": "https://www.bunnik.nl",
+        "center": {
+            "lat": 52.06714,
+            "lng": 5.20011
+        }
+    },
+    "Bunschoten": {
+        "type": "gemeente",
+        "code": "GM0313",
+        "url": "https://www.bunschoten.nl",
+        "center": {
+            "lat": 52.2438,
+            "lng": 5.37501
+        }
+    },
+    "Buren": {
+        "type": "gemeente",
+        "code": "GM0214",
+        "url": "https://www.buren.nl",
+        "center": {
+            "lat": 51.91242,
+            "lng": 5.33412
+        }
+    },
+    "Capelle aan den IJssel": {
+        "type": "gemeente",
+        "code": "GM0502",
+        "url": "https://www.capelle-aan-den-ijssel.nl",
+        "center": {
+            "lat": 51.93125,
+            "lng": 4.58905
+        }
+    },
+    "Castricum": {
+        "type": "gemeente",
+        "code": "GM0383",
+        "url": "https://www.castricum.nl",
+        "center": {
+            "lat": 52.54651,
+            "lng": 4.66218
+        },
+        "origin": {
+            "year": 2002,
+            "municipalities": ["Akersloot", "Castricum"]
+        }
+    },
+    "Coevorden": {
+        "type": "gemeente",
+        "code": "GM0109",
+        "url": "https://www.coevorden.nl",
+        "center": {
+            "lat": 52.66111,
+            "lng": 6.7408
+        }
+    },
+    "Cranendonck": {
+        "type": "gemeente",
+        "code": "GM1706",
+        "url": "https://www.cranendonck.nl",
+        "center": {
+            "lat": 51.27456,
+            "lng": 5.57497
+        }
+    },
+    "Culemborg": {
+        "type": "gemeente",
+        "code": "GM0216",
+        "url": "https://www.culemborg.nl",
+        "center": {
+            "lat": 51.95823,
+            "lng": 5.22483
+        }
+    },
+    "Dalfsen": {
+        "type": "gemeente",
+        "code": "GM0148",
+        "url": "https://www.dalfsen.nl",
+        "center": {
+            "lat": 52.5048,
+            "lng": 6.26134
+        },
+        "origin": {
+            "year": 2001,
+            "municipalities": ["Dalfsen", "Nieuwleusen"]
+        }
+    },
+    "Dantumadiel": {
+        "type": "gemeente",
+        "code": "GM1891",
+        "url": "https://www.dantumadiel.nl",
+        "creators": ["Dantumadiel", "Dantumadeel"],
+        "center": {
+            "lat": 53.28581,
+            "lng": 5.9907
+        }
+    },
+    "De Bilt": {
+        "type": "gemeente",
+        "code": "GM0310",
+        "url": "https://www.de-bilt.nl",
+        "center": {
+            "lat": 52.10925,
+            "lng": 5.1808
+        },
+        "origin": {
+            "year": 2001,
+            "municipalities": ["De Bilt", "Maartensdijk"]
+        }
+    },
+    "De Fryske Marren": {
+        "type": "gemeente",
+        "code": "GM1940",
+        "url": "https://www.de-fryske-marren.nl",
+        "center": {
+            "lat": 52.96777,
+            "lng": 5.79688
+        },
+        "origin": {
+            "year": 2016,
+            "municipalities": ["Boarnsterhim", "De Friese Meren", "Gaasterlân-Sleat", "Lemsterland", "Skarsterlân"]
+        }
+    },
+    "De Ronde Venen": {
+        "type": "gemeente",
+        "code": "GM0736",
+        "url": "https://www.de-ronde-venen.nl",
+        "center": {
+            "lat": 52.20669,
+            "lng": 4.86858
+        },
+        "origin": {
+            "year": 2011,
+            "municipalities": ["Abcoude", "De Ronde Venen"]
+        }
+    },
+    "De Wolden": {
+        "type": "gemeente",
+        "code": "GM1690",
+        "url": "https://www.de-wolden.nl",
+        "center": {
+            "lat": 52.67673,
+            "lng": 6.42173
+        }
+    },
+    "Delft": {
+        "type": "gemeente",
+        "code": "GM0503",
+        "url": "https://www.delft.nl",
+        "center": {
+            "lat": 52.01143,
+            "lng": 4.35834
+        }
+    },
+    "Den Bosch": {
+        "type": "gemeente",
+        "code": "GM0796",
+        "url": "https://www.s-hertogenbosch.nl",
+        "lookupName": "'s-Hertogenbosch",
+        "center": {
+            "lat": 51.69096,
+            "lng": 5.30418
+        },
+        "origin": {
+            "year": 2015,
+            "municipalities": ["'s-Hertogenbosch", "Maasdonk"]
+        }
+    },
+    "Den Haag": {
+        "type": "gemeente",
+        "code": "GM0518",
+        "url": "https://www.denhaag.nl",
+        "lookupName": "'s-Gravenhage",
+        "creators": ["'s-Gravenhage", "Den Haag"],
+        "center": {
+            "lat": 52.08026,
+            "lng": 4.3123
+        }
+    },
+    "Den Helder": {
+        "type": "gemeente",
+        "code": "GM0400",
+        "url": "https://www.den-helder.nl",
+        "center": {
+            "lat": 52.95655,
+            "lng": 4.76075
+        }
+    },
+    "Deurne": {
+        "type": "gemeente",
+        "code": "GM0762",
+        "url": "https://www.deurne.nl",
+        "center": {
+            "lat": 51.46238,
+            "lng": 5.79481
+        }
+    },
+    "Deventer": {
+        "type": "gemeente",
+        "code": "GM0150",
+        "url": "https://www.deventer.nl",
+        "center": {
+            "lat": 52.25304,
+            "lng": 6.16004
+        },
+        "origin": {
+            "year": 2005,
+            "municipalities": ["Bathmen", "Deventer"]
+        }
+    },
+    "Diemen": {
+        "type": "gemeente",
+        "code": "GM0384",
+        "url": "https://www.diemen.nl",
+        "center": {
+            "lat": 52.34099,
+            "lng": 4.96332
+        }
+    },
+    "Dijk en Waard": {
+        "type": "gemeente",
+        "code": "GM1980",
+        "url": "https://www.dijk-en-waard.nl",
+        "center": {
+            "lat": 52.67969,
+            "lng": 4.80255
+        },
+        "origin": {
+            "year": 2022,
+            "municipalities": ["Heerhugowaard", "Langedijk"]
+        }
+    },
+    "Dinkelland": {
+        "type": "gemeente",
+        "code": "GM1774",
+        "url": "https://www.dinkelland.nl",
+        "center": {
+            "lat": 52.37587,
+            "lng": 7.00467
+        },
+        "origin": {
+            "year": 2001,
+            "municipalities": ["Denekamp", "Ootmarsum", "Weerselo"]
+        }
+    },
+    "Doesburg": {
+        "type": "gemeente",
+        "code": "GM0221",
+        "url": "https://www.doesburg.nl",
+        "center": {
+            "lat": 52.01465,
+            "lng": 6.13458
+        }
+    },
+    "Doetinchem": {
+        "type": "gemeente",
+        "code": "GM0222",
+        "url": "https://www.doetinchem.nl",
+        "center": {
+            "lat": 51.96557,
+            "lng": 6.2886
+        },
+        "origin": {
+            "year": 2005,
+            "municipalities": ["Doetinchem", "Wehl"]
+        }
+    },
+    "Dongen": {
+        "type": "gemeente",
+        "code": "GM0766",
+        "url": "https://www.dongen.nl",
+        "center": {
+            "lat": 51.6261,
+            "lng": 4.9437
+        }
+    },
+    "Dordrecht": {
+        "type": "gemeente",
+        "code": "GM0505",
+        "url": "https://www.dordrecht.nl",
+        "center": {
+            "lat": 51.80269,
+            "lng": 4.7194
+        }
+    },
+    "Drechterland": {
+        "type": "gemeente",
+        "code": "GM0498",
+        "url": "https://www.drechterland.nl",
+        "center": {
+            "lat": 52.66581,
+            "lng": 5.2048
+        },
+        "origin": {
+            "year": 2006,
+            "municipalities": ["Drechterland", "Venhuizen"]
+        }
+    },
+    "Drimmelen": {
+        "type": "gemeente",
+        "code": "GM1719",
+        "url": "https://www.drimmelen.nl",
+        "center": {
+            "lat": 51.70891,
+            "lng": 4.81069
+        }
+    },
+    "Dronten": {
+        "type": "gemeente",
+        "code": "GM0303",
+        "url": "https://www.dronten.nl",
+        "center": {
+            "lat": 52.52486,
+            "lng": 5.71797
+        }
+    },
+    "Druten": {
+        "type": "gemeente",
+        "code": "GM0225",
+        "url": "https://www.druten.nl",
+        "center": {
+            "lat": 51.89078,
+            "lng": 5.61022
+        }
+    },
+    "Duiven": {
+        "type": "gemeente",
+        "code": "GM0226",
+        "url": "https://www.duiven.nl",
+        "center": {
+            "lat": 51.95008,
+            "lng": 6.02362
+        }
+    },
+    "Echt-Susteren": {
+        "type": "gemeente",
+        "code": "GM1711",
+        "url": "https://www.echt-susteren.nl",
+        "center": {
+            "lat": 51.10659,
+            "lng": 5.86708
+        },
+        "origin": {
+            "year": 2003,
+            "municipalities": ["Echt", "Susteren"]
+        }
+    },
+    "Edam-Volendam": {
+        "type": "gemeente",
+        "code": "GM0385",
+        "url": "https://www.edam-volendam.nl",
+        "center": {
+            "lat": 52.495,
+            "lng": 5.07439
+        },
+        "origin": {
+            "year": 2016,
+            "municipalities": ["Edam-Volendam", "Zeevang"]
+        }
+    },
+    "Ede": {
+        "type": "gemeente",
+        "code": "GM0228",
+        "url": "https://www.ede.nl",
+        "center": {
+            "lat": 52.0432,
+            "lng": 5.66808
+        }
+    },
+    "Eemnes": {
+        "type": "gemeente",
+        "code": "GM0317",
+        "url": "https://www.eemnes.nl",
+        "center": {
+            "lat": 52.25143,
+            "lng": 5.25709
+        }
+    },
+    "Eemsdelta": {
+        "type": "gemeente",
+        "code": "GM1979",
+        "url": "https://www.eemsdelta.nl",
+        "center": {
+            "lat": 53.33468,
+            "lng": 6.74614
+        },
+        "origin": {
+            "year": 2021,
+            "municipalities": ["Appingedam", "Delfzijl", "Loppersum"]
+        }
+    },
+    "Eersel": {
+        "type": "gemeente",
+        "code": "GM0770",
+        "url": "https://www.eersel.nl",
+        "center": {
+            "lat": 51.35512,
+            "lng": 5.30705
+        }
+    },
+    "Eijsden-Margraten": {
+        "type": "gemeente",
+        "code": "GM1903",
+        "url": "https://www.eijsden-margraten.nl",
+        "center": {
+            "lat": 50.79555,
+            "lng": 5.76446
+        },
+        "origin": {
+            "year": 2011,
+            "municipalities": ["Eijsden", "Margraten"]
+        }
+    },
+    "Eindhoven": {
+        "type": "gemeente",
+        "code": "GM0772",
+        "url": "https://www.eindhoven.nl",
+        "center": {
+            "lat": 51.43931,
+            "lng": 5.47844
+        }
+    },
+    "Elburg": {
+        "type": "gemeente",
+        "code": "GM0230",
+        "url": "https://www.elburg.nl",
+        "center": {
+            "lat": 52.44851,
+            "lng": 5.83385
+        }
+    },
+    "Emmen": {
+        "type": "gemeente",
+        "code": "GM0114",
+        "url": "https://www.emmen.nl",
+        "center": {
+            "lat": 52.78284,
+            "lng": 6.8945
+        }
+    },
+    "Enkhuizen": {
+        "type": "gemeente",
+        "code": "GM0388",
+        "url": "https://www.enkhuizen.nl",
+        "center": {
+            "lat": 52.70378,
+            "lng": 5.29298
+        }
+    },
+    "Enschede": {
+        "type": "gemeente",
+        "code": "GM0153",
+        "url": "https://www.enschede.nl",
+        "center": {
+            "lat": 52.21976,
+            "lng": 6.89594
+        }
+    },
+    "Epe": {
+        "type": "gemeente",
+        "code": "GM0232",
+        "url": "https://www.epe.nl",
+        "center": {
+            "lat": 52.34823,
+            "lng": 5.98339
+        }
+    },
+    "Ermelo": {
+        "type": "gemeente",
+        "code": "GM0233",
+        "url": "https://www.ermelo.nl",
+        "center": {
+            "lat": 52.29923,
+            "lng": 5.62138
+        }
+    },
+    "Etten-Leur": {
+        "type": "gemeente",
+        "code": "GM0777",
+        "url": "https://www.etten-leur.nl",
+        "center": {
+            "lat": 51.56889,
+            "lng": 4.64067
+        }
+    },
+    "Geertruidenberg": {
+        "type": "gemeente",
+        "code": "GM0779",
+        "url": "https://www.geertruidenberg.nl",
+        "center": {
+            "lat": 51.70082,
+            "lng": 4.86125
+        }
+    },
+    "Geldrop-Mierlo": {
+        "type": "gemeente",
+        "code": "GM1771",
+        "url": "https://www.geldrop-mierlo.nl",
+        "center": {
+            "lat": 51.42242,
+            "lng": 5.5618
+        },
+        "origin": {
+            "year": 2004,
+            "municipalities": ["Geldrop", "Mierlo"]
+        }
+    },
+    "Gemert-Bakel": {
+        "type": "gemeente",
+        "code": "GM1652",
+        "url": "https://www.gemert-bakel.nl",
+        "center": {
+            "lat": 51.55721,
+            "lng": 5.68217
+        }
+    },
+    "Gennep": {
+        "type": "gemeente",
+        "code": "GM0907",
+        "url": "https://www.gennep.nl",
+        "center": {
+            "lat": 51.69958,
+            "lng": 5.971
+        }
+    },
+    "Gilze en Rijen": {
+        "type": "gemeente",
+        "code": "GM0784",
+        "url": "https://www.gilze-en-rijen.nl",
+        "center": {
+            "lat": 51.58836,
+            "lng": 4.91935
+        }
+    },
+    "Goeree-Overflakkee": {
+        "type": "gemeente",
+        "code": "GM1924",
+        "url": "https://www.goeree-overflakkee.nl",
+        "center": {
+            "lat": 51.75779,
+            "lng": 4.16519
+        },
+        "origin": {
+            "year": 2013,
+            "municipalities": ["Dirksland", "Goedereede", "Middelharnis", "Oostflakkee"]
+        }
+    },
+    "Goes": {
+        "type": "gemeente",
+        "code": "GM0664",
+        "url": "https://www.goes.nl",
+        "center": {
+            "lat": 51.50239,
+            "lng": 3.89291
+        }
+    },
+    "Goirle": {
+        "type": "gemeente",
+        "code": "GM0785",
+        "url": "https://www.goirle.nl",
+        "center": {
+            "lat": 51.52013,
+            "lng": 5.06732
+        }
+    },
+    "Gooise Meren": {
+        "type": "gemeente",
+        "code": "GM1942",
+        "url": "https://www.gooise-meren.nl",
+        "center": {
+            "lat": 52.29575,
+            "lng": 5.16274
+        },
+        "origin": {
+            "year": 2016,
+            "municipalities": ["Bussum", "Muiden", "Naarden"]
+        }
+    },
+    "Gorinchem": {
+        "type": "gemeente",
+        "code": "GM0512",
+        "url": "https://www.gorinchem.nl",
+        "center": {
+            "lat": 51.83074,
+            "lng": 4.97445
+        }
+    },
+    "Gouda": {
+        "type": "gemeente",
+        "code": "GM0513",
+        "url": "https://www.gouda.nl",
+        "center": {
+            "lat": 52.01166,
+            "lng": 4.71047
+        }
+    },
+    "Groningen": {
+        "type": "gemeente",
+        "code": "GM0014",
+        "url": "https://gemeente.groningen.nl",
+        "creators": ["Groningen", "Groningen (Gr)"],
+        "center": {
+            "lat": 53.21732,
+            "lng": 6.5672
+        },
+        "origin": {
+            "year": 2019,
+            "municipalities": ["Groningen", "Haren", "Ten Boer"]
+        }
+    },
+    "Gulpen-Wittem": {
+        "type": "gemeente",
+        "code": "GM1729",
+        "url": "https://www.gulpen-wittem.nl",
+        "center": {
+            "lat": 50.81586,
+            "lng": 5.89329
+        }
+    },
+    "Haaksbergen": {
+        "type": "gemeente",
+        "code": "GM0158",
+        "url": "https://www.haaksbergen.nl",
+        "center": {
+            "lat": 52.15597,
+            "lng": 6.74108
+        }
+    },
+    "Haarlem": {
+        "type": "gemeente",
+        "code": "GM0392",
+        "url": "https://www.haarlem.nl",
+        "center": {
+            "lat": 52.38002,
+            "lng": 4.63597
+        }
+    },
+    "Haarlemmermeer": {
+        "type": "gemeente",
+        "code": "GM0394",
+        "url": "https://www.haarlemmermeer.nl",
+        "center": {
+            "lat": 52.30432,
+            "lng": 4.69133
+        },
+        "origin": {
+            "year": 2019,
+            "municipalities": ["Haarlemmerliede en Spaarnwoude", "Haarlemmermeer"]
+        }
+    },
+    "Halderberge": {
+        "type": "gemeente",
+        "code": "GM1655",
+        "url": "https://www.halderberge.nl",
+        "center": {
+            "lat": 51.58881,
+            "lng": 4.52731
+        }
+    },
+    "Hardenberg": {
+        "type": "gemeente",
+        "code": "GM0160",
+        "url": "https://www.hardenberg.nl",
+        "center": {
+            "lat": 52.57539,
+            "lng": 6.6237
+        },
+        "origin": {
+            "year": 2001,
+            "municipalities": ["Avereest", "Gramsbergen", "Stad Hardenberg"]
+        }
+    },
+    "Harderwijk": {
+        "type": "gemeente",
+        "code": "GM0243",
+        "url": "https://www.harderwijk.nl",
+        "center": {
+            "lat": 52.34908,
+            "lng": 5.619
+        }
+    },
+    "Hardinxveld-Giessendam": {
+        "type": "gemeente",
+        "code": "GM0523",
+        "url": "https://www.hardinxveld-giessendam.nl",
+        "center": {
+            "lat": 51.82762,
+            "lng": 4.83477
+        }
+    },
+    "Harlingen": {
+        "type": "gemeente",
+        "code": "GM0072",
+        "url": "https://www.harlingen.nl",
+        "center": {
+            "lat": 53.17451,
+            "lng": 5.41973
+        }
+    },
+    "Hattem": {
+        "type": "gemeente",
+        "code": "GM0244",
+        "url": "https://www.hattem.nl",
+        "center": {
+            "lat": 52.47471,
+            "lng": 6.06821
+        }
+    },
+    "Heemskerk": {
+        "type": "gemeente",
+        "code": "GM0396",
+        "url": "https://www.heemskerk.nl",
+        "center": {
+            "lat": 52.5106,
+            "lng": 4.67092
+        }
+    },
+    "Heemstede": {
+        "type": "gemeente",
+        "code": "GM0397",
+        "url": "https://www.heemstede.nl",
+        "center": {
+            "lat": 52.34983,
+            "lng": 4.62125
+        }
+    },
+    "Heerde": {
+        "type": "gemeente",
+        "code": "GM0246",
+        "url": "https://www.heerde.nl",
+        "center": {
+            "lat": 52.38737,
+            "lng": 6.04134
+        }
+    },
+    "Heerenveen": {
+        "type": "gemeente",
+        "code": "GM0074",
+        "url": "https://www.heerenveen.nl",
+        "center": {
+            "lat": 52.96072,
+            "lng": 5.92582
+        },
+        "origin": {
+            "year": 2014,
+            "municipalities": ["Boarnsterhim", "Heerenveen"]
+        }
+    },
+    "Heerlen": {
+        "type": "gemeente",
+        "code": "GM0917",
+        "url": "https://www.heerlen.nl",
+        "center": {
+            "lat": 50.88889,
+            "lng": 5.97893
+        }
+    },
+    "Heeze-Leende": {
+        "type": "gemeente",
+        "code": "GM1658",
+        "url": "https://www.heeze-leende.nl",
+        "center": {
+            "lat": 51.37981,
+            "lng": 5.57787
+        }
+    },
+    "Heiloo": {
+        "type": "gemeente",
+        "code": "GM0399",
+        "url": "https://www.heiloo.nl",
+        "center": {
+            "lat": 52.60013,
+            "lng": 4.70353
+        }
+    },
+    "Hellendoorn": {
+        "type": "gemeente",
+        "code": "GM0163",
+        "url": "https://www.hellendoorn.nl",
+        "center": {
+            "lat": 52.39133,
+            "lng": 6.44939
+        }
+    },
+    "Helmond": {
+        "type": "gemeente",
+        "code": "GM0794",
+        "url": "https://www.helmond.nl",
+        "center": {
+            "lat": 51.48019,
+            "lng": 5.65657
+        }
+    },
+    "Hendrik-Ido-Ambacht": {
+        "type": "gemeente",
+        "code": "GM0531",
+        "url": "https://www.hendrik-ido-ambacht.nl",
+        "center": {
+            "lat": 51.84217,
+            "lng": 4.63345
+        }
+    },
+    "Hengelo": {
+        "type": "gemeente",
+        "code": "GM0164",
+        "url": "https://www.hengelo.nl",
+        "center": {
+            "lat": 52.26713,
+            "lng": 6.7919
+        }
+    },
+    "Het Hogeland": {
+        "type": "gemeente",
+        "code": "GM1966",
+        "url": "https://www.het-hogeland.nl",
+        "center": {
+            "lat": 53.33487,
+            "lng": 6.5276
+        },
+        "origin": {
+            "year": 2019,
+            "municipalities": ["Bedum", "De Marne", "Eemsmond", "Winsum"]
+        }
+    },
+    "Heumen": {
+        "type": "gemeente",
+        "code": "GM0252",
+        "url": "https://www.heumen.nl",
+        "center": {
+            "lat": 51.76662,
+            "lng": 5.84503
+        }
+    },
+    "Heusden": {
+        "type": "gemeente",
+        "code": "GM0797",
+        "url": "https://www.heusden.nl",
+        "center": {
+            "lat": 51.73458,
+            "lng": 5.13738
+        }
+    },
+    "Hillegom": {
+        "type": "gemeente",
+        "code": "GM0534",
+        "url": "https://www.hillegom.nl",
+        "center": {
+            "lat": 52.29314,
+            "lng": 4.57941
+        }
+    },
+    "Hilvarenbeek": {
+        "type": "gemeente",
+        "code": "GM0798",
+        "url": "https://www.hilvarenbeek.nl",
+        "center": {
+            "lat": 51.48423,
+            "lng": 5.1371
+        }
+    },
+    "Hilversum": {
+        "type": "gemeente",
+        "code": "GM0402",
+        "url": "https://www.hilversum.nl",
+        "creators": ["Hilversum", "Wijdemeren", "Loosdrecht"],
+        "center": {
+            "lat": 52.22497,
+            "lng": 5.17315
+        },
+        "origin": {
+            "year": 2027,
+            "municipalities": ["'s-Graveland", "Hilversum", "Loosdrecht", "Nederhorst den Berg", "Wijdemeren"]
+        }
+    },
+    "Hoeksche Waard": {
+        "type": "gemeente",
+        "code": "GM1963",
+        "url": "https://www.hoeksche-waard.nl",
+        "center": {
+            "lat": 51.82621,
+            "lng": 4.4119
+        },
+        "origin": {
+            "year": 2019,
+            "municipalities": ["Binnenmaas", "Cromstrijen", "Korendijk", "Oud-Beijerland", "Strijen"]
+        }
+    },
+    "Hof van Twente": {
+        "type": "gemeente",
+        "code": "GM1735",
+        "url": "https://www.hof-van-twente.nl",
+        "center": {
+            "lat": 52.23334,
+            "lng": 6.58702
+        },
+        "origin": {
+            "year": 2001,
+            "municipalities": ["Ambt Delden", "Diepenheim", "Goor", "Markelo", "Stad Delden"]
+        }
+    },
+    "Hollands Kroon": {
+        "type": "gemeente",
+        "code": "GM1911",
+        "url": "https://www.hollands-kroon.nl",
+        "center": {
+            "lat": 52.81235,
+            "lng": 4.99822
+        },
+        "origin": {
+            "year": 2012,
+            "municipalities": ["Anna Paulowna", "Niedorp", "Wieringen", "Wieringermeer"]
+        }
+    },
+    "Hoogeveen": {
+        "type": "gemeente",
+        "code": "GM0118",
+        "url": "https://www.hoogeveen.nl",
+        "center": {
+            "lat": 52.72577,
+            "lng": 6.47889
+        }
+    },
+    "Hoorn": {
+        "type": "gemeente",
+        "code": "GM0405",
+        "url": "https://www.hoorn.nl",
+        "center": {
+            "lat": 52.63934,
+            "lng": 5.05925
+        }
+    },
+    "Horst aan de Maas": {
+        "type": "gemeente",
+        "code": "GM1507",
+        "url": "https://www.horst-aan-de-maas.nl",
+        "center": {
+            "lat": 51.45181,
+            "lng": 6.05339
+        },
+        "origin": {
+            "year": 2010,
+            "municipalities": ["Arcen en Velden", "Broekhuizen", "Grubbenvorst", "Horst", "Meerlo-Wanssum", "Sevenum"]
+        }
+    },
+    "Houten": {
+        "type": "gemeente",
+        "code": "GM0321",
+        "url": "https://www.houten.nl",
+        "center": {
+            "lat": 52.03466,
+            "lng": 5.16963
+        }
+    },
+    "Huizen": {
+        "type": "gemeente",
+        "code": "GM0406",
+        "url": "https://www.huizen.nl",
+        "center": {
+            "lat": 52.29798,
+            "lng": 5.2355
+        }
+    },
+    "Hulst": {
+        "type": "gemeente",
+        "code": "GM0677",
+        "url": "https://www.hulst.nl",
+        "center": {
+            "lat": 51.28062,
+            "lng": 4.05409
+        },
+        "origin": {
+            "year": 2003,
+            "municipalities": ["Hontenisse", "Hulst"]
+        }
+    },
+    "IJsselstein": {
+        "type": "gemeente",
+        "code": "GM0353",
+        "url": "https://www.ijsselstein.nl",
+        "center": {
+            "lat": 52.0192,
+            "lng": 5.04362
+        }
+    },
+    "Kaag en Braassem": {
+        "type": "gemeente",
+        "code": "GM1884",
+        "url": "https://www.kaag-en-braassem.nl",
+        "center": {
+            "lat": 52.2041,
+            "lng": 4.63128
+        },
+        "origin": {
+            "year": 2009,
+            "municipalities": ["Alkemade", "Jacobswoude", "Leimuiden", "Rijnsaterwoude", "Woubrugge"]
+        }
+    },
+    "Kampen": {
+        "type": "gemeente",
+        "code": "GM0166",
+        "url": "https://www.kampen.nl",
+        "center": {
+            "lat": 52.55529,
+            "lng": 5.91273
+        },
+        "origin": {
+            "year": 2001,
+            "municipalities": ["IJsselmuiden", "Kampen"]
+        }
+    },
+    "Kapelle": {
+        "type": "gemeente",
+        "code": "GM0678",
+        "url": "https://www.kapelle.nl",
+        "center": {
+            "lat": 51.48641,
+            "lng": 3.95797
+        }
+    },
+    "Katwijk": {
+        "type": "gemeente",
+        "code": "GM0537",
+        "url": "https://www.katwijk.nl",
+        "center": {
+            "lat": 52.1993,
+            "lng": 4.4131
+        },
+        "origin": {
+            "year": 2006,
+            "municipalities": ["Katwijk", "Rijnsburg", "Valkenburg"]
+        }
+    },
+    "Kerkrade": {
+        "type": "gemeente",
+        "code": "GM0928",
+        "url": "https://www.kerkrade.nl",
+        "center": {
+            "lat": 50.86624,
+            "lng": 6.06401
+        }
+    },
+    "Koggenland": {
+        "type": "gemeente",
+        "code": "GM1598",
+        "url": "https://www.koggenland.nl",
+        "center": {
+            "lat": 52.62953,
+            "lng": 4.94708
+        },
+        "origin": {
+            "year": 2007,
+            "municipalities": ["Avenhorn", "Berkhout", "Obdam", "Oudendijk", "Ursem"]
+        }
+    },
+    "Krimpen aan den IJssel": {
+        "type": "gemeente",
+        "code": "GM0542",
+        "url": "https://www.krimpen-aan-den-ijssel.nl",
+        "center": {
+            "lat": 51.91469,
+            "lng": 4.58778
+        }
+    },
+    "Krimpenerwaard": {
+        "type": "gemeente",
+        "code": "GM1931",
+        "url": "https://www.krimpenerwaard.nl",
+        "center": {
+            "lat": 51.97239,
+            "lng": 4.77221
+        },
+        "origin": {
+            "year": 2015,
+            "municipalities": ["Bergambacht", "Nederlek", "Ouderkerk", "Schoonhoven", "Vlist"]
+        }
+    },
+    "Laarbeek": {
+        "type": "gemeente",
+        "code": "GM1659",
+        "url": "https://www.laarbeek.nl",
+        "center": {
+            "lat": 51.52933,
+            "lng": 5.64225
+        }
+    },
+    "Land van Cuijk": {
+        "type": "gemeente",
+        "code": "GM1982",
+        "url": "https://www.land-van-cuijk.nl",
+        "center": {
+            "lat": 51.59628,
+            "lng": 6.01097
+        },
+        "origin": {
+            "year": 2022,
+            "municipalities": ["Boxmeer", "Cuijk", "Grave", "Mill en Sint Hubert", "Sint Anthonis"]
+        }
+    },
+    "Landgraaf": {
+        "type": "gemeente",
+        "code": "GM0882",
+        "url": "https://www.landgraaf.nl",
+        "center": {
+            "lat": 50.90683,
+            "lng": 6.02572
+        }
+    },
+    "Landsmeer": {
+        "type": "gemeente",
+        "code": "GM0415",
+        "url": "https://www.landsmeer.nl",
+        "center": {
+            "lat": 52.43279,
+            "lng": 4.91455
+        }
+    },
+    "Lansingerland": {
+        "type": "gemeente",
+        "code": "GM1621",
+        "url": "https://www.lansingerland.nl",
+        "center": {
+            "lat": 51.99565,
+            "lng": 4.4874
+        },
+        "origin": {
+            "year": 2007,
+            "municipalities": ["Bergschenhoek", "Berkel en Rodenrijs", "Bleiswijk"]
+        }
+    },
+    "Laren": {
+        "type": "gemeente",
+        "code": "GM0417",
+        "url": "https://www.laren.nl",
+        "center": {
+            "lat": 52.25684,
+            "lng": 5.22408
+        }
+    },
+    "Leeuwarden": {
+        "type": "gemeente",
+        "code": "GM0080",
+        "url": "https://www.leeuwarden.nl",
+        "center": {
+            "lat": 53.20068,
+            "lng": 5.79482
+        },
+        "origin": {
+            "year": 2018,
+            "municipalities": ["Boarnsterhim", "Leeuwarden", "Leeuwarderadeel"]
+        }
+    },
+    "Leiden": {
+        "type": "gemeente",
+        "code": "GM0546",
+        "url": "https://www.leiden.nl",
+        "center": {
+            "lat": 52.15898,
+            "lng": 4.4924
+        }
+    },
+    "Leiderdorp": {
+        "type": "gemeente",
+        "code": "GM0547",
+        "url": "https://www.leiderdorp.nl",
+        "center": {
+            "lat": 52.16166,
+            "lng": 4.53168
+        }
+    },
+    "Leidschendam-Voorburg": {
+        "type": "gemeente",
+        "code": "GM1916",
+        "url": "https://www.leidschendam-voorburg.nl",
+        "center": {
+            "lat": 52.08526,
+            "lng": 4.37916
+        },
+        "origin": {
+            "year": 2002,
+            "municipalities": ["Stompwijk", "Veur", "Voorburg"]
+        }
+    },
+    "Lelystad": {
+        "type": "gemeente",
+        "code": "GM0995",
+        "url": "https://www.lelystad.nl",
+        "center": {
+            "lat": 52.52271,
+            "lng": 5.44099
+        }
+    },
+    "Leudal": {
+        "type": "gemeente",
+        "code": "GM1640",
+        "url": "https://www.leudal.nl",
+        "center": {
+            "lat": 51.24989,
+            "lng": 5.89448
+        },
+        "origin": {
+            "year": 2007,
+            "municipalities": ["Haelen", "Heythuysen", "Hunsel", "Neer", "Roggel", "Roggel en Neer"]
+        }
+    },
+    "Leusden": {
+        "type": "gemeente",
+        "code": "GM0327",
+        "url": "https://www.leusden.nl",
+        "center": {
+            "lat": 52.13178,
+            "lng": 5.42948
+        }
+    },
+    "Lingewaard": {
+        "type": "gemeente",
+        "code": "GM1705",
+        "url": "https://www.lingewaard.nl",
+        "center": {
+            "lat": 51.89215,
+            "lng": 5.89971
+        },
+        "origin": {
+            "year": 2001,
+            "municipalities": ["Bemmel", "Gendt", "Huissen"]
+        }
+    },
+    "Lisse": {
+        "type": "gemeente",
+        "code": "GM0553",
+        "url": "https://www.lisse.nl",
+        "center": {
+            "lat": 52.26332,
+            "lng": 4.55644
+        }
+    },
+    "Lochem": {
+        "type": "gemeente",
+        "code": "GM0262",
+        "url": "https://www.lochem.nl",
+        "center": {
+            "lat": 52.16141,
+            "lng": 6.41635
+        },
+        "origin": {
+            "year": 2005,
+            "municipalities": ["Gorssel", "Lochem"]
+        }
+    },
+    "Loon op Zand": {
+        "type": "gemeente",
+        "code": "GM0809",
+        "url": "https://www.loon-op-zand.nl",
+        "center": {
+            "lat": 51.62701,
+            "lng": 5.07389
+        }
+    },
+    "Lopik": {
+        "type": "gemeente",
+        "code": "GM0331",
+        "url": "https://www.lopik.nl",
+        "center": {
+            "lat": 51.97155,
+            "lng": 4.95087
+        }
+    },
+    "Losser": {
+        "type": "gemeente",
+        "code": "GM0168",
+        "url": "https://www.losser.nl",
+        "center": {
+            "lat": 52.26392,
+            "lng": 7.00313
+        }
+    },
+    "Maasdriel": {
+        "type": "gemeente",
+        "code": "GM0263",
+        "url": "https://www.maasdriel.nl",
+        "center": {
+            "lat": 51.77308,
+            "lng": 5.33995
+        }
+    },
+    "Maasgouw": {
+        "type": "gemeente",
+        "code": "GM1641",
+        "url": "https://www.maasgouw.nl",
+        "center": {
+            "lat": 51.17755,
+            "lng": 5.90558
+        },
+        "origin": {
+            "year": 2007,
+            "municipalities": ["Beegden", "Heel", "Maasbracht", "Thorn", "Wessem"]
+        }
+    },
+    "Maashorst": {
+        "type": "gemeente",
+        "code": "GM1991",
+        "url": "https://www.maashorst.nl",
+        "center": {
+            "lat": 51.65977,
+            "lng": 5.61785
+        },
+        "origin": {
+            "year": 2022,
+            "municipalities": ["Landerd", "Schaijk", "Uden", "Zeeland"]
+        }
+    },
+    "Maassluis": {
+        "type": "gemeente",
+        "code": "GM0556",
+        "url": "https://www.maassluis.nl",
+        "center": {
+            "lat": 51.92153,
+            "lng": 4.25343
+        }
+    },
+    "Maastricht": {
+        "type": "gemeente",
+        "code": "GM0935",
+        "url": "https://www.maastricht.nl",
+        "center": {
+            "lat": 50.85187,
+            "lng": 5.69592
+        }
+    },
+    "Medemblik": {
+        "type": "gemeente",
+        "code": "GM0420",
+        "url": "https://www.medemblik.nl",
+        "center": {
+            "lat": 52.7669,
+            "lng": 5.10409
+        },
+        "origin": {
+            "year": 2011,
+            "municipalities": ["Andijk", "Medemblik", "Nibbixwoud", "Noorder-Koggenland", "Wervershoof", "Wognum"]
+        }
+    },
+    "Meerssen": {
+        "type": "gemeente",
+        "code": "GM0938",
+        "url": "https://www.meerssen.nl",
+        "center": {
+            "lat": 50.88382,
+            "lng": 5.75417
+        }
+    },
+    "Meierijstad": {
+        "type": "gemeente",
+        "code": "GM1948",
+        "url": "https://www.meierijstad.nl",
+        "center": {
+            "lat": 51.61418,
+            "lng": 5.54576
+        },
+        "origin": {
+            "year": 2017,
+            "municipalities": ["Schijndel", "Sint-Oedenrode", "Veghel"]
+        }
+    },
+    "Meppel": {
+        "type": "gemeente",
+        "code": "GM0119",
+        "url": "https://www.meppel.nl",
+        "center": {
+            "lat": 52.6979,
+            "lng": 6.19129
+        }
+    },
+    "Middelburg": {
+        "type": "gemeente",
+        "code": "GM0687",
+        "url": "https://www.middelburg.nl",
+        "center": {
+            "lat": 51.49848,
+            "lng": 3.61161
+        }
+    },
+    "Midden-Delfland": {
+        "type": "gemeente",
+        "code": "GM1842",
+        "url": "https://www.midden-delfland.nl",
+        "center": {
+            "lat": 51.97554,
+            "lng": 4.31571
+        },
+        "origin": {
+            "year": 2004,
+            "municipalities": ["Maasland", "Schipluiden"]
+        }
+    },
+    "Midden-Drenthe": {
+        "type": "gemeente",
+        "code": "GM1731",
+        "url": "https://www.midden-drenthe.nl",
+        "center": {
+            "lat": 52.85932,
+            "lng": 6.51541
+        },
+        "origin": {
+            "year": 2000,
+            "municipalities": ["Beilen", "Smilde", "Westerbork"]
+        }
+    },
+    "Midden-Groningen": {
+        "type": "gemeente",
+        "code": "GM1952",
+        "url": "https://www.midden-groningen.nl",
+        "center": {
+            "lat": 53.15164,
+            "lng": 6.75533
+        },
+        "origin": {
+            "year": 2018,
+            "municipalities": ["Hoogezand-Sappemeer", "Menterwolde", "Slochteren"]
+        }
+    },
+    "Moerdijk": {
+        "type": "gemeente",
+        "code": "GM1709",
+        "url": "https://www.moerdijk.nl",
+        "center": {
+            "lat": 51.66272,
+            "lng": 4.5351
+        }
+    },
+    "Molenlanden": {
+        "type": "gemeente",
+        "code": "GM1978",
+        "url": "https://www.molenlanden.nl",
+        "center": {
+            "lat": 51.8703,
+            "lng": 4.78968
+        },
+        "origin": {
+            "year": 2019,
+            "municipalities": ["Giessenlanden", "Graafstroom", "Liesveld", "Molenwaard", "Nieuw-Lekkerland"]
+        }
+    },
+    "Montferland": {
+        "type": "gemeente",
+        "code": "GM1955",
+        "url": "https://www.montferland.nl",
+        "center": {
+            "lat": 51.93675,
+            "lng": 6.12934
+        },
+        "origin": {
+            "year": 2005,
+            "municipalities": ["'s-Heerenberg", "Didam", "Netterden", "Zeddam"]
+        }
+    },
+    "Montfoort": {
+        "type": "gemeente",
+        "code": "GM0335",
+        "url": "https://www.montfoort.nl",
+        "center": {
+            "lat": 52.04538,
+            "lng": 4.94776
+        }
+    },
+    "Mook en Middelaar": {
+        "type": "gemeente",
+        "code": "GM0944",
+        "url": "https://www.mook-en-middelaar.nl",
+        "center": {
+            "lat": 51.75232,
+            "lng": 5.88366
+        }
+    },
+    "Neder-Betuwe": {
+        "type": "gemeente",
+        "code": "GM1740",
+        "url": "https://www.neder-betuwe.nl",
+        "center": {
+            "lat": 51.90954,
+            "lng": 5.56933
+        },
+        "origin": {
+            "year": 2002,
+            "municipalities": ["Dodewaard", "Echteld", "Kesteren"]
+        }
+    },
+    "Nederweert": {
+        "type": "gemeente",
+        "code": "GM0946",
+        "url": "https://www.nederweert.nl",
+        "center": {
+            "lat": 51.28529,
+            "lng": 5.74842
+        }
+    },
+    "Nieuwegein": {
+        "type": "gemeente",
+        "code": "GM0356",
+        "url": "https://www.nieuwegein.nl",
+        "center": {
+            "lat": 52.02942,
+            "lng": 5.08424
+        }
+    },
+    "Nieuwkoop": {
+        "type": "gemeente",
+        "code": "GM0569",
+        "url": "https://www.nieuwkoop.nl",
+        "center": {
+            "lat": 52.14965,
+            "lng": 4.77998
+        },
+        "origin": {
+            "year": 2007,
+            "municipalities": ["Nieuwkoop", "Nieuwveen", "Ter Aar"]
+        }
+    },
+    "Nijkerk": {
+        "type": "gemeente",
+        "code": "GM0267",
+        "url": "https://www.nijkerk.nl",
+        "center": {
+            "lat": 52.22343,
+            "lng": 5.48558
+        },
+        "origin": {
+            "year": 2000,
+            "municipalities": ["Hoevelaken", "Nijkerk"]
+        }
+    },
+    "Nijmegen": {
+        "type": "gemeente",
+        "code": "GM0268",
+        "url": "https://www.nijmegen.nl",
+        "center": {
+            "lat": 51.84212,
+            "lng": 5.85937
+        }
+    },
+    "Nissewaard": {
+        "type": "gemeente",
+        "code": "GM1930",
+        "url": "https://www.nissewaard.nl",
+        "center": {
+            "lat": 51.84891,
+            "lng": 4.33116
+        },
+        "origin": {
+            "year": 2015,
+            "municipalities": ["Bernisse", "Spijkenisse"]
+        }
+    },
+    "Noardeast-Fryslân": {
+        "type": "gemeente",
+        "code": "GM1970",
+        "url": "https://www.noardeast-fryslan.nl",
+        "center": {
+            "lat": 53.32649,
+            "lng": 5.99878
+        },
+        "origin": {
+            "year": 2019,
+            "municipalities": ["Dongeradeel", "Ferwerderadiel", "Kollumerland en Nieuwkruisland"]
+        }
+    },
+    "Noord-Beveland": {
+        "type": "gemeente",
+        "code": "GM1695",
+        "url": "https://www.noord-beveland.nl",
+        "center": {
+            "lat": 51.57396,
+            "lng": 3.70378
+        }
+    },
+    "Noordenveld": {
+        "type": "gemeente",
+        "code": "GM1699",
+        "url": "https://www.noordenveld.nl",
+        "center": {
+            "lat": 53.138,
+            "lng": 6.43334
+        }
+    },
+    "Noordoostpolder": {
+        "type": "gemeente",
+        "code": "GM0171",
+        "url": "https://www.noordoostpolder.nl",
+        "center": {
+            "lat": 52.71096,
+            "lng": 5.75854
+        }
+    },
+    "Noordwijk": {
+        "type": "gemeente",
+        "code": "GM0575",
+        "url": "https://www.noordwijk.nl",
+        "center": {
+            "lat": 52.2411,
+            "lng": 4.44618
+        },
+        "origin": {
+            "year": 2019,
+            "municipalities": ["Noordwijk", "Noordwijkerhout"]
+        }
+    },
+    "Nuenen, Gerwen en Nederwetten": {
+        "type": "gemeente",
+        "code": "GM0820",
+        "url": "https://www.nuenen.nl",
+        "center": {
+            "lat": 51.47078,
+            "lng": 5.55501
+        }
+    },
+    "Nunspeet": {
+        "type": "gemeente",
+        "code": "GM0302",
+        "url": "https://www.nunspeet.nl",
+        "center": {
+            "lat": 52.37531,
+            "lng": 5.78244
+        }
+    },
+    "Oegstgeest": {
+        "type": "gemeente",
+        "code": "GM0579",
+        "url": "https://www.oegstgeest.nl",
+        "center": {
+            "lat": 52.18261,
+            "lng": 4.46722
+        }
+    },
+    "Oirschot": {
+        "type": "gemeente",
+        "code": "GM0823",
+        "url": "https://www.oirschot.nl",
+        "center": {
+            "lat": 51.50456,
+            "lng": 5.30754
+        }
+    },
+    "Oisterwijk": {
+        "type": "gemeente",
+        "code": "GM0824",
+        "url": "https://www.oisterwijk.nl",
+        "center": {
+            "lat": 51.58062,
+            "lng": 5.19457
+        },
+        "origin": {
+            "year": 2021,
+            "municipalities": ["Haaren", "Oisterwijk"]
+        }
+    },
+    "Oldambt": {
+        "type": "gemeente",
+        "code": "GM1895",
+        "url": "https://www.oldambt.nl",
+        "center": {
+            "lat": 53.14665,
+            "lng": 7.03311
+        },
+        "origin": {
+            "year": 2010,
+            "municipalities": ["Reiderland", "Scheemda", "Winschoten"]
+        }
+    },
+    "Oldebroek": {
+        "type": "gemeente",
+        "code": "GM0269",
+        "url": "https://www.oldebroek.nl",
+        "center": {
+            "lat": 52.4458,
+            "lng": 5.89928
+        }
+    },
+    "Oldenzaal": {
+        "type": "gemeente",
+        "code": "GM0173",
+        "url": "https://www.oldenzaal.nl",
+        "center": {
+            "lat": 52.3124,
+            "lng": 6.92847
+        }
+    },
+    "Olst-Wijhe": {
+        "type": "gemeente",
+        "code": "GM1773",
+        "url": "https://www.olst-wijhe.nl",
+        "center": {
+            "lat": 52.38445,
+            "lng": 6.13576
+        },
+        "origin": {
+            "year": 2001,
+            "municipalities": ["Olst", "Wijhe"]
+        }
+    },
+    "Ommen": {
+        "type": "gemeente",
+        "code": "GM0175",
+        "url": "https://www.ommen.nl",
+        "center": {
+            "lat": 52.51852,
+            "lng": 6.42337
+        }
+    },
+    "Oost Gelre": {
+        "type": "gemeente",
+        "code": "GM1586",
+        "url": "https://www.oost-gelre.nl",
+        "center": {
+            "lat": 51.98695,
+            "lng": 6.56762
+        },
+        "origin": {
+            "year": 2005,
+            "municipalities": ["Groenlo", "Lichtenvoorde"]
+        }
+    },
+    "Oosterhout": {
+        "type": "gemeente",
+        "code": "GM0826",
+        "url": "https://www.oosterhout.nl",
+        "center": {
+            "lat": 51.64418,
+            "lng": 4.85732
+        }
+    },
+    "Ooststellingwerf": {
+        "type": "gemeente",
+        "code": "GM0085",
+        "url": "https://www.ooststellingwerf.nl",
+        "center": {
+            "lat": 52.99121,
+            "lng": 6.29179
+        }
+    },
+    "Oostzaan": {
+        "type": "gemeente",
+        "code": "GM0431",
+        "url": "https://www.oostzaan.nl",
+        "center": {
+            "lat": 52.44036,
+            "lng": 4.87545
+        }
+    },
+    "Opmeer": {
+        "type": "gemeente",
+        "code": "GM0432",
+        "url": "https://www.opmeer.nl",
+        "center": {
+            "lat": 52.70544,
+            "lng": 4.94266
+        }
+    },
+    "Opsterland": {
+        "type": "gemeente",
+        "code": "GM0086",
+        "url": "https://www.opsterland.nl",
+        "center": {
+            "lat": 53.00282,
+            "lng": 6.06402
+        }
+    },
+    "Oss": {
+        "type": "gemeente",
+        "code": "GM0828",
+        "url": "https://www.oss.nl",
+        "center": {
+            "lat": 51.7681,
+            "lng": 5.52309
+        },
+        "origin": {
+            "year": 2011,
+            "municipalities": ["Lith", "Oss", "Ravenstein"]
+        }
+    },
+    "Oude IJsselstreek": {
+        "type": "gemeente",
+        "code": "GM1509",
+        "url": "https://www.oude-ijsselstreek.nl",
+        "center": {
+            "lat": 51.89004,
+            "lng": 6.38055
+        },
+        "origin": {
+            "year": 2005,
+            "municipalities": ["Gendringen", "Terborg", "Varsseveld"]
+        }
+    },
+    "Ouder-Amstel": {
+        "type": "gemeente",
+        "code": "GM0437",
+        "url": "https://www.ouder-amstel.nl",
+        "center": {
+            "lat": 52.29516,
+            "lng": 4.91612
+        }
+    },
+    "Oudewater": {
+        "type": "gemeente",
+        "code": "GM0589",
+        "url": "https://www.oudewater.nl",
+        "center": {
+            "lat": 52.02284,
+            "lng": 4.87088
+        }
+    },
+    "Overbetuwe": {
+        "type": "gemeente",
+        "code": "GM1734",
+        "url": "https://www.overbetuwe.nl",
+        "center": {
+            "lat": 51.91872,
+            "lng": 5.84363
+        },
+        "origin": {
+            "year": 2001,
+            "municipalities": ["Elst", "Gendt", "Herveld", "Huissen", "Valburg"]
+        }
+    },
+    "Papendrecht": {
+        "type": "gemeente",
+        "code": "GM0590",
+        "url": "https://www.papendrecht.nl",
+        "center": {
+            "lat": 51.82586,
+            "lng": 4.68333
+        }
+    },
+    "Peel en Maas": {
+        "type": "gemeente",
+        "code": "GM1894",
+        "url": "https://www.peel-en-maas.nl",
+        "center": {
+            "lat": 51.32867,
+            "lng": 5.9777
+        },
+        "origin": {
+            "year": 2010,
+            "municipalities": ["Helden", "Kessel", "Maasbree", "Meijel"]
+        }
+    },
+    "Pekela": {
+        "type": "gemeente",
+        "code": "GM0765",
+        "url": "https://www.pekela.nl",
+        "center": {
+            "lat": 53.10405,
+            "lng": 7.00797
+        }
+    },
+    "Pijnacker-Nootdorp": {
+        "type": "gemeente",
+        "code": "GM1926",
+        "url": "https://www.pijnacker-nootdorp.nl",
+        "center": {
+            "lat": 52.0199,
+            "lng": 4.43365
+        },
+        "origin": {
+            "year": 2002,
+            "municipalities": ["Nootdorp", "Pijnacker"]
+        }
+    },
+    "Purmerend": {
+        "type": "gemeente",
+        "code": "GM0439",
+        "url": "https://www.purmerend.nl",
+        "center": {
+            "lat": 52.51021,
+            "lng": 4.95057
+        },
+        "origin": {
+            "year": 2022,
+            "municipalities": ["Beemster", "Purmerend"]
+        }
+    },
+    "Putten": {
+        "type": "gemeente",
+        "code": "GM0273",
+        "url": "https://www.putten.nl",
+        "center": {
+            "lat": 52.26097,
+            "lng": 5.61025
+        }
+    },
+    "Raalte": {
+        "type": "gemeente",
+        "code": "GM0177",
+        "url": "https://www.raalte.nl",
+        "center": {
+            "lat": 52.38574,
+            "lng": 6.27515
+        },
+        "origin": {
+            "year": 2001,
+            "municipalities": ["Heino", "Raalte"]
+        }
+    },
+    "Reimerswaal": {
+        "type": "gemeente",
+        "code": "GM0703",
+        "url": "https://www.reimerswaal.nl",
+        "center": {
+            "lat": 51.43062,
+            "lng": 4.11212
+        }
+    },
+    "Renkum": {
+        "type": "gemeente",
+        "code": "GM0274",
+        "url": "https://www.renkum.nl",
+        "center": {
+            "lat": 51.97272,
+            "lng": 5.73099
+        }
+    },
+    "Renswoude": {
+        "type": "gemeente",
+        "code": "GM0339",
+        "url": "https://www.renswoude.nl",
+        "center": {
+            "lat": 52.07472,
+            "lng": 5.53773
+        }
+    },
+    "Reusel-De Mierden": {
+        "type": "gemeente",
+        "code": "GM1667",
+        "url": "https://www.reusel-de-mierden.nl",
+        "center": {
+            "lat": 51.36247,
+            "lng": 5.16263
+        }
+    },
+    "Rheden": {
+        "type": "gemeente",
+        "code": "GM0275",
+        "url": "https://www.rheden.nl",
+        "center": {
+            "lat": 52.01089,
+            "lng": 6.03065
+        }
+    },
+    "Rhenen": {
+        "type": "gemeente",
+        "code": "GM0340",
+        "url": "https://www.rhenen.nl",
+        "center": {
+            "lat": 51.9573,
+            "lng": 5.56989
+        }
+    },
+    "Ridderkerk": {
+        "type": "gemeente",
+        "code": "GM0597",
+        "url": "https://www.ridderkerk.nl",
+        "center": {
+            "lat": 51.87065,
+            "lng": 4.60227
+        }
+    },
+    "Rijssen-Holten": {
+        "type": "gemeente",
+        "code": "GM1742",
+        "url": "https://www.rijssen-holten.nl",
+        "center": {
+            "lat": 52.28245,
+            "lng": 6.4206
+        },
+        "origin": {
+            "year": 2003,
+            "municipalities": ["Holten", "Rijssen"]
+        }
+    },
+    "Rijswijk": {
+        "type": "gemeente",
+        "code": "GM0603",
+        "url": "https://www.rijswijk.nl",
+        "center": {
+            "lat": 52.03991,
+            "lng": 4.31396
+        }
+    },
+    "Roerdalen": {
+        "type": "gemeente",
+        "code": "GM1669",
+        "url": "https://www.roerdalen.nl",
+        "center": {
+            "lat": 51.14429,
+            "lng": 6.00138
+        },
+        "origin": {
+            "year": 2007,
+            "municipalities": ["Ambt Montfort", "Sint Odiliënberg"]
+        }
+    },
+    "Roermond": {
+        "type": "gemeente",
+        "code": "GM0957",
+        "url": "https://www.roermond.nl",
+        "center": {
+            "lat": 51.19359,
+            "lng": 5.9887
+        },
+        "origin": {
+            "year": 2007,
+            "municipalities": ["Roermond", "Swalmen"]
+        }
+    },
+    "Roosendaal": {
+        "type": "gemeente",
+        "code": "GM1674",
+        "url": "https://www.roosendaal.nl",
+        "center": {
+            "lat": 51.53309,
+            "lng": 4.45624
+        }
+    },
+    "Rotterdam": {
+        "type": "gemeente",
+        "code": "GM0599",
+        "url": "https://www.rotterdam.nl",
+        "center": {
+            "lat": 51.9244,
+            "lng": 4.47775
+        },
+        "origin": {
+            "year": 2010,
+            "municipalities": ["Rotterdam", "Rozenburg"]
+        }
+    },
+    "Rozendaal": {
+        "type": "gemeente",
+        "code": "GM0277",
+        "url": "https://www.rozendaal.nl",
+        "center": {
+            "lat": 52.00749,
+            "lng": 5.96343
+        }
+    },
+    "Rucphen": {
+        "type": "gemeente",
+        "code": "GM0840",
+        "url": "https://www.rucphen.nl",
+        "center": {
+            "lat": 51.53285,
+            "lng": 4.55973
+        }
+    },
+    "Schagen": {
+        "type": "gemeente",
+        "code": "GM0441",
+        "url": "https://www.schagen.nl",
+        "center": {
+            "lat": 52.78669,
+            "lng": 4.79647
+        },
+        "origin": {
+            "year": 2013,
+            "municipalities": ["Harenkarspel", "Schagen", "Zijpe"]
+        }
+    },
+    "Scherpenzeel": {
+        "type": "gemeente",
+        "code": "GM0279",
+        "url": "https://www.scherpenzeel.nl",
+        "center": {
+            "lat": 52.07961,
+            "lng": 5.48936
+        }
+    },
+    "Schiedam": {
+        "type": "gemeente",
+        "code": "GM0606",
+        "url": "https://www.schiedam.nl",
+        "center": {
+            "lat": 51.91823,
+            "lng": 4.39682
+        }
+    },
+    "Schiermonnikoog": {
+        "type": "gemeente",
+        "code": "GM0088",
+        "url": "https://www.schiermonnikoog.nl",
+        "center": {
+            "lat": 53.47911,
+            "lng": 6.16044
+        }
+    },
+    "Schouwen-Duiveland": {
+        "type": "gemeente",
+        "code": "GM1676",
+        "url": "https://www.schouwen-duiveland.nl",
+        "center": {
+            "lat": 51.65055,
+            "lng": 3.91966
+        }
+    },
+    "Simpelveld": {
+        "type": "gemeente",
+        "code": "GM0965",
+        "url": "https://www.simpelveld.nl",
+        "center": {
+            "lat": 50.83526,
+            "lng": 5.98221
+        }
+    },
+    "Sint-Michielsgestel": {
+        "type": "gemeente",
+        "code": "GM0845",
+        "url": "https://www.sint-michielsgestel.nl",
+        "center": {
+            "lat": 51.63946,
+            "lng": 5.35181
+        }
+    },
+    "Sittard-Geleen": {
+        "type": "gemeente",
+        "code": "GM1883",
+        "url": "https://www.sittard-geleen.nl",
+        "center": {
+            "lat": 50.99875,
+            "lng": 5.86812
+        },
+        "origin": {
+            "year": 2001,
+            "municipalities": ["Born", "Geleen", "Sittard"]
+        }
+    },
+    "Sliedrecht": {
+        "type": "gemeente",
+        "code": "GM0610",
+        "url": "https://www.sliedrecht.nl",
+        "center": {
+            "lat": 51.82213,
+            "lng": 4.77157
+        }
+    },
+    "Sluis": {
+        "type": "gemeente",
+        "code": "GM1714",
+        "url": "https://www.sluis.nl",
+        "center": {
+            "lat": 51.32639,
+            "lng": 3.48906
+        },
+        "origin": {
+            "year": 2003,
+            "municipalities": ["Aardenburg", "Oostburg", "Sluis-Aardenburg"]
+        }
+    },
+    "Smallingerland": {
+        "type": "gemeente",
+        "code": "GM0090",
+        "url": "https://www.smallingerland.nl",
+        "center": {
+            "lat": 53.10663,
+            "lng": 6.09632
+        }
+    },
+    "Soest": {
+        "type": "gemeente",
+        "code": "GM0342",
+        "url": "https://www.soest.nl",
+        "center": {
+            "lat": 52.16496,
+            "lng": 5.30622
+        }
+    },
+    "Someren": {
+        "type": "gemeente",
+        "code": "GM0847",
+        "url": "https://www.someren.nl",
+        "center": {
+            "lat": 51.38587,
+            "lng": 5.71281
+        }
+    },
+    "Son en Breugel": {
+        "type": "gemeente",
+        "code": "GM0848",
+        "url": "https://www.son-en-breugel.nl",
+        "center": {
+            "lat": 51.51119,
+            "lng": 5.49358
+        }
+    },
+    "Stadskanaal": {
+        "type": "gemeente",
+        "code": "GM0037",
+        "url": "https://www.stadskanaal.nl",
+        "center": {
+            "lat": 52.9873,
+            "lng": 6.95203
+        }
+    },
+    "Staphorst": {
+        "type": "gemeente",
+        "code": "GM0180",
+        "url": "https://www.staphorst.nl",
+        "center": {
+            "lat": 52.64402,
+            "lng": 6.21074
+        }
+    },
+    "Stede Broec": {
+        "type": "gemeente",
+        "code": "GM0532",
+        "url": "https://www.stede-broec.nl",
+        "center": {
+            "lat": 52.69762,
+            "lng": 5.23528
+        }
+    },
+    "Steenbergen": {
+        "type": "gemeente",
+        "code": "GM0851",
+        "url": "https://www.steenbergen.nl",
+        "center": {
+            "lat": 51.58777,
+            "lng": 4.32157
+        }
+    },
+    "Steenwijkerland": {
+        "type": "gemeente",
+        "code": "GM1708",
+        "url": "https://www.steenwijkerland.nl",
+        "center": {
+            "lat": 52.78768,
+            "lng": 6.11505
+        },
+        "origin": {
+            "year": 2001,
+            "municipalities": ["Blankenham", "Blokzijl", "Brederwiede", "Giethoorn", "Kuinre", "Oldemarkt", "Vollenhove", "Wanneperveen"]
+        }
+    },
+    "Stein": {
+        "type": "gemeente",
+        "code": "GM0971",
+        "url": "https://www.stein.nl",
+        "center": {
+            "lat": 50.96769,
+            "lng": 5.76482
+        }
+    },
+    "Stichtse Vecht": {
+        "type": "gemeente",
+        "code": "GM1904",
+        "url": "https://www.stichtse-vecht.nl",
+        "center": {
+            "lat": 52.14483,
+            "lng": 5.03321
+        },
+        "origin": {
+            "year": 2011,
+            "municipalities": ["Breukelen", "Loenen", "Maarssen"]
+        }
+    },
+    "Súdwest-Fryslân": {
+        "type": "gemeente",
+        "code": "GM1900",
+        "url": "https://www.sudwestfryslan.nl",
+        "center": {
+            "lat": 53.06174,
+            "lng": 5.52247
+        },
+        "origin": {
+            "year": 2018,
+            "municipalities": ["Bolsward", "Littenseradiel", "Nijefurd", "Sneek", "Súdwest-Fryslân", "Wymbritseradiel", "Wûnseradiel"]
+        }
+    },
+    "Terneuzen": {
+        "type": "gemeente",
+        "code": "GM0715",
+        "url": "https://www.terneuzen.nl",
+        "center": {
+            "lat": 51.33453,
+            "lng": 3.82693
+        },
+        "origin": {
+            "year": 2003,
+            "municipalities": ["Axel", "Sas van Gent", "Terneuzen", "Zaamslag"]
+        }
+    },
+    "Terschelling": {
+        "type": "gemeente",
+        "code": "GM0093",
+        "url": "https://www.terschelling.nl",
+        "center": {
+            "lat": 53.38297,
+            "lng": 5.28507
+        }
+    },
+    "Texel": {
+        "type": "gemeente",
+        "code": "GM0448",
+        "url": "https://www.texel.nl",
+        "center": {
+            "lat": 53.0543,
+            "lng": 4.79846
+        }
+    },
+    "Teylingen": {
+        "type": "gemeente",
+        "code": "GM1525",
+        "url": "https://www.teylingen.nl",
+        "center": {
+            "lat": 52.22556,
+            "lng": 4.52412
+        },
+        "origin": {
+            "year": 2006,
+            "municipalities": ["Sassenheim", "Voorhout", "Warmond"]
+        }
+    },
+    "Tholen": {
+        "type": "gemeente",
+        "code": "GM0716",
+        "url": "https://www.tholen.nl",
+        "center": {
+            "lat": 51.54922,
+            "lng": 4.07736
+        }
+    },
+    "Tiel": {
+        "type": "gemeente",
+        "code": "GM0281",
+        "url": "https://www.tiel.nl",
+        "center": {
+            "lat": 51.88757,
+            "lng": 5.43079
+        }
+    },
+    "Tilburg": {
+        "type": "gemeente",
+        "code": "GM0855",
+        "url": "https://www.tilburg.nl",
+        "center": {
+            "lat": 51.5585,
+            "lng": 5.08875
+        }
+    },
+    "Tubbergen": {
+        "type": "gemeente",
+        "code": "GM0183",
+        "url": "https://www.tubbergen.nl",
+        "center": {
+            "lat": 52.40605,
+            "lng": 6.78183
+        }
+    },
+    "Twenterand": {
+        "type": "gemeente",
+        "code": "GM1700",
+        "url": "https://www.twenterand.nl",
+        "center": {
+            "lat": 52.46132,
+            "lng": 6.5732
+        },
+        "origin": {
+            "year": 2001,
+            "municipalities": ["Den Ham", "Vriezenveen"]
+        }
+    },
+    "Tynaarlo": {
+        "type": "gemeente",
+        "code": "GM1730",
+        "url": "https://www.tynaarlo.nl",
+        "center": {
+            "lat": 53.13734,
+            "lng": 6.56024
+        }
+    },
+    "Tytsjerksteradiel": {
+        "type": "gemeente",
+        "code": "GM0737",
+        "url": "https://www.t-diel.nl",
+        "center": {
+            "lat": 53.1853,
+            "lng": 5.98886
+        }
+    },
+    "Uitgeest": {
+        "type": "gemeente",
+        "code": "GM0450",
+        "url": "https://www.uitgeest.nl",
+        "center": {
+            "lat": 52.52894,
+            "lng": 4.71507
+        }
+    },
+    "Uithoorn": {
+        "type": "gemeente",
+        "code": "GM0451",
+        "url": "https://www.uithoorn.nl",
+        "center": {
+            "lat": 52.24513,
+            "lng": 4.82647
+        }
+    },
+    "Urk": {
+        "type": "gemeente",
+        "code": "GM0184",
+        "url": "https://www.urk.nl",
+        "center": {
+            "lat": 52.66213,
+            "lng": 5.59351
+        }
+    },
+    "Utrecht": {
+        "type": "gemeente",
+        "code": "GM0344",
+        "url": "https://www.utrecht.nl",
+        "center": {
+            "lat": 52.09079,
+            "lng": 5.1214
+        },
+        "origin": {
+            "year": 2001,
+            "municipalities": ["Haarzuilens", "Utrecht", "Vleuten-De Meern"]
+        }
+    },
+    "Utrechtse Heuvelrug": {
+        "type": "gemeente",
+        "code": "GM1581",
+        "url": "https://www.utrechtse-heuvelrug.nl",
+        "center": {
+            "lat": 52.03321,
+            "lng": 5.34505
+        },
+        "origin": {
+            "year": 2006,
+            "municipalities": ["Amerongen", "Doorn", "Driebergen-Rijsenburg", "Leersum", "Maarn"]
+        }
+    },
+    "Vaals": {
+        "type": "gemeente",
+        "code": "GM0981",
+        "url": "https://www.vaals.nl",
+        "center": {
+            "lat": 50.77297,
+            "lng": 6.01337
+        }
+    },
+    "Valkenburg aan de Geul": {
+        "type": "gemeente",
+        "code": "GM0994",
+        "url": "https://www.valkenburg-aan-de-geul.nl",
+        "center": {
+            "lat": 50.86452,
+            "lng": 5.83241
+        }
+    },
+    "Valkenswaard": {
+        "type": "gemeente",
+        "code": "GM0858",
+        "url": "https://www.valkenswaard.nl",
+        "center": {
+            "lat": 51.34992,
+            "lng": 5.46062
+        }
+    },
+    "Veendam": {
+        "type": "gemeente",
+        "code": "GM0047",
+        "url": "https://www.veendam.nl",
+        "center": {
+            "lat": 53.10435,
+            "lng": 6.87488
+        }
+    },
+    "Veenendaal": {
+        "type": "gemeente",
+        "code": "GM0345",
+        "url": "https://www.veenendaal.nl",
+        "center": {
+            "lat": 52.02889,
+            "lng": 5.55756
+        }
+    },
+    "Veere": {
+        "type": "gemeente",
+        "code": "GM0717",
+        "url": "https://www.veere.nl",
+        "center": {
+            "lat": 51.54196,
+            "lng": 3.66744
+        }
+    },
+    "Veldhoven": {
+        "type": "gemeente",
+        "code": "GM0861",
+        "url": "https://www.veldhoven.nl",
+        "center": {
+            "lat": 51.41997,
+            "lng": 5.40665
+        }
+    },
+    "Velsen": {
+        "type": "gemeente",
+        "code": "GM0453",
+        "url": "https://www.velsen.nl",
+        "center": {
+            "lat": 52.46757,
+            "lng": 4.60759
+        }
+    },
+    "Venlo": {
+        "type": "gemeente",
+        "code": "GM0983",
+        "url": "https://www.venlo.nl",
+        "center": {
+            "lat": 51.37031,
+            "lng": 6.16897
+        },
+        "origin": {
+            "year": 2001,
+            "municipalities": ["Belfeld", "Tegelen", "Venlo"]
+        }
+    },
+    "Venray": {
+        "type": "gemeente",
+        "code": "GM0984",
+        "url": "https://www.venray.nl",
+        "center": {
+            "lat": 51.52703,
+            "lng": 5.97538
+        },
+        "origin": {
+            "year": 2010,
+            "municipalities": ["Blitterswijck", "Geijsteren", "Venray", "Wanssum"]
+        }
+    },
+    "Vijfheerenlanden": {
+        "type": "gemeente",
+        "code": "GM1961",
+        "url": "https://www.vijfheerenlanden.nl",
+        "center": {
+            "lat": 51.97879,
+            "lng": 5.08466
+        },
+        "origin": {
+            "year": 2019,
+            "municipalities": ["Leerdam", "Vianen", "Zederik"]
+        }
+    },
+    "Vlaardingen": {
+        "type": "gemeente",
+        "code": "GM0622",
+        "url": "https://www.vlaardingen.nl",
+        "center": {
+            "lat": 51.90797,
+            "lng": 4.34277
+        }
+    },
+    "Vlieland": {
+        "type": "gemeente",
+        "code": "GM0096",
+        "url": "https://www.vlieland.nl",
+        "center": {
+            "lat": 53.29544,
+            "lng": 5.06719
+        }
+    },
+    "Vlissingen": {
+        "type": "gemeente",
+        "code": "GM0718",
+        "url": "https://www.vlissingen.nl",
+        "center": {
+            "lat": 51.44157,
+            "lng": 3.57602
+        }
+    },
+    "Voerendaal": {
+        "type": "gemeente",
+        "code": "GM0986",
+        "url": "https://www.voerendaal.nl",
+        "center": {
+            "lat": 50.88203,
+            "lng": 5.92708
+        }
+    },
+    "Voorne aan Zee": {
+        "type": "gemeente",
+        "code": "GM1992",
+        "url": "https://www.voorne-aan-zee.nl",
+        "center": {
+            "lat": 51.87403,
+            "lng": 4.06898
+        },
+        "origin": {
+            "year": 2023,
+            "municipalities": ["Brielle", "Hellevoetsluis", "Westvoorne"]
+        }
+    },
+    "Voorschoten": {
+        "type": "gemeente",
+        "code": "GM0626",
+        "url": "https://www.voorschoten.nl",
+        "center": {
+            "lat": 52.1251,
+            "lng": 4.44688
+        }
+    },
+    "Voorst": {
+        "type": "gemeente",
+        "code": "GM0285",
+        "url": "https://www.voorst.nl",
+        "center": {
+            "lat": 52.23626,
+            "lng": 6.10504
+        }
+    },
+    "Vught": {
+        "type": "gemeente",
+        "code": "GM0865",
+        "url": "https://www.vught.nl",
+        "center": {
+            "lat": 51.65844,
+            "lng": 5.2984
+        }
+    },
+    "Waadhoeke": {
+        "type": "gemeente",
+        "code": "GM1949",
+        "url": "https://www.waadhoeke.nl",
+        "center": {
+            "lat": 53.18591,
+            "lng": 5.54216
+        },
+        "origin": {
+            "year": 2018,
+            "municipalities": ["Franekeradeel", "Menameradiel", "het Bildt"]
+        }
+    },
+    "Waalre": {
+        "type": "gemeente",
+        "code": "GM0866",
+        "url": "https://www.waalre.nl",
+        "center": {
+            "lat": 51.38695,
+            "lng": 5.44742
+        }
+    },
+    "Waalwijk": {
+        "type": "gemeente",
+        "code": "GM0867",
+        "url": "https://www.waalwijk.nl",
+        "center": {
+            "lat": 51.68844,
+            "lng": 5.06189
+        }
+    },
+    "Waddinxveen": {
+        "type": "gemeente",
+        "code": "GM0627",
+        "url": "https://www.waddinxveen.nl",
+        "center": {
+            "lat": 52.04501,
+            "lng": 4.64812
+        }
+    },
+    "Wageningen": {
+        "type": "gemeente",
+        "code": "GM0289",
+        "url": "https://www.wageningen.nl",
+        "center": {
+            "lat": 51.96489,
+            "lng": 5.66274
+        }
+    },
+    "Wassenaar": {
+        "type": "gemeente",
+        "code": "GM0629",
+        "url": "https://www.wassenaar.nl",
+        "center": {
+            "lat": 52.14287,
+            "lng": 4.40109
+        }
+    },
+    "Waterland": {
+        "type": "gemeente",
+        "code": "GM0852",
+        "url": "https://www.waterland.nl",
+        "center": {
+            "lat": 52.44773,
+            "lng": 5.04028
+        }
+    },
+    "Weert": {
+        "type": "gemeente",
+        "code": "GM0988",
+        "url": "https://www.weert.nl",
+        "center": {
+            "lat": 51.25342,
+            "lng": 5.70648
+        }
+    },
+    "West Betuwe": {
+        "type": "gemeente",
+        "code": "GM1960",
+        "url": "https://www.west-betuwe.nl",
+        "center": {
+            "lat": 51.88792,
+            "lng": 5.19215
+        },
+        "origin": {
+            "year": 2019,
+            "municipalities": ["Geldermalsen", "Lingewaal", "Neerijnen"]
+        }
+    },
+    "West Maas en Waal": {
+        "type": "gemeente",
+        "code": "GM0668",
+        "url": "https://www.west-maas-en-waal.nl",
+        "center": {
+            "lat": 51.88214,
+            "lng": 5.51481
+        }
+    },
+    "Westerkwartier": {
+        "type": "gemeente",
+        "code": "GM1969",
+        "url": "https://www.westerkwartier.nl",
+        "center": {
+            "lat": 53.21308,
+            "lng": 6.2736
+        },
+        "origin": {
+            "year": 2019,
+            "municipalities": ["Grootegast", "Leek", "Marum", "Zuidhorn"]
+        }
+    },
+    "Westerveld": {
+        "type": "gemeente",
+        "code": "GM1701",
+        "url": "https://www.westerveld.nl",
+        "center": {
+            "lat": 52.83327,
+            "lng": 6.36743
+        }
+    },
+    "Westervoort": {
+        "type": "gemeente",
+        "code": "GM0293",
+        "url": "https://www.westervoort.nl",
+        "center": {
+            "lat": 51.95563,
+            "lng": 5.9729
+        }
+    },
+    "Westerwolde": {
+        "type": "gemeente",
+        "code": "GM1950",
+        "url": "https://www.westerwolde.nl",
+        "center": {
+            "lat": 53.02591,
+            "lng": 7.10577
+        },
+        "origin": {
+            "year": 2018,
+            "municipalities": ["Bellingwedde", "Vlagtwedde"]
+        }
+    },
+    "Westland": {
+        "type": "gemeente",
+        "code": "GM1783",
+        "url": "https://www.gemeentewestland.nl",
+        "center": {
+            "lat": 52.02316,
+            "lng": 4.17014
+        },
+        "origin": {
+            "year": 2004,
+            "municipalities": ["'s-Gravenzande", "De Lier", "Monster", "Naaldwijk", "Wateringen"]
+        }
+    },
+    "Weststellingwerf": {
+        "type": "gemeente",
+        "code": "GM0098",
+        "url": "https://www.weststellingwerf.nl",
+        "center": {
+            "lat": 52.87713,
+            "lng": 6.00455
+        }
+    },
+    "Wierden": {
+        "type": "gemeente",
+        "code": "GM0189",
+        "url": "https://www.wierden.nl",
+        "center": {
+            "lat": 52.35958,
+            "lng": 6.59237
+        }
+    },
+    "Wijchen": {
+        "type": "gemeente",
+        "code": "GM0296",
+        "url": "https://www.wijchen.nl",
+        "center": {
+            "lat": 51.80722,
+            "lng": 5.72613
+        }
+    },
+    "Wijk bij Duurstede": {
+        "type": "gemeente",
+        "code": "GM0352",
+        "url": "https://www.wijk-bij-duurstede.nl",
+        "center": {
+            "lat": 51.97261,
+            "lng": 5.34591
+        }
+    },
+    "Winterswijk": {
+        "type": "gemeente",
+        "code": "GM0294",
+        "url": "https://www.winterswijk.nl",
+        "center": {
+            "lat": 51.97152,
+            "lng": 6.72138
+        }
+    },
+    "Woensdrecht": {
+        "type": "gemeente",
+        "code": "GM0873",
+        "url": "https://www.woensdrecht.nl",
+        "center": {
+            "lat": 51.42967,
+            "lng": 4.30225
+        }
+    },
+    "Woerden": {
+        "type": "gemeente",
+        "code": "GM0632",
+        "url": "https://www.woerden.nl",
+        "center": {
+            "lat": 52.08571,
+            "lng": 4.88497
+        },
+        "origin": {
+            "year": 2001,
+            "municipalities": ["Harmelen", "Woerden"]
+        }
+    },
+    "Wormerland": {
+        "type": "gemeente",
+        "code": "GM0880",
+        "url": "https://www.wormerland.nl",
+        "center": {
+            "lat": 52.49893,
+            "lng": 4.81185
+        }
+    },
+    "Woudenberg": {
+        "type": "gemeente",
+        "code": "GM0351",
+        "url": "https://www.woudenberg.nl",
+        "center": {
+            "lat": 52.08163,
+            "lng": 5.41414
+        }
+    },
+    "Zaanstad": {
+        "type": "gemeente",
+        "code": "GM0479",
+        "url": "https://www.zaanstad.nl",
+        "center": {
+            "lat": 52.43899,
+            "lng": 4.82422
+        }
+    },
+    "Zaltbommel": {
+        "type": "gemeente",
+        "code": "GM0297",
+        "url": "https://www.zaltbommel.nl",
+        "center": {
+            "lat": 51.81031,
+            "lng": 5.25055
+        }
+    },
+    "Zandvoort": {
+        "type": "gemeente",
+        "code": "GM0473",
+        "url": "https://www.zandvoort.nl",
+        "center": {
+            "lat": 52.37581,
+            "lng": 4.53119
+        }
+    },
+    "Zeewolde": {
+        "type": "gemeente",
+        "code": "GM0050",
+        "url": "https://www.zeewolde.nl",
+        "center": {
+            "lat": 52.3304,
+            "lng": 5.545
+        }
+    },
+    "Zeist": {
+        "type": "gemeente",
+        "code": "GM0355",
+        "url": "https://www.zeist.nl",
+        "center": {
+            "lat": 52.08466,
+            "lng": 5.2427
+        }
+    },
+    "Zevenaar": {
+        "type": "gemeente",
+        "code": "GM0299",
+        "url": "https://www.zevenaar.nl",
+        "center": {
+            "lat": 51.92825,
+            "lng": 6.07563
+        },
+        "origin": {
+            "year": 2018,
+            "municipalities": ["Angerlo", "Rijnwaarden", "Zevenaar"]
+        }
+    },
+    "Zoetermeer": {
+        "type": "gemeente",
+        "code": "GM0637",
+        "url": "https://www.zoetermeer.nl",
+        "center": {
+            "lat": 52.06336,
+            "lng": 4.49034
+        }
+    },
+    "Zoeterwoude": {
+        "type": "gemeente",
+        "code": "GM0638",
+        "url": "https://www.zoeterwoude.nl",
+        "center": {
+            "lat": 52.11803,
+            "lng": 4.5008
+        }
+    },
+    "Zuidplas": {
+        "type": "gemeente",
+        "code": "GM1892",
+        "url": "https://www.zuidplas.nl",
+        "center": {
+            "lat": 51.96742,
+            "lng": 4.61695
+        },
+        "origin": {
+            "year": 2010,
+            "municipalities": ["Moerkapelle", "Moordrecht", "Nieuwerkerk aan den IJssel", "Zevenhuizen", "Zevenhuizen-Moerkapelle"]
+        }
+    },
+    "Zundert": {
+        "type": "gemeente",
+        "code": "GM0879",
+        "url": "https://www.zundert.nl",
+        "center": {
+            "lat": 51.46953,
+            "lng": 4.65838
+        }
+    },
+    "Zutphen": {
+        "type": "gemeente",
+        "code": "GM0301",
+        "url": "https://www.zutphen.nl",
+        "center": {
+            "lat": 52.13996,
+            "lng": 6.19501
+        },
+        "origin": {
+            "year": 2005,
+            "municipalities": ["Warnsveld", "Zutphen"]
+        }
+    },
+    "Zwartewaterland": {
+        "type": "gemeente",
+        "code": "GM1896",
+        "url": "https://www.zwartewaterland.nl",
+        "center": {
+            "lat": 52.62478,
+            "lng": 6.04072
+        },
+        "origin": {
+            "year": 2001,
+            "municipalities": ["Genemuiden", "Hasselt", "Zwartsluis"]
+        }
+    },
+    "Zwijndrecht": {
+        "type": "gemeente",
+        "code": "GM0642",
+        "url": "https://www.zwijndrecht.nl",
+        "center": {
+            "lat": 51.81272,
+            "lng": 4.63241
+        },
+        "origin": {
+            "year": 2003,
+            "municipalities": ["Heerjansdam", "Zwijndrecht"]
+        }
+    },
+    "Zwolle": {
+        "type": "gemeente",
+        "code": "GM0193",
+        "url": "https://www.zwolle.nl",
+        "center": {
+            "lat": 52.51153,
+            "lng": 6.09229
+        }
+    },
+    "Provincie Drenthe": {
+        "type": "provincie",
+        "code": "PV22",
+        "url": "https://www.provincie.drenthe.nl",
+        "center": {
+            "lat": 52.86228,
+            "lng": 6.61852
+        },
+        "creators": ["Drenthe", "provincie Drenthe"]
+    },
+    "Provincie Flevoland": {
+        "type": "provincie",
+        "code": "PV24",
+        "url": "https://www.flevoland.nl",
+        "center": {
+            "lat": 52.55015,
+            "lng": 5.51462
+        },
+        "creators": ["Flevoland", "provincie Flevoland"]
+    },
+    "Provincie Fryslân": {
+        "type": "provincie",
+        "code": "PV21",
+        "url": "https://www.fryslan.frl",
+        "center": {
+            "lat": 53.15252,
+            "lng": 5.69257
+        },
+        "creators": ["Fryslân", "Friesland"]
+    },
+    "Provincie Gelderland": {
+        "type": "provincie",
+        "code": "PV25",
+        "url": "https://www.gelderland.nl",
+        "center": {
+            "lat": 52.06174,
+            "lng": 5.93865
+        },
+        "creators": ["Gelderland"]
+    },
+    "Provincie Groningen": {
+        "type": "provincie",
+        "code": "PV20",
+        "url": "https://www.provinciegroningen.nl",
+        "center": {
+            "lat": 53.25997,
+            "lng": 6.73237
+        },
+        "creators": ["Groningen"]
+    },
+    "Provincie Limburg": {
+        "type": "provincie",
+        "code": "PV31",
+        "url": "https://www.limburg.nl",
+        "center": {
+            "lat": 51.20788,
+            "lng": 5.9332
+        },
+        "creators": ["Limburg"]
+    },
+    "Provincie Noord-Brabant": {
+        "type": "provincie",
+        "code": "PV30",
+        "url": "https://www.brabant.nl",
+        "center": {
+            "lat": 51.56172,
+            "lng": 5.18513
+        },
+        "creators": ["Noord-Brabant"]
+    },
+    "Provincie Noord-Holland": {
+        "type": "provincie",
+        "code": "PV27",
+        "url": "https://www.noord-holland.nl",
+        "center": {
+            "lat": 52.66281,
+            "lng": 4.91149
+        },
+        "creators": ["Noord-Holland"]
+    },
+    "Provincie Overijssel": {
+        "type": "provincie",
+        "code": "PV23",
+        "url": "https://www.overijssel.nl",
+        "center": {
+            "lat": 52.44434,
+            "lng": 6.44314
+        },
+        "creators": ["Overijssel"]
+    },
+    "Provincie Utrecht": {
+        "type": "provincie",
+        "code": "PV26",
+        "url": "https://www.provincie-utrecht.nl",
+        "center": {
+            "lat": 52.08423,
+            "lng": 5.16386
+        },
+        "creators": ["Utrecht"]
+    },
+    "Provincie Zeeland": {
+        "type": "provincie",
+        "code": "PV29",
+        "url": "https://www.zeeland.nl",
+        "center": {
+            "lat": 51.47797,
+            "lng": 3.81501
+        },
+        "creators": ["Zeeland", "provincie Zeeland"]
+    },
+    "Provincie Zuid-Holland": {
+        "type": "provincie",
+        "code": "PV28",
+        "url": "https://www.zuid-holland.nl",
+        "center": {
+            "lat": 51.9391,
+            "lng": 4.44243
+        },
+        "creators": ["Zuid-Holland"]
+    },
+    "Hoogheemraadschap De Stichtse Rijnlanden": {
+        "type": "waterschap",
+        "code": "WS0636",
+        "url": "https://www.hdsr.nl",
+        "center": {
+            "lat": 52.05321,
+            "lng": 5.0864
+        },
+        "creators": ["Hoogheemraadschap De Stichtse Rijnlanden"]
+    },
+    "Hoogheemraadschap Hollands Noorderkwartier": {
+        "type": "waterschap",
+        "code": "WS0651",
+        "url": "https://www.hhnk.nl",
+        "center": {
+            "lat": 52.76826,
+            "lng": 4.92932
+        },
+        "creators": ["Hoogheemraadschap Hollands Noorderkwartier"]
+    },
+    "Hoogheemraadschap van Delfland": {
+        "type": "waterschap",
+        "code": "WS0372",
+        "url": "https://www.hhdelfland.nl",
+        "center": {
+            "lat": 52.00288,
+            "lng": 4.30275
+        },
+        "creators": ["Hoogheemraadschap van Delfland"]
+    },
+    "Hoogheemraadschap van Rijnland": {
+        "type": "waterschap",
+        "code": "WS0616",
+        "url": "https://www.rijnland.nl",
+        "center": {
+            "lat": 52.22407,
+            "lng": 4.60225
+        },
+        "creators": ["Hoogheemraadschap van Rijnland"]
+    },
+    "Hoogheemraadschap van Schieland en de Krimpenerwaard": {
+        "type": "waterschap",
+        "code": "WS0656",
+        "url": "https://www.schielandendekrimpenerwaard.nl",
+        "center": {
+            "lat": 51.96725,
+            "lng": 4.62139
+        },
+        "creators": ["Hoogheemraadschap van Schieland en de Krimpenerwaard"]
+    },
+    "Waterschap Aa en Maas": {
+        "type": "waterschap",
+        "code": "WS0654",
+        "url": "https://www.aaenmaas.nl",
+        "center": {
+            "lat": 51.61796,
+            "lng": 5.6471
+        },
+        "creators": ["Waterschap Aa en Maas"]
+    },
+    "Waterschap Amstel, Gooi en Vecht": {
+        "type": "waterschap",
+        "code": "WS0155",
+        "url": "https://www.agv.nl",
+        "center": {
+            "lat": 52.26982,
+            "lng": 4.99374
+        },
+        "creators": ["Waterschap Amstel, Gooi en Vecht", "Hoogheemraadschap Amstel, Gooi en Vecht"]
+    },
+    "Waterschap Brabantse Delta": {
+        "type": "waterschap",
+        "code": "WS0652",
+        "url": "https://www.brabantsedelta.nl",
+        "center": {
+            "lat": 51.56942,
+            "lng": 4.64804
+        },
+        "creators": ["Waterschap Brabantse Delta"]
+    },
+    "Waterschap De Dommel": {
+        "type": "waterschap",
+        "code": "WS0539",
+        "url": "https://www.dommel.nl",
+        "center": {
+            "lat": 51.45528,
+            "lng": 5.34132
+        },
+        "creators": ["Waterschap De Dommel"]
+    },
+    "Waterschap Drents Overijsselse Delta": {
+        "type": "waterschap",
+        "code": "WS0664",
+        "url": "https://www.wdodelta.nl",
+        "center": {
+            "lat": 52.64117,
+            "lng": 6.25982
+        },
+        "creators": ["Waterschap Drents Overijsselse Delta", "Waterschap Groot Salland", "Waterschap Reest en Wieden"],
+        "origin": {
+            "year": 2016,
+            "municipalities": ["Waterschap Groot Salland", "Waterschap Reest en Wieden"]
+        }
+    },
+    "Waterschap Hollandse Delta": {
+        "type": "waterschap",
+        "code": "WS0655",
+        "url": "https://www.wshd.nl",
+        "center": {
+            "lat": 51.80954,
+            "lng": 4.28216
+        },
+        "creators": ["Waterschap Hollandse Delta"]
+    },
+    "Waterschap Hunze en Aa's": {
+        "type": "waterschap",
+        "code": "WS0646",
+        "url": "https://www.hunzeenaas.nl",
+        "center": {
+            "lat": 53.05698,
+            "lng": 6.89134
+        },
+        "creators": ["Waterschap Hunze en Aa's"]
+    },
+    "Waterschap Limburg": {
+        "type": "waterschap",
+        "code": "WS0665",
+        "url": "https://www.waterschaplimburg.nl",
+        "center": {
+            "lat": 51.20788,
+            "lng": 5.9332
+        },
+        "creators": ["Waterschap Limburg", "Waterschap Peel en Maasvallei", "Waterschap Roer en Overmaas"],
+        "origin": {
+            "year": 2017,
+            "municipalities": ["Waterschap Peel en Maasvallei", "Waterschap Roer en Overmaas"]
+        }
+    },
+    "Waterschap Noorderzijlvest": {
+        "type": "waterschap",
+        "code": "WS0647",
+        "url": "https://www.noorderzijlvest.nl",
+        "center": {
+            "lat": 53.32111,
+            "lng": 6.52656
+        },
+        "creators": ["Waterschap Noorderzijlvest"]
+    },
+    "Waterschap Rijn en IJssel": {
+        "type": "waterschap",
+        "code": "WS0152",
+        "url": "https://www.wrij.nl",
+        "center": {
+            "lat": 52.03707,
+            "lng": 6.36873
+        },
+        "creators": ["Waterschap Rijn en IJssel"]
+    },
+    "Waterschap Rivierenland": {
+        "type": "waterschap",
+        "code": "WS0621",
+        "url": "https://www.waterschaprivierenland.nl",
+        "center": {
+            "lat": 51.85905,
+            "lng": 5.32425
+        },
+        "creators": ["Waterschap Rivierenland"]
+    },
+    "Waterschap Scheldestromen": {
+        "type": "waterschap",
+        "code": "WS0661",
+        "url": "https://www.scheldestromen.nl",
+        "center": {
+            "lat": 51.47799,
+            "lng": 3.81424
+        },
+        "creators": ["Waterschap Scheldestromen"]
+    },
+    "Waterschap Vallei en Veluwe": {
+        "type": "waterschap",
+        "code": "WS0662",
+        "url": "https://www.vallei-veluwe.nl",
+        "center": {
+            "lat": 52.20797,
+            "lng": 5.755
+        },
+        "creators": ["Waterschap Vallei en Veluwe", "Waterschap Vallei & Eem", "Waterschap Veluwe"],
+        "origin": {
+            "year": 2013,
+            "municipalities": ["Waterschap Vallei & Eem", "Waterschap Veluwe"]
+        }
+    },
+    "Waterschap Vechtstromen": {
+        "type": "waterschap",
+        "code": "WS0663",
+        "url": "https://www.vechtstromen.nl",
+        "center": {
+            "lat": 52.46388,
+            "lng": 6.72503
+        },
+        "creators": ["Waterschap Vechtstromen", "Waterschap Regge en Dinkel", "Waterschap Velt en Vecht"],
+        "origin": {
+            "year": 2014,
+            "municipalities": ["Waterschap Regge en Dinkel", "Waterschap Velt en Vecht"]
+        }
+    },
+    "Waterschap Zuiderzeeland": {
+        "type": "waterschap",
+        "code": "WS0650",
+        "url": "https://www.zuiderzeeland.nl",
+        "center": {
+            "lat": 52.55064,
+            "lng": 5.51561
+        },
+        "creators": ["Waterschap Zuiderzeeland"]
+    },
+    "Wetterskip Fryslân": {
+        "type": "waterschap",
+        "code": "WS0653",
+        "url": "https://www.wetterskipfryslan.nl",
+        "center": {
+            "lat": 53.15113,
+            "lng": 5.69368
+        },
+        "creators": ["Wetterskip Fryslân"]
+    }
+}

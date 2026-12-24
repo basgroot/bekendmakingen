@@ -400,9 +400,8 @@ window.initMap = async function initMap() {
             console.error(e);
             return [];
         }
-        // Two document XML schemas exist (see docs/STOP-schema-parsing.md in the
-        // bekendmakingen-downloader repo). Note: the XML was lowercased above, so
-        // the STOP elements <Al>/<Kop> are matched here as "al"/"kop".
+        // Two document XML schemas exist. Note: the XML was lowercased above, so the
+        // STOP elements <Al>/<Kop> are matched here as "al"/"kop".
         //
         // Old schema (officiele-publicatie, op-xsd-2012-3): the body text lives in
         // <tekst> blocks, inside zakelijke-mededeling-tekst (besluiten/vergunningen)
@@ -761,8 +760,7 @@ window.initMap = async function initMap() {
             // not use the permit "verzonden" wording, and their long regulatory
             // texts contain many unrelated dates. Only trust the terinzage /
             // bekendmaking sentence, e.g. "... ligt met ingang van <datum> ... ter
-            // inzage". See docs/STOP-schema-parsing.md in the
-            // bekendmakingen-downloader repo.
+            // inzage".
             if (isStop && value.indexOf("ter inzage") !== -1) {
                 const terinzageCues = [
                     "ligt met ingang van ",

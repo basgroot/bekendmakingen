@@ -1,8 +1,7 @@
 """
 Fetch bekendmakingen from the SRU API and write them straight to history JSON files.
 
-This combines the retrieve + export steps of the bekendmakingen-downloader project
-into one pass, without the intermediate SQLite database. It is meant for unattended
+It fetches and writes in one pass, without an intermediate database. It is meant for unattended
 runs (GitHub Actions) that keep the file of the running month up to date; the
 authoritative export for a completed month is still produced from the archive
 database, which also contains the manually reviewed corrections.
@@ -37,8 +36,7 @@ Usage:
     python scripts/fetch_history.py --dry-run                   # report only, write nothing
 
 Output: one file per municipality per month, in <history-dir>/<year>/, e.g.
-history/2026/'s-gravenhage-2026-08.json, in the format {"publications":[...]},
-byte-compatible with export_history.py.
+history/2026/'s-gravenhage-2026-08.json, in the format {"publications":[...]}.
 """
 
 import argparse
@@ -66,7 +64,7 @@ RETRY_DELAY_BASE = 5  # seconds, multiplied by attempt number
 REQUEST_TIMEOUT = 60
 DATE_SUFFIX = "T00:00:00.000Z"
 # Years around a merger in which both the predecessors and the new name are
-# queried, see get_names. Same value as in bekendmakingen-downloader.
+# queried, see get_names.
 TRANSITION_YEARS = 1
 HISTORICAL_PERIOD = re.compile(r"^(\d{4})-(\d{2})$")
 
@@ -498,8 +496,7 @@ def get_names(data, lookup_name, year):
     under their own name for months (Weesp until March 2022, Groesbeek all of
     2015), and a new name can appear before the merger year (De Fryske Marren
     from July 2015). Within TRANSITION_YEARS of the merger year both are
-    queried, as in get_sources of bekendmakingen-downloader; deduplicate drops a
-    record that is found twice.
+    queried; deduplicate drops a record that is found twice.
     """
     if "origin" not in data:
         return [lookup_name]

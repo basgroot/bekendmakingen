@@ -7,8 +7,7 @@
 # ended is completed automatically and a run that has been missing for weeks
 # repairs itself. No calendar rule is involved.
 # The authoritative file for a completed month is still exported from the
-# archive database in the bekendmakingen-downloader project; that export
-# overwrites whatever this workflow produced.
+# archive database; that export overwrites whatever this workflow produced.
 # Whatever the script managed to write is committed even when the run itself
 # fails or times out, so a bad day costs one run instead of everything it had
 # already fetched. Such a commit is marked "(partial, ...)".
@@ -149,7 +148,7 @@ jobs:
         with:
           python-version: "3.x"
 
-      # The script sorts with Dutch collation, matching export_history.py. Ubuntu
+      # The script sorts with Dutch collation, like the existing files. Ubuntu
       # runners only ship C and en_US; without nl_NL every file would be rewritten
       # in a different order.
       - name: Enable Dutch locale
