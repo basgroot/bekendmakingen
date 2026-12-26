@@ -6,12 +6,20 @@ Bekijk vergunningen aangevraagd en verleend in uw omgeving. Demo op <https://bou
 
 De weergave kan via URL-parameters gedeeld worden:
 
-- `?in=<gemeente>` – geselecteerde gemeente, bijv. `?in=Hoorn`.
+- `?in=<naam>` – geselecteerde gemeente, provincie of waterschap, bijv. `?in=Hoorn`, `?in=Provincie+Utrecht` of `?in=Waterschap+Limburg`.
 - `?period=<3d|7d|14d|all|YYYY-MM>` – geselecteerde periode.
 - `?zoom=<getal>&center=<lat>,<lng>` – kaartpositie.
 - `?pub=<licenseId>` – open direct het info-window van een specifieke publicatie, bijv. `?pub=gmb-2023-56454`.
 
 Klik op de knop **Kopieer link** in een info-window om de huidige URL (inclusief `?pub=…`) naar het klembord te kopiëren.
+
+## Gemeenten, provincies en waterschappen
+
+- <img src="img/gemeente.png" alt="Gemeente" width="30"/> Gemeente.
+- <img src="img/provincie.png" alt="Provincie" width="30"/> Provincie.
+- <img src="img/waterschap.png" alt="Waterschap" width="30"/> Waterschap, hoogheemraadschap of wetterskip.
+
+Klik op een marker om de bekendmakingen te zien, of kies een naam in het zoekveld. Provincies en waterschappen staan op de kaart vanaf zoomniveau 11; bij verder uitzoomen is er geen ruimte tussen de gemeenten.
 
 ## Legenda
 

@@ -1,5 +1,5 @@
 name: Data correction
-description: A municipality name, identifier, or period entry in the data files is wrong or outdated.
+description: A municipality, province, water board or period entry in the data files is wrong or outdated.
 title: "[Data]: "
 labels: ["data"]
 body:
@@ -7,7 +7,7 @@ body:
     attributes:
       value: |
         Use this template to report incorrect or missing entries in
-        `municipalities.json` or `periods.json`.
+        `locations.json` (municipalities, provinces and water boards) or `periods.json`.
         If you know the fix, a pull request is the fastest route.
 
   - type: "dropdown"
@@ -15,7 +15,7 @@ body:
     attributes:
       label: Affected file
       options:
-        - municipalities.json
+        - locations.json
         - periods.json
         - Both
     validations:
@@ -25,18 +25,18 @@ body:
     id: "entry"
     attributes:
       label: Affected entry
-      description: The municipality name or period value that is wrong.
-      placeholder: e.g. 'Nuenen, Gerwen en Nederwetten' or period '2026-03'
+      description: The name of the municipality, province or water board, or the period value that is wrong.
+      placeholder: e.g. 'Nuenen, Gerwen en Nederwetten', 'Waterschap Limburg' or period '2026-03'
     validations:
       required: true
 
   - type: "input"
     id: "gmb"
     attributes:
-      label: Gemeenteblad (gmb) reference
+      label: Publication reference (gmb, prb or wsb)
       description: >
-        The gmb publication URL or identifier from repository.overheid.nl
-        that shows the correct data.
+        The URL or identifier on repository.overheid.nl of a publication in the
+        Gemeenteblad (gmb), Provinciaal blad (prb) or Waterschapsblad (wsb) that shows the correct data.
       placeholder: e.g. https://repository.overheid.nl/frbr/officielepublicaties/gmb/...
     validations:
       required: false

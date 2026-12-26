@@ -1,16 +1,17 @@
 """
 Fetch bekendmakingen from the SRU API and write them straight to history JSON files.
 
-This combines the retrieve + export steps of the bekendmakingen-downloader project
-into one pass, without the intermediate SQLite database. It is meant for unattended
+It fetches and writes in one pass, without an intermediate database. It is meant for unattended
 runs (GitHub Actions) that keep the file of the running month up to date; the
 authoritative export for a completed month is still produced from the archive
 database, which also contains the manually reviewed corrections.
 
 Only the Python standard library is used.
 
+The locations -- municipalities, provinces and water boards -- come from locations.json.
+
 Fetching is incremental and driven by the data, not by the calendar. Per
-municipality the most recent history file is located, and everything from its
+location the most recent history file is located, and everything from its
 last publication date onwards is requested in a single query. When that period
 spans a month boundary the result is split and every affected month is written.
 A run that has been missing for weeks therefore repairs itself, and the month
@@ -30,15 +31,15 @@ comparison would rewrite hundreds of unchanged files on every run.
 Usage:
     python scripts/fetch_history.py                             # up to and including the current month
     python scripts/fetch_history.py --year 2026 --month 7       # up to and including a specific month
-    python scripts/fetch_history.py --municipality Zaanstad     # single municipality (key name)
+    python scripts/fetch_history.py --location Zaanstad         # single location (key name)
+    python scripts/fetch_history.py --location "Provincie Utrecht"
     python scripts/fetch_history.py --history-dir /tmp/out      # write elsewhere
     python scripts/fetch_history.py --periods /tmp/periods.json # periods file elsewhere
     python scripts/fetch_history.py --full                      # ignore existing files, refetch the target month
     python scripts/fetch_history.py --dry-run                   # report only, write nothing
 
-Output: one file per municipality per month, in <history-dir>/<year>/, e.g.
-history/2026/'s-gravenhage-2026-08.json, in the format {"publications":[...]},
-byte-compatible with export_history.py.
+Output: one file per location per month, in <history-dir>/<year>/, e.g.
+history/2026/'s-gravenhage-2026-08.json, in the format {"publications":[...]}.
 """
 
 import argparse
@@ -58,15 +59,23 @@ from urllib.parse import quote
 from urllib.request import Request, urlopen
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-MUNICIPALITIES_URL = "https://basgroot.github.io/bekendmakingen/municipalities.json"
+LOCATIONS_URL = "https://basgroot.github.io/bekendmakingen/locations.json"
 SRU_ENDPOINT = "https://repository.overheid.nl/sru"
+# Selects the tier of government, by the "type" of a location. The name cannot do that:
+# "Utrecht" is the creator of both the municipality and the province. Deelgemeente keeps the
+# Amsterdam and Rotterdam stadsdelen, which published until 2014.
+ORGANISATION_CLAUSES = {
+    "gemeente": 'w.organisatietype any "gemeente deelgemeente"',
+    "provincie": "w.organisatietype==provincie",
+    "waterschap": "w.organisatietype==waterschap",
+}
 PAGE_SIZE = 500
 MAX_RETRIES = 15
 RETRY_DELAY_BASE = 5  # seconds, multiplied by attempt number
 REQUEST_TIMEOUT = 60
 DATE_SUFFIX = "T00:00:00.000Z"
 # Years around a merger in which both the predecessors and the new name are
-# queried, see get_names. Same value as in bekendmakingen-downloader.
+# queried, see get_names.
 TRANSITION_YEARS = 1
 HISTORICAL_PERIOD = re.compile(r"^(\d{4})-(\d{2})$")
 
@@ -127,18 +136,18 @@ class RateLimiter:
 
 
 # --------------------------------------------------------------------------
-# Municipalities
+# Locations
 # --------------------------------------------------------------------------
 
 
-def load_municipalities(source):
-    """Load municipalities from a local path or an URL."""
+def load_locations(source):
+    """Load the locations from a local path or an URL."""
     if source.startswith("http://") or source.startswith("https://"):
-        print(f"Loading municipalities from {source}")
+        print(f"Loading locations from {source}")
         req = Request(source, method="GET")
         with urlopen(req, timeout=REQUEST_TIMEOUT) as resp:
             return json.loads(resp.read().decode("utf-8"))
-    print(f"Loading municipalities from {source}")
+    print(f"Loading locations from {source}")
     with open(source, "r", encoding="utf-8") as f:
         return json.load(f)
 
@@ -498,8 +507,7 @@ def get_names(data, lookup_name, year):
     under their own name for months (Weesp until March 2022, Groesbeek all of
     2015), and a new name can appear before the merger year (De Fryske Marren
     from July 2015). Within TRANSITION_YEARS of the merger year both are
-    queried, as in get_sources of bekendmakingen-downloader; deduplicate drops a
-    record that is found twice.
+    queried; deduplicate drops a record that is found twice.
     """
     if "origin" not in data:
         return [lookup_name]
@@ -554,7 +562,7 @@ def build_creator_clause(creators):
     return "%28" + "%20OR%20".join(f"dt.creator==%22{quote(name)}%22" for name in creators) + "%29"
 
 
-def build_url(creators, start_date, end_date, start_record, page_size):
+def build_url(creators, start_date, end_date, start_record, page_size, location_type="gemeente"):
     """Build the SRU query URL for one page."""
     return (
         f"{SRU_ENDPOINT}?query="
@@ -562,19 +570,19 @@ def build_url(creators, start_date, end_date, start_record, page_size):
         f"%20AND%20dt.available%3E={start_date}"
         f"%20AND%20dt.available%3C={end_date}"
         f"%20AND%20{build_creator_clause(creators)}"
-        f"%20AND%20w.organisatietype%20any%20%22gemeente%20deelgemeente%22"
+        f"%20AND%20{quote(ORGANISATION_CLAUSES[location_type], safe='=')}"
         f"%20sortBy%20dt.available%20/sort.descending"
         f"&maximumRecords={page_size}&startRecord={start_record}"
         f"&httpAccept=application/xml"
     )
 
 
-def fetch_publications(municipality, creators, start_date, end_date, limiter, warnings):
-    """Fetch publications for one municipality between two dates, inclusive.
+def fetch_publications(municipality, creators, start_date, end_date, limiter, warnings, location_type="gemeente"):
+    """Fetch publications for one location between two dates, inclusive.
 
     ``municipality`` is only used for logging; ``creators`` selects the records,
-    see build_creator_clause. The period may span several months; the caller
-    splits the result. Returns (publications, success). On failure success is
+    see build_creator_clause, within the tier of government of ``location_type``.
+    The period may span several months; the caller splits the result. Returns (publications, success). On failure success is
     False and the caller must leave any existing file untouched.
     """
     fallback_date = start_date
@@ -586,7 +594,7 @@ def fetch_publications(municipality, creators, start_date, end_date, limiter, wa
     attempt = 0
 
     while True:
-        api_url = build_url(creators, start_date, end_date, start_record, page_size)
+        api_url = build_url(creators, start_date, end_date, start_record, page_size, location_type)
         try:
             limiter.acquire()
             req = Request(api_url, method="GET")
@@ -754,7 +762,7 @@ def write_atomic(filepath, content):
 
 
 def history_path(history_dir, storage_name, year, month):
-    """Path of the history file of one municipality for one month."""
+    """Path of the history file of one location for one month."""
     return os.path.join(history_dir, str(year), f"{storage_name}-{year}-{month:02d}.json")
 
 
@@ -923,8 +931,8 @@ def setup_locale(require):
 # --------------------------------------------------------------------------
 
 
-def process(args, municipalities, limiter):
-    """Fetch every municipality up to and including the target month.
+def process(args, locations, limiter):
+    """Fetch every location up to and including the target month.
 
     Returns (written, unchanged, skipped, failed), counted per file.
     """
@@ -933,22 +941,24 @@ def process(args, municipalities, limiter):
     end_date = f"{args.year}-{args.month:02d}-{last_day}"
 
     if args.municipality:
-        if args.municipality not in municipalities:
-            print(f"ERROR: unknown municipality '{args.municipality}'")
+        if args.municipality not in locations:
+            print(f"ERROR: unknown location '{args.municipality}'")
             return [], [], [], [args.municipality]
         keys = [args.municipality]
     else:
-        keys = list(municipalities.keys())
+        keys = list(locations.keys())
 
     # Group by storage name: merged municipalities can map several source names
     # onto one file when the requested year predates the merger. See
     # build_sources for how the names are turned into queries.
     targets = {}
+    location_types = {}
     for key in keys:
-        data = municipalities[key]
+        data = locations[key]
         storage_name = get_storage_name(key, data)
         lookup_name = get_lookup_name(key, data)
         creators = data.get("creators")
+        location_types[storage_name] = data.get("type", "gemeente")
         names = get_names(data, lookup_name, args.year)
         targets.setdefault(storage_name, []).extend(build_sources(names, lookup_name, creators))
 
@@ -980,7 +990,9 @@ def process(args, municipalities, limiter):
         publications = []
         ok = True
         for label, creators in sources:
-            pubs, success = fetch_publications(label, creators, start_date, end_date, limiter, warnings)
+            pubs, success = fetch_publications(
+                label, creators, start_date, end_date, limiter, warnings, location_types[storage_name]
+            )
             if not success:
                 ok = False
                 break
@@ -1080,7 +1092,14 @@ def main():
     now = datetime.now()
     parser.add_argument("--year", type=int, default=now.year, help="Target year (default: current)")
     parser.add_argument("--month", type=int, default=now.month, help="Target month (default: current)")
-    parser.add_argument("--municipality", type=str, default=None, help="Fetch a single municipality (key name)")
+    parser.add_argument(
+        "--location",
+        "--municipality",
+        dest="municipality",
+        type=str,
+        default=None,
+        help="Fetch a single location (key name)",
+    )
     parser.add_argument(
         "--history-dir",
         type=str,
@@ -1088,10 +1107,12 @@ def main():
         help="History root, with a subdirectory per year (default: the history directory of this repository)",
     )
     parser.add_argument(
+        "--locations",
         "--municipalities",
+        dest="locations",
         type=str,
         default=None,
-        help=f"Path or URL of municipalities.json (default: the local file, else {MUNICIPALITIES_URL})",
+        help=f"Path or URL of locations.json (default: the local file, else {LOCATIONS_URL})",
     )
     parser.add_argument(
         "--periods",
@@ -1119,7 +1140,7 @@ def main():
         "--max-failures",
         type=int,
         default=0,
-        help="Exit code 1 when more municipalities than this fail (default: 0)",
+        help="Exit code 1 when more locations than this fail (default: 0)",
     )
     args = parser.parse_args()
 
@@ -1137,22 +1158,22 @@ def main():
         args.history_dir = os.path.join(REPO_ROOT, "history")
     if args.periods is None:
         args.periods = os.path.join(os.path.dirname(os.path.abspath(args.history_dir)), "periods.json")
-    if args.municipalities is None:
-        local = os.path.join(REPO_ROOT, "municipalities.json")
-        args.municipalities = local if os.path.exists(local) else MUNICIPALITIES_URL
+    if args.locations is None:
+        local = os.path.join(REPO_ROOT, "locations.json")
+        args.locations = local if os.path.exists(local) else LOCATIONS_URL
 
     if not setup_locale(args.require_locale):
         return 2
 
-    municipalities = load_municipalities(args.municipalities)
+    locations = load_locations(args.locations)
     limiter = RateLimiter(RATE_BUCKET_CAPACITY, RATE_REFILL_PER_SEC)
 
     started = time.monotonic()
     print(
-        f"Target {args.year}-{args.month:02d} for {len(municipalities)} municipalities in {args.history_dir}, "
-        f"resuming per municipality from its most recent file\n"
+        f"Target {args.year}-{args.month:02d} for {len(locations)} locations in {args.history_dir}, "
+        f"resuming per location from its most recent file\n"
     )
-    written, unchanged, skipped, failed = process(args, municipalities, limiter)
+    written, unchanged, skipped, failed = process(args, locations, limiter)
     elapsed = math.floor(time.monotonic() - started)
 
     # A targeted repair is not a scheduled archive update, so leave the period
@@ -1180,7 +1201,7 @@ def main():
             print(f"    - {name}")
 
     if len(failed) > args.max_failures:
-        print(f"\nERROR: {len(failed)} municipalities failed, which exceeds --max-failures {args.max_failures}.")
+        print(f"\nERROR: {len(failed)} locations failed, which exceeds --max-failures {args.max_failures}.")
         return 1
     return 0
 

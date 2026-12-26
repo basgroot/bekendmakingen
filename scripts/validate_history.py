@@ -37,10 +37,11 @@ def validate_content(content, filepath):
 
 
 def find_shared_publications(matches):
-    """Return {url: files} for every Gemeenteblad publication found in more than one file.
+    """Return {url: files} for every publication of a single government found in more than one file.
 
-    The input consists of "path:url" lines of a single month. A gmb publication belongs to
-    one municipality; finding it twice means that a query also matched another name, like
+    The input consists of "path:url" lines of a single month. A publication in the
+    Gemeenteblad (gmb), Provinciaal blad (prb) or Waterschapsblad (wsb) belongs to one
+    location; finding it twice means that a query also matched another name, like
     "Bergen" in "Bergen op Zoom". Joint publications of municipalities are in the
     Staatscourant (stcrt) and the Blad gemeenschappelijke regeling (bgr), so not checked.
     """
@@ -60,7 +61,7 @@ def check_shared_publications(paths):
     pairs = {}
     for month, year in months:
         result = subprocess.run([
-            "git", "-c", "core.quotePath=false", "grep", "--cached", "-oE", r'"urlDoc":"[^"]*/gmb-[^"]*"', "--", f"history/{year}/*-{month}.json",
+            "git", "-c", "core.quotePath=false", "grep", "--cached", "-oE", r'"urlDoc":"[^"]*/(gmb|prb|wsb)-[^"]*"', "--", f"history/{year}/*-{month}.json",
         ], capture_output=True)
         if result.returncode > 1:  # 1 means no matches
             raise subprocess.CalledProcessError(result.returncode, result.args, stderr=result.stderr)
@@ -91,7 +92,7 @@ def main():
         print(f"ERROR: {invalid} of {checked} staged history files are invalid; commit aborted.", file=sys.stderr)
         return 1
     if check_shared_publications(paths):
-        print("ERROR: a publication belongs to one municipality, check \"creators\" in municipalities.json; commit aborted.", file=sys.stderr)
+        print("ERROR: a publication belongs to one location, check \"creators\" and \"type\" in locations.json; commit aborted.", file=sys.stderr)
         return 1
     print(f"Validated {checked} staged history JSON files.")
     return 0

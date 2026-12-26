@@ -1,11 +1,11 @@
-// Write sitemap.xml: the homepage plus one URL per municipality in municipalities.json.
-// On bouwmelding.nl the municipality URLs must match the canonical URL set by updateCanonicalUrl in map.js,
+// Write sitemap.xml: the homepage plus one URL per municipality, province and water board in locations.json.
+// On bouwmelding.nl these URLs must match the canonical URL set by updateCanonicalUrl in map.js,
 // so both are built with URLSearchParams (space becomes "+", other characters are %-encoded).
 import { readFileSync, writeFileSync } from "node:fs";
 
 const siteUrl = "https://bouwmelding.nl/";
 const outputFile = "sitemap.xml";
-const municipalities = JSON.parse(readFileSync("municipalities.json", "utf8"));
+const locations = JSON.parse(readFileSync("locations.json", "utf8"));
 
 /**
  * Escape a string for use in XML text content.
@@ -17,8 +17,8 @@ function escapeXml(value) {
 }
 
 const urls = [siteUrl];
-for (const municipalityName of Object.keys(municipalities).sort((a, b) => a.localeCompare(b, "nl"))) {
-    urls.push(siteUrl + "?" + new URLSearchParams({ "in": municipalityName }).toString());
+for (const locationName of Object.keys(locations).sort((a, b) => a.localeCompare(b, "nl"))) {
+    urls.push(siteUrl + "?" + new URLSearchParams({ "in": locationName }).toString());
 }
 
 const lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'];

@@ -30,12 +30,14 @@ jobs:
           # blobs on demand and the sparse checkout keeps that demand to the
           # paths below. Cone mode always adds the files in the repository
           # root, which is where map.js and the tool configuration live.
+          # img is there for the test that every type of location has an icon.
           filter: "blob:none"
           sparse-checkout: |
             .claude
             .github
             .githooks
             .opencode
+            img
             scripts
             test
 
@@ -47,7 +49,7 @@ jobs:
           for FILE in map.js map.css map.min.js map.min.css \
                       index.html package.json package-lock.json eslint.config.mjs \
                       .prettierrc .prettierignore .githooks/pre-commit.cjs \
-                      scripts/minify-css.mjs test/bezwaartermijn.test.mjs test/gemeentes.test.mjs test/iconen.test.mjs test/markers.test.mjs test/periodes.test.mjs test/publicaties.test.mjs .github/workflows/ci.yml \
+                      scripts/minify-css.mjs locations.json img/gemeente.png test/bezwaartermijn.test.mjs test/gemeentes.test.mjs test/iconen.test.mjs test/locaties.test.mjs test/markers.test.mjs test/periodes.test.mjs test/publicaties.test.mjs .github/workflows/ci.yml \
                       .claude/skills/bekendmakingen/SKILL.md .opencode/skills/bekendmakingen/SKILL.md; do
             [ -f "$FILE" ] || { echo "ERROR: $FILE is missing from the sparse checkout"; exit 1; }
           done
@@ -82,8 +84,8 @@ jobs:
       # `git commit --no-verify`. Rebuilding here and comparing catches that,
       # and it also catches a dependabot bump of terser or clean-css that
       # changes the output without anyone touching the sources.
-      # sitemap.xml is generated from municipalities.json the same way, so a
-      # merger of municipalities that is not reflected in the sitemap fails here.
+      # sitemap.xml is generated from locations.json the same way, so a
+      # merger of municipalities or water boards that is not reflected in the sitemap fails here.
       - name: Verify minified assets and sitemap are up to date
         run: |
           npm run build

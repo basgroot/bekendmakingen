@@ -1,6 +1,7 @@
 """Offline regression fixtures for SRU errors and genuine empty results."""
 
 import io
+import json
 import tempfile
 import unittest
 from contextlib import redirect_stdout
@@ -344,6 +345,56 @@ class BuildUrlTests(unittest.TestCase):
         for _, creators in fetch_history.build_sources(names, "Maashorst", None):
             url = fetch_history.build_url(creators, "2016-05-01", "2016-05-31", 1, 500)
             self.assertIn(' AND w.organisatietype any "gemeente deelgemeente" ', unquote(url))
+
+    def test_type_separates_province_from_municipality_of_the_same_name(self):
+        for location_type in ("provincie", "waterschap"):
+            url = unquote(fetch_history.build_url(["Utrecht"], "2026-11-01", "2026-11-30", 1, 500, location_type))
+            self.assertIn(f' AND (dt.creator=="Utrecht") AND w.organisatietype=={location_type} sortBy ', url)
+
+
+class LocationsTests(unittest.TestCase):
+    """The real locations.json, as the workflow uses it."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.locations = json.loads((Path(fetch_history.REPO_ROOT) / "locations.json").read_text(encoding="utf-8"))
+
+    def test_file_names_are_unique(self):
+        names = [fetch_history.get_storage_name(key, data) for key, data in self.locations.items()]
+        self.assertEqual(len(set(names)), len(names))
+
+    def test_every_type_can_be_queried(self):
+        self.assertEqual({data["type"] for data in self.locations.values()}, set(fetch_history.ORGANISATION_CLAUSES))
+
+    def test_provinces_and_water_boards_are_matched_exactly_in_one_query(self):
+        # Also before a merger: every predecessor is one of the creators.
+        for key, data in self.locations.items():
+            if data["type"] != "gemeente":
+                for year in range(2013, 2028):
+                    names = fetch_history.get_names(data, key, year)
+                    self.assertEqual(fetch_history.build_sources(names, key, data["creators"]), [(key, data["creators"])])
+
+    def test_process_queries_the_tier_of_every_location_and_writes_its_own_file(self):
+        keys = ("Utrecht", "Provincie Utrecht", "Waterschap Limburg")
+        with tempfile.TemporaryDirectory() as directory:
+            args = SimpleNamespace(
+                year=2026, month=11, municipality=None, history_dir=directory, full=True, allow_shrink=False, dry_run=False
+            )
+            urls = []
+
+            def respond(request, timeout):
+                urls.append(unquote(request.full_url))
+                return Response(RECORD_RESPONSE)
+
+            with patch("fetch_history.urlopen", side_effect=respond), patch("fetch_history.time.sleep"), redirect_stdout(io.StringIO()):
+                written, _, _, failed = fetch_history.process(args, {key: self.locations[key] for key in keys}, Mock())
+            files = sorted(path.name for path in (Path(directory) / "2026").iterdir())
+        self.assertEqual(failed, [])
+        self.assertEqual(len(written), 3)
+        self.assertEqual(files, ["provincie-utrecht-2026-11.json", "utrecht-2026-11.json", "waterschap-limburg-2026-11.json"])
+        self.assertEqual(sum("w.organisatietype==provincie" in url for url in urls), 1)
+        self.assertEqual(sum("w.organisatietype==waterschap" in url for url in urls), 1)
+        self.assertEqual(sum('any "gemeente deelgemeente"' in url for url in urls), 1)
 
 
 if __name__ == "__main__":

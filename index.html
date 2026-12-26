@@ -10,7 +10,7 @@
         <meta charset="UTF-8" />
         <meta
             name="description"
-            content="Recente bekendmakingen (vergunningen, besluiten) van de Nederlandse gemeenten zoals Hoorn, Zaanstad, Alkmaar en Utrecht, op de kaart."
+            content="Recente bekendmakingen (vergunningen, besluiten) van alle Nederlandse gemeenten, provincies en waterschappen, zoals Hoorn, Zaanstad en Utrecht, op de kaart."
         />
         <meta
             name="keywords"
@@ -23,14 +23,14 @@
         <meta property="og:title" content="Bekendmakingen op kaart" />
         <meta
             property="og:description"
-            content="Bekijk recente vergunningen, besluiten en andere bekendmakingen van Nederlandse gemeenten op een interactieve kaart."
+            content="Bekijk recente vergunningen, besluiten en andere bekendmakingen van Nederlandse gemeenten, provincies en waterschappen op een interactieve kaart."
         />
         <meta property="og:image" content="https://basgroot.github.io/bekendmakingen/img/bekendmakingen.jpg" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Bekendmakingen op kaart" />
         <meta
             name="twitter:description"
-            content="Bekijk recente vergunningen, besluiten en andere bekendmakingen van Nederlandse gemeenten op een interactieve kaart."
+            content="Bekijk recente vergunningen, besluiten en andere bekendmakingen van Nederlandse gemeenten, provincies en waterschappen op een interactieve kaart."
         />
         <meta name="twitter:image" content="https://basgroot.github.io/bekendmakingen/img/bekendmakingen.jpg" />
         <link rel="preload" href="https://basgroot.github.io/bekendmakingen/img/ajax-loader.gif" as="image" />
@@ -47,12 +47,13 @@
         <div id="siteInfo">
             <button type="button" id="siteInfoClose" class="closeButton" title="Sluiten" aria-label="Informatiebalk sluiten">×</button>
             <strong>Bekendmakingen op kaart</strong> — Bekijk recent verleende vergunningen, aanvragen en andere bekendmakingen op de kaart. Kies een
-            gemeente om de vergunningen in uw buurt te zien. Kies een periode voor het archief.
+            gemeente, provincie of waterschap om de vergunningen in uw buurt te zien. Kies een periode voor het archief.
             <details>
                 <summary>Meer informatie</summary>
                 <p>
                     Deze website toont alle officiële bekendmakingen van de Nederlandse overheid op een interactieve kaart. Van bouwvergunningen en
-                    sloopvergunningen tot kapvergunningen en evenementenvergunningen — alle 341 gemeenten zijn beschikbaar.
+                    sloopvergunningen tot kapvergunningen en evenementenvergunningen — alle 341 gemeenten, 12 provincies en 21 waterschappen zijn
+                    beschikbaar.
                 </p>
                 <p>
                     De gegevens komen rechtstreeks van de officiële bron (<a
@@ -70,9 +71,9 @@
                     >.
                 </p>
                 <p>
-                    Kies een gemeente in het menu om alle recente vergunningen, aanvragen en besluiten te bekijken. Wijzig de periode om het archief
-                    te doorzoeken. Het archief gaat ruim 10 jaar terug. Klik op een icon voor de volledige publicatie, inclusief de resterende
-                    bezwaartermijn, als bezwaar nog mogelijk is.
+                    Kies een gemeente, provincie of waterschap in het menu om alle recente vergunningen, aanvragen en besluiten te bekijken. Wijzig de
+                    periode om het archief te doorzoeken. Het archief gaat ruim 10 jaar terug. Klik op een icon voor de volledige publicatie,
+                    inclusief de resterende bezwaartermijn, als bezwaar nog mogelijk is.
                 </p>
                 <div id="recentPublications"></div>
             </details>
@@ -80,8 +81,8 @@
         <div id="adOverlay"></div>
         <noscript>
             <p>
-                Deze pagina toont bekendmakingen (vergunningen, besluiten en andere aankondigingen) van Nederlandse gemeenten op een interactieve
-                kaart. Schakel JavaScript in om de kaart te gebruiken.
+                Deze pagina toont bekendmakingen (vergunningen, besluiten en andere aankondigingen) van Nederlandse gemeenten, provincies en
+                waterschappen op een interactieve kaart. Schakel JavaScript in om de kaart te gebruiken.
             </p>
             <p>
                 U kunt de officiële bekendmakingen ook rechtstreeks raadplegen op
