@@ -5,7 +5,7 @@
 // cannot be imported (see bezwaartermijn.test.mjs).
 
 import assert from "node:assert/strict";
-import { existsSync, readFileSync } from "node:fs";
+import { readdirSync, existsSync, readFileSync } from "node:fs";
 import { beforeEach, test } from "node:test";
 import { runInThisContext } from "node:vm";
 import { parse } from "espree";
@@ -13,6 +13,7 @@ import { parse } from "espree";
 const FUNCTION_NAMES = [
     "activateClosestMunicipality",
     "buildCreatorClause",
+    "buildSourceClause",
     "computeDistanceBetween",
     "createCoordinate",
     "findUniquePosition",
@@ -25,20 +26,22 @@ const FUNCTION_NAMES = [
     "getMarkerLabel",
     "getMunicipalityFromUrl",
     "getOriginToMunicipality",
-    "isMunicipalityMarkerVisible",
+    "getSources",
+    "getStorageName",
     "limitLocations",
     "loadDataForMunicipality",
     "selectSpreadCoordinates",
-    "setMarkerVisibility",
-    "updateRegionMarkers"
+    "setMunicipalityMarkerImage",
+    "updateCoatsOfArms"
 ];
 const CONSTANT_NAMES = [
+    "COAT_OF_ARMS_MIN_ZOOM",
+    "COAT_OF_ARMS_VIEW_MARGIN",
     "MARKER_MERGE_SIZE_METERS",
     "MARKER_SPACING_METERS",
     "MAX_MARKERS_PER_PUBLICATION",
     "MAX_RETRIES",
-    "ORGANISATION_CLAUSES",
-    "REGION_MARKER_ZOOM"
+    "ORGANISATION_CLAUSES"
 ];
 const source = readFileSync(new URL("../map.js", import.meta.url), "utf8");
 const locations = JSON.parse(readFileSync(new URL("../locations.json", import.meta.url), "utf8"));
@@ -75,6 +78,24 @@ function extractSource() {
 const appState = {};
 const browser = { URLSearchParams, "location": { "search": "" } };
 const requestedUrls = [];
+const images = [];
+
+/** Image that loads when the test says so. */
+class FakeImage {
+    naturalWidth = 0;
+
+    constructor() {
+        images.push(this);
+    }
+
+    addEventListener(type, listener) {
+        assert.equal(type, "load");
+        this.load = () => {
+            this.naturalWidth = 80;
+            listener();
+        };
+    }
+}
 const google = {
     "maps": {
         "LatLng": class {
@@ -84,7 +105,8 @@ const google = {
         }
     }
 };
-const map = runInThisContext(`(function (appState, globalThis, google, fetch, console) {
+const map = runInThisContext(`(function (appState, globalThis, google, fetch, console, Image) {
+const cdnHost = "https://cdn";
 let originToMunicipalityCache = null;
 const updateUrlForLocation = () => {};
 const setLoadingIndicatorVisibility = () => {};
@@ -98,24 +120,24 @@ return { ${FUNCTION_NAMES.join(", ")} };
         requestedUrls.push(decodeURIComponent(url));
         return new Promise(() => {});
     },
-    { "debug": () => {}, "error": assert.fail, "log": () => {}, "warn": () => {} }
+    { "debug": () => {}, "error": assert.fail, "log": () => {}, "warn": () => {} },
+    FakeImage
 );
 
 beforeEach(() => {
     Object.assign(appState, {
         "activeMunicipality": "Hoorn",
-        "hiddenMunicipality": "",
         "initialZoomLevel": 16,
         "initialZoomLevelRegion": 11,
-        "isRegionVisible": false,
         "map": {},
         "municipalities": locations,
         "municipalityMarkers": [],
         "occupiedPositions": new Set(),
-        "requestPeriod": { "startDateString": "2026-12-01" }
+        "requestPeriod": { "startDates": Object.fromEntries(Object.keys(locations).map((name) => [name, "2026-12-01"])) }
     });
     browser.location.search = "";
     requestedUrls.length = 0;
+    images.length = 0;
 });
 
 // [name in the link, location]
@@ -167,6 +189,7 @@ for (const [search, expected] of zoomLevels) {
 
 test("de overheidslaag scheidt gemeente en provincie met dezelfde naam", () => {
     for (const name of ["Utrecht", "Provincie Utrecht", "Waterschap Vechtstromen"]) {
+        appState.sources = [name];
         map.loadDataForMunicipality(name, 1);
     }
     assert.match(requestedUrls[0], / AND dt\.creator="Utrecht" AND w\.organisatietype any "gemeente deelgemeente" sortBy /);
@@ -174,11 +197,33 @@ test("de overheidslaag scheidt gemeente en provincie met dezelfde naam", () => {
     assert.match(requestedUrls[2], /"Waterschap Regge en Dinkel" .*\) AND w\.organisatietype==waterschap sortBy /);
 });
 
+test("gemeente, provincie en waterschappen in één verzoek, elk met een eigen begindatum", () => {
+    appState.sources = map.getSources("Utrecht");
+    assert.deepEqual(appState.sources, [
+        "Utrecht",
+        "Provincie Utrecht",
+        "Hoogheemraadschap De Stichtse Rijnlanden",
+        "Waterschap Amstel, Gooi en Vecht"
+    ]);
+    assert.deepEqual(map.getSources("Provincie Utrecht"), ["Provincie Utrecht"]);
+    appState.requestPeriod.startDates["Provincie Utrecht"] = "2026-11-20";
+    map.loadDataForMunicipality("Utrecht", 1);
+    const [url] = requestedUrls;
+    assert.ok(
+        url.includes(
+            ' AND ((dt.available>=2026-12-01 AND dt.creator="Utrecht" AND w.organisatietype any "gemeente deelgemeente") OR (dt.available>=2026-11-20 AND (dt.creator=="Utrecht") AND w.organisatietype==provincie) OR ('
+        ),
+        url
+    );
+    assert.match(url, /organisatietype==waterschap\)\) sortBy /);
+});
+
 test("historiebestand van een provincie en een waterschap", () => {
-    appState.activeMunicipality = "Provincie Utrecht";
-    assert.equal(map.getHistoryPath("2026-11"), "/history/2026/provincie-utrecht-2026-11.json");
-    appState.activeMunicipality = "Waterschap Amstel, Gooi en Vecht";
-    assert.equal(decodeURIComponent(map.getHistoryPath("2026-11")), "/history/2026/waterschap-amstel,-gooi-en-vecht-2026-11.json");
+    assert.equal(map.getHistoryPath("Provincie Utrecht", "2026-11"), "/history/2026/provincie-utrecht-2026-11.json");
+    assert.equal(
+        decodeURIComponent(map.getHistoryPath("Waterschap Amstel, Gooi en Vecht", "2026-11")),
+        "/history/2026/waterschap-amstel,-gooi-en-vecht-2026-11.json"
+    );
 });
 
 test("de locatie van de bezoeker kiest altijd een gemeente", () => {
@@ -188,11 +233,11 @@ test("de locatie van de bezoeker kiest altijd een gemeente", () => {
     }
 });
 
-test("korte tekst op de marker", () => {
+test("tekst op de marker", () => {
     // prettier-ignore
     const labels = {
         "Bergen (Limburg)": "Bergen (Limburg)",
-        "Provincie Noord-Holland": "Noord-Holland",
+        "Provincie Noord-Holland": "Provincie\nNoord-Holland",
         "Waterschap De Dommel": "De Dommel",
         "Hoogheemraadschap van Delfland": "Delfland",
         "Hoogheemraadschap De Stichtse Rijnlanden": "De Stichtse Rijnlanden",
@@ -209,49 +254,118 @@ test("elk type heeft een icoon", () => {
     }
 });
 
+test("elke locatie heeft een wapen, en er zijn geen andere", () => {
+    const files = readdirSync(new URL("../img/wapens/", import.meta.url));
+    const expected = Object.values(locations).map((data) => `${data.code.toLowerCase()}.webp`);
+    assert.deepEqual(files.sort(), expected.sort());
+});
+
 /**
- * The box of a marker on the map in pixels, with an estimate of its label on the safe side.
+ * Create a marker of a municipality, province or water board, as in addMunicipalityMarkers.
+ * @param {string} municipalityName Key in locations.json.
+ * @param {boolean} isOnMap False for the active municipality, whose marker is hidden.
+ * @returns {{markerObject: object, icon: {src: string}, classes: Set<string>}} Marker, its image and its CSS classes.
+ */
+function createMunicipalityMarker(municipalityName, isOnMap = true) {
+    const iconUrl = `https://cdn/img/${locations[municipalityName].type}.png`;
+    const icon = { "src": iconUrl };
+    const classes = new Set();
+    const classList = {
+        "contains": (name) => classes.has(name),
+        "toggle": (name, isOn) => (isOn ? classes.add(name) : classes.delete(name))
+    };
+    const content = { classList, "getElementsByTagName": () => [icon] };
+    const markerObject = { municipalityName, iconUrl, "coatOfArms": null, "marker": { content, "map": isOnMap ? appState.map : null } };
+    appState.municipalityMarkers.push(markerObject);
+    return { markerObject, icon, classes };
+}
+
+/**
+ * Show a part of the map.
+ * @param {number} zoom Zoom level.
+ * @param {string} name Location in the middle of the view.
+ * @returns {void}
+ */
+function showMap(zoom, name) {
+    const { lat, lng } = locations[name].center;
+    const bounds = { "north": lat + 0.1, "south": lat - 0.1, "east": lng + 0.1, "west": lng - 0.1 };
+    Object.assign(appState.map, { "getBounds": () => ({ "toJSON": () => bounds }), "getZoom": () => zoom });
+    map.updateCoatsOfArms();
+}
+
+test("alleen wapens in beeld worden geladen, en maar één keer", () => {
+    const alkmaar = createMunicipalityMarker("Alkmaar");
+    createMunicipalityMarker("Maastricht");
+    createMunicipalityMarker("Heiloo", false);
+    showMap(9, "Alkmaar");
+    assert.equal(images.length, 0);
+    showMap(10, "Alkmaar");
+    showMap(11, "Alkmaar");
+    assert.deepEqual(
+        images.map((image) => image.src),
+        ["https://cdn/img/wapens/gm0361.webp"]
+    );
+    assert.equal(alkmaar.icon.src, "https://cdn/img/gemeente.png"); // Until the image is there, or when it is missing
+    images[0].load();
+    assert.equal(alkmaar.icon.src, images[0].src);
+    assert.deepEqual([...alkmaar.classes], ["coatOfArms", "coatOfArms-gemeente"]);
+});
+
+test("uitgezoomd komt het gewone icoon terug, ook als het wapen dan pas binnen is", () => {
+    const { icon, classes } = createMunicipalityMarker("Provincie Utrecht");
+    showMap(11, "Provincie Utrecht");
+    showMap(9, "Provincie Utrecht");
+    images[0].load();
+    assert.equal(icon.src, "https://cdn/img/provincie.png");
+    showMap(10, "Provincie Utrecht");
+    assert.equal(icon.src, images[0].src);
+    showMap(9, "Provincie Utrecht");
+    assert.equal(icon.src, "https://cdn/img/provincie.png");
+    assert.equal(classes.size, 0);
+    assert.equal(images.length, 1);
+});
+
+test("geen wapens zolang de kaart nog niet getekend is", () => {
+    createMunicipalityMarker("Alkmaar");
+    appState.map.getBounds = () => undefined;
+    map.updateCoatsOfArms();
+    assert.equal(images.length, 0);
+});
+
+/**
+ * The box of a marker on the map in pixels, with an estimate of its label on the safe side. The
+ * bottom of the marker (61 pixels) is on the position; the label starts 44 pixels from its top (see
+ * .coatOfArms in map.css) and sticks out below it.
  * @param {string} name Key in locations.json.
  * @param {number} zoom Zoom level.
- * @returns {{x: number, y: number, width: number, height: number}} Middle and size of the box.
+ * @returns {{x: number, width: number, top: number, bottom: number}} Middle, width, top and bottom of the box.
  */
 function getBox(name, zoom) {
     const { center, marker = center } = locations[name];
     const world = 256 * 2 ** zoom;
     const lat = (marker.lat * Math.PI) / 180;
-    const parts = map.getMarkerLabel(name).split(/[ -]/); // Labels wrap here
+    const label = map.getMarkerLabel(name);
+    const parts = label.split(label.includes("\n") ? "\n" : /[ -]/); // Labels wrap here
+    const y = ((1 - Math.asinh(Math.tan(lat)) / Math.PI) / 2) * world;
     return {
         "x": ((marker.lng + 180) / 360) * world,
-        "y": ((1 - Math.asinh(Math.tan(lat)) / Math.PI) / 2) * world,
         "width": Math.max(50, 8.5 * Math.max(...parts.map((part) => part.length))),
-        "height": Math.max(61, 18 * parts.length)
+        "top": y - 61,
+        "bottom": y - 61 + Math.max(61, 44 + 15 * parts.length)
     };
 }
 
-test("markers van provincies en waterschappen overlappen nergens mee", () => {
-    const zoom = Number(source.match(/REGION_MARKER_ZOOM = ([\d.]+)/)[1]);
+test("markers van provincies en waterschappen overlappen nergens mee vanaf zoomniveau 11", () => {
+    const zoom = 11; // Below this level, municipalities overlap each other as well
     const boxes = Object.keys(locations).map((name) => [name, getBox(name, zoom)]);
     for (const [name] of regions) {
         const box = getBox(name, zoom);
         const overlapping = boxes.filter(
-            ([other, { x, y, width, height }]) =>
-                other !== name && Math.abs(box.x - x) < (box.width + width) / 2 && Math.abs(box.y - y) < (box.height + height) / 2
+            ([other, { x, width, top, bottom }]) =>
+                other !== name && Math.abs(box.x - x) < (box.width + width) / 2 && box.top < bottom && top < box.bottom
         );
         assert.deepEqual(overlapping, [], `${name} needs another "marker" position`);
     }
-});
-
-test("markers van provincies en waterschappen verdwijnen bij uitzoomen", () => {
-    appState.hiddenMunicipality = "Provincie Utrecht"; // Its publications are shown
-    appState.municipalityMarkers = ["Hoorn", "Provincie Utrecht", "Waterschap Limburg"].map((municipalityName) => ({
-        municipalityName,
-        "marker": { "map": municipalityName === "Hoorn" ? appState.map : null }
-    }));
-    const getVisible = () => appState.municipalityMarkers.filter(({ marker }) => marker.map !== null).map(({ municipalityName }) => municipalityName);
-    map.updateRegionMarkers(11);
-    assert.deepEqual(getVisible(), ["Hoorn", "Waterschap Limburg"]);
-    map.updateRegionMarkers(10.9);
-    assert.deepEqual(getVisible(), ["Hoorn"]);
 });
 
 test("uitgezoomd minder markers per gebied, en verder uit elkaar", () => {
@@ -264,4 +378,53 @@ test("uitgezoomd minder markers per gebied, en verder uit elkaar", () => {
     map.findUniquePosition(center, scale);
     const distance = map.computeDistanceBetween(center, map.findUniquePosition(center, scale));
     assert.ok(distance > 50 && distance < 100, `${distance} m`);
+});
+
+/**
+ * Is a position inside the boundary of a municipality?
+ * @param {object} boundary GeoJSON MultiPolygon; holes are rings too, so every crossed line counts.
+ * @param {{lat: number, lng: number}} position Position.
+ * @returns {boolean} True when the position is inside.
+ */
+function isInside(boundary, { lat, lng }) {
+    const crossings = boundary.coordinates.flat().flatMap((ring) =>
+        ring.slice(1).filter(([lng2, lat2], index) => {
+            const [lng1, lat1] = ring[index];
+            return lat1 > lat !== lat2 > lat && lng < lng1 + ((lat - lat1) / (lat2 - lat1)) * (lng2 - lng1);
+        })
+    );
+    return crossings.length % 2 === 1;
+}
+
+test("elke gemeente heeft een provincie, waterschappen en een grens", () => {
+    const files = [];
+    for (const [name, data] of Object.entries(locations)) {
+        if (data.type !== "gemeente") {
+            assert.ok(!("province" in data) && !("waterBoards" in data), name);
+            continue;
+        }
+        assert.equal(locations[data.province]?.type, "provincie", `${name}: ${data.province}`);
+        assert.ok(data.waterBoards.length > 0, name);
+        for (const waterBoard of data.waterBoards) {
+            assert.equal(locations[waterBoard]?.type, "waterschap", `${name}: ${waterBoard}`);
+        }
+        const file = `${(data.lookupName ?? name).toLowerCase().replaceAll(" ", "-")}.json`; // Same name as in history/
+        files.push(file);
+        const boundary = JSON.parse(readFileSync(new URL(`../boundaries/${encodeURIComponent(file)}`, import.meta.url), "utf8"));
+        assert.equal(boundary.type, "MultiPolygon");
+        assert.ok(isInside(boundary, data.center), `${name}: center outside boundary`);
+    }
+    // A dissolved municipality has no file
+    assert.deepEqual(readdirSync(new URL("../boundaries/", import.meta.url)).sort(), files.sort());
+});
+
+test("gemeente in meer waterschappen, en een grens na een fusie", () => {
+    assert.deepEqual(locations.Amsterdam.waterBoards, [
+        "Waterschap Amstel, Gooi en Vecht",
+        "Hoogheemraadschap Hollands Noorderkwartier",
+        "Hoogheemraadschap van Rijnland"
+    ]);
+    const boundary = JSON.parse(readFileSync(new URL("../boundaries/hilversum.json", import.meta.url), "utf8"));
+    assert.ok(isInside(boundary, { "lat": 52.2, "lng": 5.08 }), "Loosdrecht was part of Wijdemeren");
+    assert.ok(!isInside(boundary, locations.Hoorn.center));
 });

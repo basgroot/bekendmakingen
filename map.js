@@ -30,10 +30,10 @@ window.initMap = async function initMap() {
         "initialPeriod": null,
         // The marker objects of the municipalities, provinces and water boards:
         "municipalityMarkers": [],
-        // The location without marker, because its publications are shown:
-        "hiddenMunicipality": "",
-        // Are the markers of provinces and water boards shown at the current zoom level?
-        "isRegionVisible": false,
+        // The locations of which publications are shown: the active one and, for a municipality, its province and water boards.
+        "sources": [],
+        // Rings of the boundary of the active municipality, to select the publications of its province and water boards:
+        "boundary": null,
         // The list with markers on the map:
         "markersArray": [],
         // The markers outside the screen, to be shown after becoming visible (scroll):
@@ -84,9 +84,12 @@ window.initMap = async function initMap() {
     const MARKER_CHUNK_SIZE = 200; // Publications per chunk. After each chunk the thread is handed back, so the map can draw.
     const MARKER_SPACING_METERS = 25; // One marker per this many meters of outline. Lower means more markers on the same area.
     const MAX_MARKERS_PER_PUBLICATION = 100; // Upper bound on top of the spacing, for a trench of several kilometers.
+    // The coats of arms on the markers show from this zoom level. Further out they cover each other, and there are hundreds in view:
+    const COAT_OF_ARMS_MIN_ZOOM = 10;
+    // Also load the coats of arms this far outside the view (part of its size), for the markers that stick out at the edge:
+    const COAT_OF_ARMS_VIEW_MARGIN = 0.1;
     const MARKER_MERGE_SIZE_METERS = 50; // An area whose diagonal is shorter than this gets one marker in its middle: a marker icon is 35 pixels wide, which covers about 50 meters at the default zoom level of 16, so separate markers would only stack.
 
-    const REGION_MARKER_ZOOM = 11; // Provinces and water boards have a marker from this zoom level. Below it, there is no room between the municipalities.
     const ORGANISATION_CLAUSES = {
         "gemeente": 'w.organisatietype any "gemeente deelgemeente"',
         "provincie": "w.organisatietype==provincie",
@@ -123,8 +126,9 @@ window.initMap = async function initMap() {
     }
 
     /**
-     * Get the text on the marker. The icon already tells a province from a water board, so the
-     * type is left out: "Provincie Utrecht" → "Utrecht", "Hoogheemraadschap van Delfland" → "Delfland".
+     * Get the text on the marker. A province has its type on a line of its own above the name, because
+     * municipalities and water boards can have the same name. The type of a water board is left out:
+     * "Hoogheemraadschap van Delfland" → "Delfland".
      * @param {string} municipalityName Key in locations.json.
      * @returns {string} Label.
      */
@@ -132,7 +136,10 @@ window.initMap = async function initMap() {
         if (getLocationType(municipalityName) === "gemeente") {
             return municipalityName;
         }
-        return municipalityName.replace(/^(Provincie|Waterschap|Hoogheemraadschap|Wetterskip) (van )?/, "");
+        if (getLocationType(municipalityName) === "provincie") {
+            return municipalityName.replace(" ", "\n");
+        }
+        return municipalityName.replace(/^(Waterschap|Hoogheemraadschap|Wetterskip) (van )?/, "");
     }
 
     /**
@@ -627,6 +634,42 @@ window.initMap = async function initMap() {
     }
 
     /**
+     * Get the name of a location inside a sentence: "gemeente Hoorn", "provincie Noord-Holland".
+     * @param {string} name Key in locations.json.
+     * @returns {string} Type and name.
+     */
+    function getNameWithType(name) {
+        return getLocationType(name) === "gemeente" ?
+                // Also used inside parentheses: Bergen (Limburg) → gemeente Bergen, Limburg
+                "gemeente " + name.replace(/ \((.+)\)$/, ", $1")
+            :   name.charAt(0).toLowerCase() + name.slice(1);
+    }
+
+    /**
+     * Get the government that published, for the popup: "provincie Noord-Holland". This is the location
+     * of which the publication was loaded. Its predecessors are part of it: a publication from before
+     * the merger gets "nu waterschap Limburg".
+     * @param {!object} publication Publication object.
+     * @returns {string} Type and name.
+     */
+    function getIssuer(publication) {
+        const name = publication.source;
+        const { origin } = appState.municipalities[name];
+        const isPredecessor = origin !== undefined && publication.date.getFullYear() < origin.year && !origin.municipalities.includes(name);
+        return (isPredecessor ? "nu " : "") + getNameWithType(name);
+    }
+
+    /**
+     * Get the first line of the popup, with the publication date and the government that published.
+     * @param {!object} publication Publication object.
+     * @returns {string} Text, e.g. "Gepubliceerd: maandag 21 december 2026 (provincie Noord-Holland)."
+     */
+    function getPublishedText(publication) {
+        const dateFormatOptions = { "weekday": "long", "year": "numeric", "month": "long", "day": "numeric" };
+        return "Gepubliceerd: " + publication.date.toLocaleDateString("nl-NL", dateFormatOptions) + " (" + getIssuer(publication) + ").";
+    }
+
+    /**
      * Parse the response of the license document to find the date the license is granted.
      * @param {string} responseXml XML response.
      * @param {!object} publication Publication object.
@@ -959,9 +1002,8 @@ window.initMap = async function initMap() {
                             }
                             resterendAantalDagenBezwaartermijn = getCalendarDaysDifference(new Date(), deadline) + 1;
                             textToShow =
-                                "Gepubliceerd: " +
-                                publication.date.toLocaleDateString("nl-NL", dateFormatOptions) +
-                                ".\n" +
+                                getPublishedText(publication) +
+                                "\n" +
                                 (dateLabel === "" ? "" : dateLabel + datumBekendgemaakt.date.toLocaleDateString("nl-NL", dateFormatOptions) + ".\n") +
                                 (isStop ? "Indicatieve einddatum bij zes weken: " : "Einddatum voor bezwaar (tot en met): ") +
                                 deadline.toLocaleDateString("nl-NL", dateFormatOptions) +
@@ -979,7 +1021,7 @@ window.initMap = async function initMap() {
             }
         }
         if (!isBezwaartermijnFound) {
-            textToShow = "Gepubliceerd: " + publication.date.toLocaleDateString("nl-NL", dateFormatOptions) + ".";
+            textToShow = getPublishedText(publication);
         }
         const licenseIdElm = document.getElementById(licenseId);
         if (licenseIdElm !== null) {
@@ -1010,8 +1052,7 @@ window.initMap = async function initMap() {
         if (licenseIdElm === null || licenseIdElm.textContent.trim() !== "") {
             return;
         }
-        const dateFormatOptions = { "weekday": "long", "year": "numeric", "month": "long", "day": "numeric" };
-        licenseIdElm.textContent = "Gepubliceerd: " + publication.date.toLocaleDateString("nl-NL", dateFormatOptions) + ".";
+        licenseIdElm.textContent = getPublishedText(publication);
         licenseIdElm.appendChild(document.createElement("br"));
         const bold = document.createElement("b");
         bold.textContent =
@@ -1704,6 +1745,9 @@ window.initMap = async function initMap() {
         iconContainer.classList.add("municipalityContainer");
         const labelContainer = document.createElement("div");
         labelContainer.classList.add("municipalityLabel");
+        if (label.includes("\n")) {
+            labelContainer.classList.add("municipalityLabelLines");
+        }
         labelContainer.textContent = label;
         iconContainer.appendChild(labelContainer);
         return iconContainer;
@@ -1885,6 +1929,8 @@ window.initMap = async function initMap() {
         } else {
             console.error("Unknown period");
         }
+        const regions = getSources(appState.activeMunicipality).slice(1).map(getNameWithType);
+        const regionsText = regions.length === 0 ? "" : ", inclusief " + new Intl.ListFormat("nl").format(regions);
         const detailsElm = siteInfoElm.querySelector("details");
         const closeButton = document.getElementById("siteInfoClose");
         siteInfoElm.replaceChildren(
@@ -1892,7 +1938,7 @@ window.initMap = async function initMap() {
             " — Bekijk recent verleende vergunningen, aanvragen en andere bekendmakingen op de kaart. " +
                 (getLocationType(appState.activeMunicipality) === "gemeente" ? "De gemeente " : ""),
             municipalityLink,
-            " wordt nu getoond. " + periodText
+            " wordt nu getoond" + regionsText + ". " + periodText
         );
         if (closeButton) {
             siteInfoElm.prepend(closeButton);
@@ -2283,23 +2329,24 @@ window.initMap = async function initMap() {
      * @returns {void}
      */
     function addMunicipalityMarkers() {
-        appState.hiddenMunicipality = appState.activeMunicipality;
-        appState.isRegionVisible = appState.map.getZoom() >= REGION_MARKER_ZOOM;
         const municipalityNames = Object.keys(appState.municipalities);
         municipalityNames.forEach(function (municipalityName) {
             const municipalityObject = appState.municipalities[municipalityName];
-            const locationType = getLocationType(municipalityName);
+            const iconUrl = cdnHost + "/img/" + getLocationType(municipalityName) + ".png";
             const marker = new AdvancedMarkerElement({
-                "map": isMunicipalityMarkerVisible(municipalityName) ? appState.map : null,
+                "map": municipalityName === appState.activeMunicipality ? null : appState.map,
                 "gmpClickable": true,
                 // A province or water board can have its marker beside the center, to keep it clear of the municipalities:
                 "position": municipalityObject.marker || municipalityObject.center,
-                "content": createMarkerIcon(cdnHost + "/img/" + locationType + ".png", 50, 61, getMarkerLabel(municipalityName)),
+                "content": createMarkerIcon(iconUrl, 50, 61, getMarkerLabel(municipalityName)),
                 "title": municipalityName
             });
             appState.municipalityMarkers.push({
                 "municipalityName": municipalityName,
-                "marker": marker
+                "marker": marker,
+                "iconUrl": iconUrl,
+                // Loaded when the marker comes into view, see updateCoatsOfArms:
+                "coatOfArms": null
             });
             marker.addEventListener("gmp-click", function () {
                 const municipalityComboElm = document.getElementById("idCbxMunicipality");
@@ -2310,32 +2357,55 @@ window.initMap = async function initMap() {
                 loadData(true);
             });
         });
+        updateCoatsOfArms();
     }
 
     /**
-     * Must this municipality, province or water board have a marker?
-     * @param {string} municipalityName Key in locations.json.
-     * @returns {boolean} False when its publications are shown, or when the map is zoomed out too far.
-     */
-    function isMunicipalityMarkerVisible(municipalityName) {
-        return municipalityName !== appState.hiddenMunicipality && (appState.isRegionVisible || getLocationType(municipalityName) === "gemeente");
-    }
-
-    /**
-     * Show the markers of provinces and water boards when zooming in, and hide them when zooming out.
-     * @param {number} zoom Current zoom level.
+     * Show the coat of arms on a marker of a municipality, province or water board, or the icon of its type when
+     * zoomed out or when the image is not available (yet).
+     * @param {!object} markerObject Item of appState.municipalityMarkers.
      * @returns {void}
      */
-    function updateRegionMarkers(zoom) {
-        const isRegionVisible = zoom >= REGION_MARKER_ZOOM;
-        if (isRegionVisible === appState.isRegionVisible) {
+    function setMunicipalityMarkerImage(markerObject) {
+        const container = markerObject.marker.content;
+        const icon = container.getElementsByTagName("img")[0];
+        const isLoaded = markerObject.coatOfArms !== null && markerObject.coatOfArms.naturalWidth > 0;
+        const isCoatOfArms = isLoaded && appState.map.getZoom() >= COAT_OF_ARMS_MIN_ZOOM;
+        if (container.classList.contains("coatOfArms") === isCoatOfArms) {
             return;
         }
-        appState.isRegionVisible = isRegionVisible;
+        container.classList.toggle("coatOfArms", isCoatOfArms);
+        container.classList.toggle("coatOfArms-" + getLocationType(markerObject.municipalityName), isCoatOfArms);
+        icon.src = isCoatOfArms ? markerObject.coatOfArms.src : markerObject.iconUrl;
+    }
+
+    /**
+     * Load the coats of arms of the markers in view, each one only once. Nothing is loaded when zoomed out.
+     * @returns {void}
+     */
+    function updateCoatsOfArms() {
+        const bounds = appState.map.getBounds();
+        if (!bounds) {
+            return; // Before the first "idle" of the map
+        }
+        const isZoomedIn = appState.map.getZoom() >= COAT_OF_ARMS_MIN_ZOOM;
+        const { north, south, east, west } = bounds.toJSON();
+        const latMargin = (north - south) * COAT_OF_ARMS_VIEW_MARGIN;
+        const lngMargin = (east - west) * COAT_OF_ARMS_VIEW_MARGIN;
         appState.municipalityMarkers.forEach(function (markerObject) {
-            if (getLocationType(markerObject.municipalityName) !== "gemeente") {
-                setMarkerVisibility(markerObject.marker, isMunicipalityMarkerVisible(markerObject.municipalityName));
+            const municipalityObject = appState.municipalities[markerObject.municipalityName];
+            const { lat, lng } = municipalityObject.marker || municipalityObject.center;
+            const isInView = lat > south - latMargin && lat < north + latMargin && lng > west - lngMargin && lng < east + lngMargin;
+            if (isZoomedIn && isInView && markerObject.coatOfArms === null && markerObject.marker.map !== null) {
+                const image = new Image();
+                image.crossOrigin = "anonymous"; // The same as the icon of the marker, to load the file only once
+                image.addEventListener("load", function () {
+                    setMunicipalityMarkerImage(markerObject);
+                });
+                image.src = cdnHost + "/img/wapens/" + municipalityObject.code.toLowerCase() + ".webp";
+                markerObject.coatOfArms = image;
             }
+            setMunicipalityMarkerImage(markerObject);
         });
     }
 
@@ -2825,7 +2895,6 @@ window.initMap = async function initMap() {
             // Add to URL: /?zoom=15.81&center=52.43660,4.84418
             const periodFilter = getPeriodFilter();
             const zoom = appState.map.getZoom();
-            updateRegionMarkers(zoom);
             // Only auto-shrink on user-initiated zoom, not on programmatic
             // zooms (initial load, panTo for permalink, etc.). This keeps
             // ?period=…&pub=… working from a shared link.
@@ -2855,6 +2924,7 @@ window.initMap = async function initMap() {
                     appState.delayedMarkersArray.splice(i, 1);
                 }
             }
+            updateCoatsOfArms();
             updateUrlForLocation(appState.map.getZoom(), appState.map.getCenter());
             console.log("Remaining items to add to the map: " + appState.delayedMarkersArray.length);
             // After delayed markers became real markers, retry deep-link.
@@ -3329,6 +3399,35 @@ window.initMap = async function initMap() {
                 }
             }
 
+            /**
+             * Determine which of the shown locations published the record.
+             * @param {!object} meta originalData.meta object.
+             * @returns {string} Key in locations.json.
+             */
+            function getSource(meta) {
+                /**
+                 * Get the text of a field, which can be repeated.
+                 * @param {*} field Field, or a list of them.
+                 * @returns {string} Text of the first one, in lower case.
+                 */
+                function getText(field) {
+                    const value = [field].flat()[0];
+                    return String(value?.$ ?? value).toLowerCase();
+                }
+
+                const locationType = getText(meta.tpmeta?.organisatietype);
+                const creator = getText(meta.owmskern?.creator);
+                const candidates = appState.sources.filter(function (source) {
+                    return getLocationType(source) === locationType;
+                });
+                const match = candidates.find(function (source) {
+                    return (appState.municipalities[source].creators ?? []).some(function (name) {
+                        return name.toLowerCase() === creator;
+                    });
+                });
+                return match ?? candidates[0] ?? appState.activeMunicipality;
+            }
+
             try {
                 const urlDoc =
                     (
@@ -3369,7 +3468,10 @@ window.initMap = async function initMap() {
                         }
                     });
                 }
-                appendPublication(publication);
+                publication.source = getSource(inputRecord.recordData.gzd.originalData.meta);
+                if (limitToMunicipality(publication)) {
+                    appendPublication(publication);
+                }
             } catch (error) {
                 console.error("Error processing publication: " + JSON.stringify(inputRecord, null, 4) + " Error: " + error);
             }
@@ -3408,7 +3510,6 @@ window.initMap = async function initMap() {
      * @returns {void}
      */
     function hideActiveMunicipalityMarker() {
-        appState.hiddenMunicipality = appState.activeMunicipality;
         appState.municipalityMarkers.forEach(function (markerObject) {
             if (markerObject.municipalityName === appState.activeMunicipality) {
                 setMarkerVisibility(markerObject.marker, false);
@@ -3502,20 +3603,139 @@ window.initMap = async function initMap() {
     }
 
     /**
-     * Path of the history file of the active municipality for one month.
+     * Get the locations whose publications are shown with a location: a municipality is shown together
+     * with its province and water boards.
+     * @param {string} name Key in locations.json.
+     * @returns {!Array<string>} Keys in locations.json, the location itself first.
+     */
+    function getSources(name) {
+        const { province, waterBoards } = appState.municipalities[name];
+        return province === undefined ? [name] : [name, province].concat(waterBoards);
+    }
+
+    /**
+     * Get the name of a location as used in file names.
+     * @param {string} name Key in locations.json.
+     * @returns {string} URL-encoded name, e.g. "provincie-utrecht".
+     */
+    function getStorageName(name) {
+        const { lookupName } = appState.municipalities[name];
+        return encodeURIComponent((lookupName === undefined ? name : lookupName).toLowerCase().replace(/\s/g, "-"));
+    }
+
+    /**
+     * Path of the history file of a location for one month.
+     * @param {string} name Key in locations.json.
      * @param {string} period Month, formatted as "YYYY-MM".
      * @returns {string} Path below cdnHost.
      */
-    function getHistoryPath(period) {
-        const lookupMunicipality =
-            appState.municipalities[appState.activeMunicipality].hasOwnProperty("lookupName") ?
-                appState.municipalities[appState.activeMunicipality].lookupName
-            :   appState.activeMunicipality;
+    function getHistoryPath(name, period) {
         const periodArray = period.split("-");
         if (periodArray.length !== 2) {
             throw new Error("Invalid period: " + period);
         }
-        return "/history/" + periodArray[0] + "/" + encodeURIComponent(lookupMunicipality.toLowerCase().replace(/\s/g, "-")) + "-" + period + ".json";
+        return "/history/" + periodArray[0] + "/" + getStorageName(name) + "-" + period + ".json";
+    }
+
+    /**
+     * Load the boundary of a municipality. Without it the map still works, but only shows the publications of the municipality itself.
+     * @param {string} name Key in locations.json.
+     * @returns {!Promise<?Array>} Rings of [lng, lat] positions, or null for a province or water board, or when loading fails.
+     */
+    function loadBoundary(name) {
+        if (getSources(name).length === 1) {
+            return Promise.resolve(null);
+        }
+        return getData("/boundaries/" + getStorageName(name) + ".json")
+            .then(function (responseJson) {
+                return responseJson.coordinates.flat();
+            })
+            .catch(function () {
+                return null;
+            });
+    }
+
+    /**
+     * Is a position inside an area?
+     * @param {!Array<!Array<!Array<number>>>} rings Outlines and holes, as lists of [lng, lat] positions.
+     * @param {number} lat Latitude.
+     * @param {number} lng Longitude.
+     * @returns {boolean} True when a line from the position crosses the rings an odd number of times.
+     */
+    function isInsideArea(rings, lat, lng) {
+        let isInside = false;
+        rings.forEach(function (ring) {
+            let previous = ring[ring.length - 1];
+            ring.forEach(function (current) {
+                if (
+                    current[1] > lat !== previous[1] > lat &&
+                    lng < current[0] + ((lat - current[1]) / (previous[1] - current[1])) * (previous[0] - current[0])
+                ) {
+                    isInside = !isInside;
+                }
+                previous = current;
+            });
+        });
+        return isInside;
+    }
+
+    /**
+     * Limit a publication of the province or a water board to the active municipality. Its location is
+     * reduced to the part inside the municipality. An area around the whole municipality, such as the
+     * entire province, gets one location in the center.
+     * @param {!object} publication Publication object, with its source.
+     * @returns {boolean} False when the publication is not about the municipality, or has no location.
+     */
+    function limitToMunicipality(publication) {
+        /**
+         * Write a coordinate in the format of publication.location.
+         * @param {!object} coordinate Coordinate.
+         * @returns {string} "lat lng".
+         */
+        function toLocation(coordinate) {
+            return coordinate.lat + " " + coordinate.lng;
+        }
+
+        if (publication.source === appState.activeMunicipality) {
+            return true;
+        }
+        if (appState.boundary === null) {
+            return false;
+        }
+        const coordinates = publication.location.map(createCoordinate).filter(Boolean);
+        const locationsInside = coordinates.filter(function (coordinate) {
+            return isInsideArea(appState.boundary, coordinate.lat, coordinate.lng);
+        });
+        if (locationsInside.length > 0) {
+            publication.location = locationsInside.map(toLocation);
+            return true;
+        }
+        const { center } = appState.municipalities[appState.activeMunicipality];
+        const outline = coordinates.map(function (coordinate) {
+            return [coordinate.lng, coordinate.lat];
+        });
+        if (outline.length > 2 && isInsideArea([outline], center.lat, center.lng)) {
+            publication.location = [toLocation(center)];
+            return true;
+        }
+        return false;
+    }
+
+    /**
+     * Get the publications from a history file that are about the active location.
+     * @param {?object} responseJson Content of the file, or null when it is missing.
+     * @param {string} source Location that published them.
+     * @returns {!Array<!object>} Publications.
+     */
+    function getPublicationsFromHistory(responseJson, source) {
+        if (responseJson === null) {
+            return [];
+        }
+        return responseJson.publications.filter(function (publication) {
+            publication.date = new Date(publication.date);
+            publication.source = source;
+            return limitToMunicipality(publication);
+        });
     }
 
     /**
@@ -3526,29 +3746,74 @@ window.initMap = async function initMap() {
      * @returns {void}
      */
     function loadHistory(period) {
-        const path = getHistoryPath(period);
+        const municipality = appState.activeMunicipality;
+        const sources = getSources(municipality);
         setLoadingIndicatorVisibility("show");
-        clearMarkers(appState.activeMunicipality);
-        console.log("Loading historical data of municipality " + appState.activeMunicipality);
-        getData(path, function (responseJson) {
-            responseJson.publications.forEach(function (publication) {
-                publication.date = new Date(publication.date);
-            });
-            if (!appState.isHistoryActive) {
-                if (appState.isFullyLoaded) {
-                    // Make a backup, for when the time filter is reset
-                    appState.publicationsArrayBackup = [].concat(appState.publicationsArray);
-                    console.log("Backup created");
-                }
-                appState.isHistoryActive = true;
+        clearMarkers(municipality);
+        // Before loading, so the recent view also comes back when the user returns to it while the month is still loading.
+        if (!appState.isHistoryActive) {
+            if (appState.isFullyLoaded) {
+                // Make a backup, for when the time filter is reset
+                appState.publicationsArrayBackup = [].concat(appState.publicationsArray);
+                console.log("Backup created");
             }
-            setPublications(responseJson.publications);
-            addMarkers(1, false);
-        }).catch(function (error) {
-            console.error("Failed to load history " + path, error);
-            setLoadingIndicatorVisibility("hide");
-            showError("Er is een probleem opgetreden bij het laden van de historische bekendmakingen.\nProbeer het later nogmaals.");
+            appState.isHistoryActive = true;
+        }
+        setPublications([]);
+        console.log("Loading historical data of " + sources.join(", "));
+        const requests = sources.map(function (source) {
+            const request = getData(getHistoryPath(source, period));
+            return source === municipality ? request : (
+                    request.catch(function () {
+                        // Some water boards only publish since 2018. The municipality is shown without them.
+                        return null;
+                    })
+                );
         });
+        Promise.all([loadBoundary(municipality)].concat(requests))
+            .then(function (responses) {
+                if (municipality !== appState.activeMunicipality || getPeriodFilter().period !== period) {
+                    // The user selected something else while we were loading.
+                    return;
+                }
+                appState.boundary = responses.shift();
+                setPublications(
+                    sources.flatMap(function (source, index) {
+                        return getPublicationsFromHistory(responses[index], source);
+                    })
+                );
+                addMarkers(1, false);
+            })
+            .catch(function (error) {
+                console.error("Failed to load history of " + period, error);
+                if (municipality !== appState.activeMunicipality || getPeriodFilter().period !== period) {
+                    return;
+                }
+                setLoadingIndicatorVisibility("hide");
+                showError("Er is een probleem opgetreden bij het laden van de historische bekendmakingen.\nProbeer het later nogmaals.");
+            });
+    }
+
+    /**
+     * Determine from which day the live request has to cover a location: the day of the most recent
+     * publication in its history files, because publications can be added to that day afterwards.
+     * @param {!Array<?object>} responses History files, oldest month first, null when a file is missing.
+     * @returns {string} Date, formatted as "YYYY-MM-DD".
+     */
+    function getLiveStartDate(responses) {
+        let startDate = appState.requestPeriod.startDate;
+        // The live request has to cover the days of a missing file, so the
+        // files after it must not move the start date past that gap.
+        const firstMissing = responses.indexOf(null);
+        responses.slice(0, firstMissing === -1 ? responses.length : firstMissing).forEach(function (responseJson) {
+            responseJson.publications.forEach(function (publication) {
+                const date = new Date(publication.date);
+                if (date > startDate) {
+                    startDate = date;
+                }
+            });
+        });
+        return formatDate(startDate);
     }
 
     /**
@@ -3557,64 +3822,58 @@ window.initMap = async function initMap() {
      * The static history files are fetched in parallel and cover everything up
      * to the last run of the update workflow, so the map fills up almost
      * immediately. Only the remaining days are then requested from the much
-     * slower SRU API, starting at the beginning of the day of the most recent
-     * publication found, so publications added to that day afterwards are not
-     * missed. When the file of an older month fails to load, the live request
-     * starts before that month instead. Duplicates from that overlap are skipped by appendPublication.
+     * slower SRU API, for each location from the day of its most recent
+     * publication. Duplicates from that overlap are skipped by appendPublication.
+     *
+     * A municipality is loaded together with its province and water boards.
      * @param {string} municipality Municipality to load.
      * @returns {void}
      */
     function loadRecentPublications(municipality) {
+        const sources = getSources(municipality);
+        const { historyFiles, startDate } = appState.requestPeriod;
         setLoadingIndicatorVisibility("show");
         setPublications([]);
         updateRecentPublications(); // Don't show those of the previous municipality while loading.
         hideActiveMunicipalityMarker();
-        // Reset the live start date: it is narrowed down per municipality below,
-        // so without this a municipality without history would inherit the date
-        // of the one that was shown before it.
-        appState.requestPeriod.startDateString = formatDate(appState.requestPeriod.startDate);
-        const requests = appState.requestPeriod.historyFiles.map(function (period) {
-            return getData(getHistoryPath(period)).catch(function () {
-                // Not an error: the file of the running month only exists once
-                // the update workflow has run for the first time that month.
-                console.log("No history file for " + period + " (yet)");
-                return null;
-            });
+        const requests = sources.map(function (source) {
+            return Promise.all(
+                historyFiles.map(function (period) {
+                    return getData(getHistoryPath(source, period)).catch(function () {
+                        // Not an error: the file of the running month only exists once
+                        // the update workflow has run for the first time that month.
+                        console.log("No history file of " + source + " for " + period + " (yet)");
+                        return null;
+                    });
+                })
+            );
         });
-        Promise.all(requests)
+        Promise.all([loadBoundary(municipality)].concat(requests))
             .then(function (responses) {
                 if (municipality !== appState.activeMunicipality || appState.isHistoryActive) {
                     // The user selected something else while we were loading.
                     return;
                 }
-                let latestDate = null;
-                let isFileMissing = false;
-                // Oldest month first. The live request has to cover the days of a missing
-                // file, so the files after it must not move the start date past that gap.
-                responses.forEach(function (responseJson) {
-                    if (responseJson === null) {
-                        isFileMissing = true;
-                        return;
-                    }
-                    responseJson.publications.forEach(function (publication) {
-                        publication.date = new Date(publication.date);
-                        if (!isFileMissing && (latestDate === null || publication.date > latestDate)) {
-                            latestDate = publication.date;
-                        }
-                        if (publication.date >= appState.requestPeriod.startDate) {
-                            appendPublication(publication);
-                        }
+                appState.boundary = responses.shift();
+                // Without boundary nothing of the province and water boards can be shown, so don't request it.
+                appState.sources = appState.boundary === null ? [municipality] : sources;
+                appState.requestPeriod.startDates = {};
+                appState.sources.forEach(function (source, index) {
+                    appState.requestPeriod.startDates[source] = getLiveStartDate(responses[index]);
+                    responses[index].forEach(function (responseJson) {
+                        getPublicationsFromHistory(responseJson, source).forEach(function (publication) {
+                            if (publication.date >= startDate) {
+                                appendPublication(publication);
+                            }
+                        });
                     });
                 });
                 console.log("Loaded " + appState.publicationsArray.length + " publications from history");
-                if (latestDate !== null && latestDate > appState.requestPeriod.startDate) {
-                    appState.requestPeriod.startDateString = formatDate(latestDate);
-                }
                 // Fire the live request before rendering, so the round trip overlaps
                 // with placing the markers. Rendering thousands of them takes seconds,
                 // and the response cannot be processed in the meantime anyway: the
                 // callback waits until this synchronous work is done.
-                console.log("Requesting live data from " + appState.requestPeriod.startDateString);
+                console.log("Requesting live data from " + JSON.stringify(appState.requestPeriod.startDates));
                 loadDataForMunicipality(municipality, 1);
                 if (appState.publicationsArray.length > 0) {
                     addMarkers(1, true);
@@ -3645,6 +3904,23 @@ window.initMap = async function initMap() {
         }
         const lookupMunicipality = data.hasOwnProperty("lookupName") ? data.lookupName : municipality;
         return "dt.creator=%22" + encodeURIComponent(lookupMunicipality) + "%22";
+    }
+
+    /**
+     * Build the part of the query that selects the new publications of one location.
+     * @param {string} source Key in locations.json.
+     * @returns {string} URL-encoded CQL clauses.
+     */
+    function buildSourceClause(source) {
+        return (
+            "dt.available%3E=" +
+            appState.requestPeriod.startDates[source] +
+            "%20AND%20" +
+            buildCreatorClause(source) +
+            "%20AND%20" +
+            // The name alone does not separate the municipality of Utrecht from the province:
+            encodeURIComponent(ORGANISATION_CLAUSES[getLocationType(source)])
+        );
     }
 
     /**
@@ -3746,14 +4022,11 @@ window.initMap = async function initMap() {
         }
 
         setLoadingIndicatorVisibility("show");
+        const clauses = appState.sources.map(buildSourceClause);
         const url =
-            "https://repository.overheid.nl/sru?query=c.product-area==officielepublicaties%20AND%20dt.available%3E=" +
-            appState.requestPeriod.startDateString +
-            "%20AND%20" +
-            buildCreatorClause(municipality) +
-            "%20AND%20" +
-            // The name alone does not separate the municipality of Utrecht from the province:
-            encodeURIComponent(ORGANISATION_CLAUSES[getLocationType(municipality)]) +
+            "https://repository.overheid.nl/sru?query=c.product-area==officielepublicaties%20AND%20" +
+            // A municipality, its province and its water boards in one request:
+            (clauses.length === 1 ? clauses[0] : "%28%28" + clauses.join("%29%20OR%20%28") + "%29%29") +
             "%20sortBy%20dt.available%20/sort.descending&maximumRecords=500&startRecord=" +
             startRecord +
             "&httpAccept=application/json";
@@ -3766,7 +4039,6 @@ window.initMap = async function initMap() {
      * @returns {void}
      */
     function clearMarkers(municipalityToHide) {
-        appState.hiddenMunicipality = municipalityToHide;
         // Detach Advanced Markers by clearing their map property.
         // https://developers.google.com/maps/documentation/javascript/reference/advanced-markers#AdvancedMarkerElement.map
         appState.markersArray.forEach(function (markerObject) {
@@ -3774,7 +4046,7 @@ window.initMap = async function initMap() {
             markerObject.marker = null;
         });
         appState.municipalityMarkers.forEach(function (markerObject) {
-            setMarkerVisibility(markerObject.marker, isMunicipalityMarkerVisible(markerObject.municipalityName));
+            setMarkerVisibility(markerObject.marker, markerObject.municipalityName !== municipalityToHide);
         });
         appState.markersArray = [];
         appState.delayedMarkersArray = [];

@@ -1,6 +1,7 @@
 # opencode's own, untracked setup (see .opencode/.gitignore); node_modules/ below covers the rest.
 .opencode/package.json
 .opencode/package-lock.json
+boundaries/
 closure/
 history/
 img/

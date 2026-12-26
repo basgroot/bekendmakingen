@@ -30,13 +30,14 @@ jobs:
           # blobs on demand and the sparse checkout keeps that demand to the
           # paths below. Cone mode always adds the files in the repository
           # root, which is where map.js and the tool configuration live.
-          # img is there for the test that every type of location has an icon.
+          # img is there for the test that every location has an icon and a coat of arms.
           filter: "blob:none"
           sparse-checkout: |
             .claude
             .github
             .githooks
             .opencode
+            boundaries
             img
             scripts
             test
@@ -49,7 +50,7 @@ jobs:
           for FILE in map.js map.css map.min.js map.min.css \
                       index.html package.json package-lock.json eslint.config.mjs \
                       .prettierrc .prettierignore .githooks/pre-commit.cjs \
-                      scripts/minify-css.mjs locations.json img/gemeente.png test/bezwaartermijn.test.mjs test/gemeentes.test.mjs test/iconen.test.mjs test/locaties.test.mjs test/markers.test.mjs test/periodes.test.mjs test/publicaties.test.mjs .github/workflows/ci.yml \
+                      scripts/minify-css.mjs locations.json boundaries/amsterdam.json img/gemeente.png img/wapens/gm0363.webp test/bezwaartermijn.test.mjs test/gemeentes.test.mjs test/iconen.test.mjs test/locaties.test.mjs test/markers.test.mjs test/periodes.test.mjs test/publicaties.test.mjs .github/workflows/ci.yml \
                       .claude/skills/bekendmakingen/SKILL.md .opencode/skills/bekendmakingen/SKILL.md; do
             [ -f "$FILE" ] || { echo "ERROR: $FILE is missing from the sparse checkout"; exit 1; }
           done

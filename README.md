@@ -19,7 +19,9 @@ Klik op de knop **Kopieer link** in een info-window om de huidige URL (inclusief
 - <img src="img/provincie.png" alt="Provincie" width="30"/> Provincie.
 - <img src="img/waterschap.png" alt="Waterschap" width="30"/> Waterschap, hoogheemraadschap of wetterskip.
 
-Klik op een marker om de bekendmakingen te zien, of kies een naam in het zoekveld. Provincies en waterschappen staan op de kaart vanaf zoomniveau 11; bij verder uitzoomen is er geen ruimte tussen de gemeenten.
+Ingezoomd zie je in plaats daarvan het wapen, met een blauwe rand voor een gemeente, bruin voor een provincie en groenblauw voor een waterschap. De wapens komen van [Wikimedia Commons](https://commons.wikimedia.org/) (publiek domein). Vier waterschappen hebben daar geen wapen; die hebben het beeldmerk van hun eigen website.
+
+Klik op een marker om de bekendmakingen te zien, of kies een naam in het zoekveld. Bij een gemeente zie je ook de bekendmakingen van de provincie en de waterschappen die over die gemeente gaan.
 
 ## Legenda
 

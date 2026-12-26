@@ -18,10 +18,14 @@ const FUNCTION_NAMES = [
     "createCoordinate",
     "formatDate",
     "getLicenseIdFromUrl",
+    "getLocationType",
     "getPublicationKey",
-    "getUrlApi"
+    "getUrlApi",
+    "isInsideArea",
+    "limitToMunicipality"
 ];
 const source = readFileSync(new URL("../map.js", import.meta.url), "utf8");
+const allLocations = JSON.parse(readFileSync(new URL("../locations.json", import.meta.url), "utf8"));
 const response = JSON.parse(readFileSync(new URL("fixtures/sru-schiermonnikoog-2026-12.json", import.meta.url), "utf8"));
 
 /**
@@ -58,8 +62,12 @@ const addPublications = runInThisContext(`(function (appState, console) {\n${ext
 );
 
 beforeEach(() => {
-    appState.publicationsArray = [];
+    appState.activeMunicipality = "Schiermonnikoog";
+    appState.boundary = null;
     appState.loadedUrlDocs = new Set();
+    appState.municipalities = allLocations;
+    appState.publicationsArray = [];
+    appState.sources = ["Schiermonnikoog"];
 });
 
 /**
@@ -296,3 +304,81 @@ for (const [name, broken] of brokenAreas) {
         assert.deepEqual(getLocations(broken), []);
     });
 }
+
+/**
+ * Build a record of a province or water board, with an area.
+ * @param {string} organisationType Value of organisatietype.
+ * @param {string} creator Value of creator.
+ * @param {!Array<!Array<number>>} area Outline of [lng, lat] positions.
+ * @param {string} url Link to the publication.
+ * @returns {!object} Raw SRU record.
+ */
+function createRegionRecord(organisationType, creator, area, url) {
+    const locatiegebied = `POLYGON((${area.map((position) => position.join(" ")).join(",")}))`;
+    return createRecord(
+        {
+            "owmskern": { "creator": { "$": creator } },
+            "tpmeta": { "organisatietype": { "$": organisationType }, "gebiedsmarkering": { "Vlak": { locatiegebied } } }
+        },
+        url
+    );
+}
+
+test("gemeente met de publicaties van provincie en waterschappen die haar raken", () => {
+    const { center, province, waterBoards } = allLocations.Amsterdam;
+    const boundary = JSON.parse(readFileSync(new URL("../boundaries/amsterdam.json", import.meta.url), "utf8"));
+    Object.assign(appState, {
+        "activeMunicipality": "Amsterdam",
+        "boundary": boundary.coordinates.flat(),
+        "sources": ["Amsterdam", province, ...waterBoards]
+    });
+    const agv = "Hoogheemraadschap Amstel, Gooi en Vecht"; // Former name
+    const publications = load(
+        createRegionRecord(
+            "provincie",
+            "Noord-Holland",
+            [
+                [4.5, 52.1],
+                [4.5, 53],
+                [5.3, 53],
+                [5.3, 52.1]
+            ],
+            "province"
+        ),
+        createRegionRecord(
+            "provincie",
+            "Noord-Holland",
+            [
+                [5.05, 52.64],
+                [5.06, 52.64],
+                [5.06, 52.65]
+            ],
+            "Hoorn"
+        ),
+        createRegionRecord(
+            "waterschap",
+            agv,
+            [
+                [4.9, 52.37],
+                [4.91, 52.37],
+                [4.91, 52.1]
+            ],
+            "partly"
+        ),
+        createRecord({ "owmskern": { "creator": { "$": agv } }, "tpmeta": { "organisatietype": { "$": "waterschap" } } }, "no location"),
+        createRecord({ "tpmeta": { "organisatietype": { "$": "gemeente" } } }, "municipality without location")
+    );
+    const found = Object.fromEntries(
+        publications.map((publication) => [publication.urlDoc, { "source": publication.source, "location": publication.location }])
+    );
+    assert.deepEqual(found, {
+        "province": { "source": "Provincie Noord-Holland", "location": [`${center.lat} ${center.lng}`] },
+        "partly": { "source": "Waterschap Amstel, Gooi en Vecht", "location": ["52.37 4.9", "52.37 4.91"] },
+        "municipality without location": { "source": "Amsterdam", "location": [] }
+    });
+});
+
+test("provincie zelf geopend: alles blijft staan", () => {
+    Object.assign(appState, { "activeMunicipality": "Provincie Noord-Holland", "sources": ["Provincie Noord-Holland"] });
+    assert.equal(load(createRecord({ "tpmeta": { "organisatietype": { "$": "provincie" } } })).length, 1);
+});

@@ -24,6 +24,10 @@ const FUNCTION_NAMES = [
     "getCalendarDaysDifference",
     "getLegalHolidays",
     "extendLegalDeadline",
+    "getIssuer",
+    "getLocationType",
+    "getNameWithType",
+    "getPublishedText",
     "parseBekendmaking"
 ];
 const SENT = "Bekendgemaakt aan belanghebbende: ";
@@ -61,10 +65,13 @@ function extractFunctions() {
 
 // map.js logs every date it cannot parse; that noise is kept out of the test report.
 const silentConsole = { "error": () => {}, "debug": () => {} };
-const parseBekendmaking = runInThisContext(`(function (document, console) {\n${extractFunctions()}\nreturn parseBekendmaking;\n})`)(
-    window.document,
-    silentConsole
-);
+const appState = {
+    "activeMunicipality": "Hoorn",
+    "municipalities": JSON.parse(readFileSync(new URL("../locations.json", import.meta.url), "utf8"))
+};
+const { getPublishedText, parseBekendmaking } = runInThisContext(
+    `(function (document, console, appState) {\n${extractFunctions()}\nreturn { getPublishedText, parseBekendmaking };\n})`
+)(window.document, silentConsole, appState);
 
 /**
  * Run a stored publication through map.js, as a click on its marker does.
@@ -78,7 +85,7 @@ function getPopupLines(licenseId, published) {
     const popup = window.document.createElement("div");
     popup.id = licenseId;
     window.document.body.replaceChildren(popup);
-    parseBekendmaking(xml, { "title": title, "date": new Date(`${published}T00:00:00.000Z`), "urlApi": licenseId }, licenseId);
+    parseBekendmaking(xml, { "title": title, "date": new Date(`${published}T00:00:00.000Z`), "urlApi": licenseId, "source": "Hoorn" }, licenseId);
     return popup.innerHTML
         .replaceAll(/<\/?b>/g, "")
         .split(/<br>|\n/)
@@ -157,7 +164,7 @@ const withDeadline = [
 for (const [description, licenseId, published, publishedText, statedDate, deadline, remainingDays] of withDeadline) {
     test(`${description} (${licenseId})`, () => {
         assert.deepEqual(getPopupLines(licenseId, published), [
-            `Gepubliceerd: ${publishedText}.`,
+            `Gepubliceerd: ${publishedText} (gemeente Hoorn).`,
             ...(statedDate === null ? [] : [`${statedDate}.`]),
             `Einddatum voor bezwaar (tot en met): ${deadline}.`,
             remainingDays === 0 ? EXPIRED : `Resterend aantal dagen voor bezwaar: ${remainingDays}.`
@@ -175,7 +182,7 @@ const withoutDeadline = [
 
 for (const [description, licenseId, published, publishedText] of withoutDeadline) {
     test(`geen termijn, ${description} (${licenseId})`, () => {
-        assert.deepEqual(getPopupLines(licenseId, published), [`Gepubliceerd: ${publishedText}.`]);
+        assert.deepEqual(getPopupLines(licenseId, published), [`Gepubliceerd: ${publishedText} (gemeente Hoorn).`]);
     });
 }
 
@@ -189,3 +196,23 @@ test("op de laatste dag kan bezwaar nog, de dag erna niet meer", () => {
         mock.timers.setTime(new Date(TODAY).getTime());
     }
 });
+
+// [location that published, publication date, issuer in the popup]
+// prettier-ignore
+const issuers = [
+    ["Provincie Noord-Holland", "2026-12-21", "provincie Noord-Holland"],
+    ["Waterschap Amstel, Gooi en Vecht", "2026-12-21", "waterschap Amstel, Gooi en Vecht"],
+    ["Hoogheemraadschap van Delfland", "2026-12-21", "hoogheemraadschap van Delfland"],
+    ["Bergen (Noord-Holland)", "2026-12-21", "gemeente Bergen, Noord-Holland"],
+    ["Waterschap Limburg", "2017-01-02", "waterschap Limburg"], // Merged in 2017
+    ["Waterschap Limburg", "2016-12-30", "nu waterschap Limburg"],
+    ["Amsterdam", "2015-06-01", "gemeente Amsterdam"] // Also existed before the merger
+];
+
+for (const [location, published, issuer] of issuers) {
+    test(`uitgevende instantie van ${location} in ${published.slice(0, 4)}`, () => {
+        // Hoorn is shown; the popup has the name of the province or water board that published.
+        const text = getPublishedText({ "date": new Date(`${published}T00:00:00.000Z`), "source": location });
+        assert.ok(text.startsWith("Gepubliceerd: ") && text.endsWith(` (${issuer}).`), text);
+    });
+}

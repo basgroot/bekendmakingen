@@ -48,13 +48,13 @@ function stagedContent(file) {
     }
 }
 
-// Get staged files (excluding history/). The -z output is NUL separated and has
+// Get staged files (excluding history/ and boundaries/, which are generated). The -z output is NUL separated and has
 // no trailing newline, so it is not trimmed: that would corrupt a file name with
 // leading or trailing whitespace. The filter below drops the empty string that
 // the trailing NUL produces.
 const staged = git("diff", "--cached", "--name-only", "--diff-filter=ACMR", "-z")
     .split("\0")
-    .filter((f) => f && !f.startsWith("history/"));
+    .filter((f) => f && !f.startsWith("history/") && !f.startsWith("boundaries/"));
 
 // Files whose working tree differs from what is staged, so `git add` on them
 // would stage more than the user selected. Empty in the normal case where a

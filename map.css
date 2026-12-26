@@ -214,6 +214,51 @@ h2.info_window_heading {
     transform: translate(-50%, -50%);
 }
 
+/* Only break the lines at the line breaks in the text */
+.municipalityLabelLines {
+    white-space: pre;
+}
+
+/* A municipality, province or water board with its coat of arms. The size stays 50x61, like the icon it replaces. */
+.coatOfArms {
+    width: 50px;
+    height: 61px;
+}
+
+.coatOfArms img {
+    box-sizing: border-box;
+    width: 46px;
+    height: 46px;
+    padding: 2px;
+    object-fit: contain;
+    background: #fff;
+    border: 2px solid #233a86;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+.coatOfArms-provincie img {
+    border-color: #a03a12;
+}
+
+.coatOfArms-waterschap img {
+    border-color: #0e7177;
+}
+
+.coatOfArms .municipalityLabel {
+    top: 44px;
+    transform: translateX(-50%);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 15px;
+    text-shadow:
+        0 0 2px #fff,
+        0 0 2px #fff,
+        0 0 3px #fff,
+        0 0 3px #fff,
+        0 0 4px #fff;
+}
+
 .toastNotification {
     position: absolute;
     bottom: 60px;

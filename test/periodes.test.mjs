@@ -18,13 +18,21 @@ const FUNCTION_NAMES = [
     "addLeadingZero",
     "appendPublication",
     "configurePeriods",
+    "createCoordinate",
     "determineRequestPeriod",
     "formatDate",
     "formatMonth",
     "getDaysPassed",
     "getHistoryPath",
+    "getLiveStartDate",
+    "getPublicationsFromHistory",
+    "getSources",
+    "getStorageName",
+    "limitToMunicipality",
+    "loadBoundary",
     "getPublicationKey",
     "isHistoricalPeriod",
+    "isInsideArea",
     "isMarkerVisible",
     "loadRecentPublications",
     "setPublications"
@@ -149,7 +157,7 @@ async function openMap(today, updatedThrough, missingMonths = []) {
             return { "publications": days.map((day) => ({ "date": day + "T00:00:00.000Z", "urlDoc": day })) };
         };
         const start = await new Promise((resolve) => {
-            page.loadDataForMunicipality = () => resolve(appState.requestPeriod.startDateString);
+            page.loadDataForMunicipality = () => resolve(appState.requestPeriod.startDates.Hoorn);
             map.determineRequestPeriod();
             map.loadRecentPublications("Hoorn");
         });
@@ -211,7 +219,7 @@ test("een andere gemeente begint weer met de hele periode", async () => {
         page.loadDataForMunicipality = resolve;
         map.loadRecentPublications("Hoorn");
     });
-    assert.equal(appState.requestPeriod.startDateString, "2026-11-24");
+    assert.equal(appState.requestPeriod.startDates.Hoorn, "2026-11-24");
     assert.deepEqual(appState.publicationsArray, []);
 });
 
@@ -274,7 +282,59 @@ const paths = [
 
 for (const [municipality, period, expected] of paths) {
     test(`historiebestand van ${municipality} ${period}`, () => {
-        appState.activeMunicipality = municipality;
-        assert.equal(decodeURIComponent(map.getHistoryPath(period)), expected);
+        assert.equal(decodeURIComponent(map.getHistoryPath(municipality, period)), expected);
     });
 }
+
+test("gemeente met provincie: elk een eigen begindatum, en een ontbrekend bestand of grens stoort niet", async () => {
+    await at("2026-12-19T09:30:00", async () => {
+        appState.municipalities.Hoorn = {
+            "center": { "lat": 52.64, "lng": 5.06 },
+            "province": "Provincie Noord-Holland",
+            "waterBoards": ["Waterschap X"]
+        };
+        appState.municipalities["Provincie Noord-Holland"] = {};
+        appState.municipalities["Waterschap X"] = {};
+        const files = {
+            "/boundaries/hoorn.json": {
+                "coordinates": [
+                    [
+                        [
+                            [5, 52.6],
+                            [5.1, 52.6],
+                            [5.1, 52.7],
+                            [5, 52.7],
+                            [5, 52.6]
+                        ]
+                    ]
+                ]
+            },
+            "/history/2026/hoorn-2026-11.json": { "publications": [{ "date": "2026-11-30T00:00:00.000Z", "urlDoc": "a", "location": [] }] },
+            "/history/2026/hoorn-2026-12.json": { "publications": [{ "date": "2026-12-18T00:00:00.000Z", "urlDoc": "b", "location": [] }] },
+            "/history/2026/provincie-noord-holland-2026-11.json": { "publications": [] },
+            "/history/2026/provincie-noord-holland-2026-12.json": {
+                "publications": [
+                    { "date": "2026-12-10T00:00:00.000Z", "urlDoc": "inside", "location": ["52.65 5.05"] },
+                    { "date": "2026-12-11T00:00:00.000Z", "urlDoc": "outside", "location": ["52.4 4.9"] }
+                ]
+            }
+        };
+        page.getData = async (path) => (files[path] ? structuredClone(files[path]) : Promise.reject(new Error("404")));
+        const open = () =>
+            new Promise((resolve) => {
+                page.loadDataForMunicipality = () =>
+                    resolve(appState.publicationsArray.map((publication) => `${publication.urlDoc}: ${publication.source}`));
+                map.determineRequestPeriod();
+                map.loadRecentPublications("Hoorn");
+            });
+        assert.deepEqual(await open(), ["a: Hoorn", "b: Hoorn", "inside: Provincie Noord-Holland"]);
+        assert.deepEqual(appState.requestPeriod.startDates, {
+            "Hoorn": "2026-12-18",
+            "Provincie Noord-Holland": "2026-12-11",
+            "Waterschap X": "2026-11-07"
+        });
+        delete files["/boundaries/hoorn.json"];
+        assert.deepEqual(await open(), ["a: Hoorn", "b: Hoorn"]);
+        assert.deepEqual(appState.sources, ["Hoorn"]);
+    });
+});

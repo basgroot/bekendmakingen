@@ -19,6 +19,7 @@ const FUNCTION_NAMES = [
     "getLocationType",
     "getMunicipalityFromUrl",
     "getOriginToMunicipality",
+    "getStorageName",
     "isLocationInUrl"
 ];
 const source = readFileSync(new URL("../map.js", import.meta.url), "utf8");
@@ -211,10 +212,7 @@ for (const [municipality, expected] of queries) {
 }
 
 test("elke gemeente heeft een eigen historiebestand", () => {
-    const paths = Object.keys(municipalities).map((name) => {
-        appState.activeMunicipality = name;
-        return map.getHistoryPath("2026-12");
-    });
+    const paths = Object.keys(municipalities).map((name) => map.getHistoryPath(name, "2026-12"));
     assert.equal(new Set(paths).size, paths.length);
 });
 

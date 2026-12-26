@@ -6,7 +6,9 @@
         "center": {
             "lat": 52.93517,
             "lng": 6.67284
-        }
+        },
+        "province": "Provincie Drenthe",
+        "waterBoards": ["Waterschap Hunze en Aa's", "Waterschap Drents Overijsselse Delta"]
     },
     "Aalsmeer": {
         "type": "gemeente",
@@ -15,7 +17,9 @@
         "center": {
             "lat": 52.26362,
             "lng": 4.75971
-        }
+        },
+        "province": "Provincie Noord-Holland",
+        "waterBoards": ["Hoogheemraadschap van Rijnland", "Waterschap Amstel, Gooi en Vecht"]
     },
     "Aalten": {
         "type": "gemeente",
@@ -28,7 +32,9 @@
         "origin": {
             "year": 2005,
             "municipalities": ["Aalten", "Dinxperlo"]
-        }
+        },
+        "province": "Provincie Gelderland",
+        "waterBoards": ["Waterschap Rijn en IJssel"]
     },
     "Achtkarspelen": {
         "type": "gemeente",
@@ -37,7 +43,9 @@
         "center": {
             "lat": 53.21665,
             "lng": 6.14134
-        }
+        },
+        "province": "Provincie Fryslân",
+        "waterBoards": ["Wetterskip Fryslân"]
     },
     "Alblasserdam": {
         "type": "gemeente",
@@ -46,7 +54,9 @@
         "center": {
             "lat": 51.86401,
             "lng": 4.65805
-        }
+        },
+        "province": "Provincie Zuid-Holland",
+        "waterBoards": ["Waterschap Rivierenland"]
     },
     "Albrandswaard": {
         "type": "gemeente",
@@ -55,7 +65,9 @@
         "center": {
             "lat": 51.85657,
             "lng": 4.40027
-        }
+        },
+        "province": "Provincie Zuid-Holland",
+        "waterBoards": ["Waterschap Hollandse Delta"]
     },
     "Alkmaar": {
         "type": "gemeente",
@@ -68,7 +80,9 @@
         "origin": {
             "year": 2015,
             "municipalities": ["Alkmaar", "Graft-De Rijp", "Schermer"]
-        }
+        },
+        "province": "Provincie Noord-Holland",
+        "waterBoards": ["Hoogheemraadschap Hollands Noorderkwartier"]
     },
     "Almelo": {
         "type": "gemeente",
@@ -77,7 +91,9 @@
         "center": {
             "lat": 52.3564,
             "lng": 6.66365
-        }
+        },
+        "province": "Provincie Overijssel",
+        "waterBoards": ["Waterschap Vechtstromen"]
     },
     "Almere": {
         "type": "gemeente",
@@ -86,7 +102,9 @@
         "center": {
             "lat": 52.37513,
             "lng": 5.21538
-        }
+        },
+        "province": "Provincie Flevoland",
+        "waterBoards": ["Waterschap Zuiderzeeland"]
     },
     "Alphen aan den Rijn": {
         "type": "gemeente",
@@ -99,7 +117,9 @@
         "origin": {
             "year": 2014,
             "municipalities": ["Alphen aan den Rijn", "Boskoop", "Rijnwoude"]
-        }
+        },
+        "province": "Provincie Zuid-Holland",
+        "waterBoards": ["Hoogheemraadschap van Rijnland", "Hoogheemraadschap De Stichtse Rijnlanden"]
     },
     "Alphen-Chaam": {
         "type": "gemeente",
@@ -108,7 +128,9 @@
         "center": {
             "lat": 51.50391,
             "lng": 4.8649
-        }
+        },
+        "province": "Provincie Noord-Brabant",
+        "waterBoards": ["Waterschap Brabantse Delta", "Waterschap De Dommel"]
     },
     "Altena": {
         "type": "gemeente",
@@ -121,7 +143,9 @@
         "origin": {
             "year": 2019,
             "municipalities": ["Aalburg", "Werkendam", "Woudrichem"]
-        }
+        },
+        "province": "Provincie Noord-Brabant",
+        "waterBoards": ["Waterschap Rivierenland"]
     },
     "Ameland": {
         "type": "gemeente",
@@ -130,7 +154,9 @@
         "center": {
             "lat": 53.44646,
             "lng": 5.76963
-        }
+        },
+        "province": "Provincie Fryslân",
+        "waterBoards": ["Wetterskip Fryslân"]
     },
     "Amersfoort": {
         "type": "gemeente",
@@ -139,7 +165,9 @@
         "center": {
             "lat": 52.15637,
             "lng": 5.3897
-        }
+        },
+        "province": "Provincie Utrecht",
+        "waterBoards": ["Waterschap Vallei en Veluwe"]
     },
     "Amstelveen": {
         "type": "gemeente",
@@ -148,7 +176,9 @@
         "center": {
             "lat": 52.30291,
             "lng": 4.86035
-        }
+        },
+        "province": "Provincie Noord-Holland",
+        "waterBoards": ["Waterschap Amstel, Gooi en Vecht", "Hoogheemraadschap van Rijnland"]
     },
     "Amsterdam": {
         "type": "gemeente",
@@ -161,7 +191,9 @@
         "origin": {
             "year": 2022,
             "municipalities": ["Amsterdam", "Weesp"]
-        }
+        },
+        "province": "Provincie Noord-Holland",
+        "waterBoards": ["Waterschap Amstel, Gooi en Vecht", "Hoogheemraadschap Hollands Noorderkwartier", "Hoogheemraadschap van Rijnland"]
     },
     "Apeldoorn": {
         "type": "gemeente",
@@ -170,7 +202,9 @@
         "center": {
             "lat": 52.21261,
             "lng": 5.96148
-        }
+        },
+        "province": "Provincie Gelderland",
+        "waterBoards": ["Waterschap Vallei en Veluwe"]
     },
     "Arnhem": {
         "type": "gemeente",
@@ -179,7 +213,9 @@
         "center": {
             "lat": 51.98171,
             "lng": 5.90799
-        }
+        },
+        "province": "Provincie Gelderland",
+        "waterBoards": ["Waterschap Rijn en IJssel", "Waterschap Rivierenland", "Waterschap Vallei en Veluwe"]
     },
     "Assen": {
         "type": "gemeente",
@@ -188,7 +224,9 @@
         "center": {
             "lat": 52.99563,
             "lng": 6.56131
-        }
+        },
+        "province": "Provincie Drenthe",
+        "waterBoards": ["Waterschap Hunze en Aa's", "Waterschap Noorderzijlvest", "Waterschap Drents Overijsselse Delta"]
     },
     "Asten": {
         "type": "gemeente",
@@ -197,7 +235,9 @@
         "center": {
             "lat": 51.40364,
             "lng": 5.74575
-        }
+        },
+        "province": "Provincie Noord-Brabant",
+        "waterBoards": ["Waterschap Aa en Maas"]
     },
     "Baarle-Nassau": {
         "type": "gemeente",
@@ -206,7 +246,9 @@
         "center": {
             "lat": 51.44319,
             "lng": 4.9305
-        }
+        },
+        "province": "Provincie Noord-Brabant",
+        "waterBoards": ["Waterschap Brabantse Delta", "Waterschap De Dommel"]
     },
     "Baarn": {
         "type": "gemeente",
@@ -215,7 +257,9 @@
         "center": {
             "lat": 52.21128,
             "lng": 5.28649
-        }
+        },
+        "province": "Provincie Utrecht",
+        "waterBoards": ["Waterschap Vallei en Veluwe"]
     },
     "Barendrecht": {
         "type": "gemeente",
@@ -224,7 +268,9 @@
         "center": {
             "lat": 51.85483,
             "lng": 4.53966
-        }
+        },
+        "province": "Provincie Zuid-Holland",
+        "waterBoards": ["Waterschap Hollandse Delta"]
     },
     "Barneveld": {
         "type": "gemeente",
@@ -233,7 +279,9 @@
         "center": {
             "lat": 52.13978,
             "lng": 5.58673
-        }
+        },
+        "province": "Provincie Gelderland",
+        "waterBoards": ["Waterschap Vallei en Veluwe"]
     },
     "Beek": {
         "type": "gemeente",
@@ -242,7 +290,9 @@
         "center": {
             "lat": 50.9399,
             "lng": 5.79563
-        }
+        },
+        "province": "Provincie Limburg",
+        "waterBoards": ["Waterschap Limburg"]
     },
     "Beekdaelen": {
         "type": "gemeente",
@@ -255,7 +305,9 @@
         "origin": {
             "year": 2019,
             "municipalities": ["Nuth", "Onderbanken", "Schinnen"]
-        }
+        },
+        "province": "Provincie Limburg",
+        "waterBoards": ["Waterschap Limburg"]
     },
     "Beesel": {
         "type": "gemeente",
@@ -264,7 +316,9 @@
         "center": {
             "lat": 51.2838,
             "lng": 6.0777
-        }
+        },
+        "province": "Provincie Limburg",
+        "waterBoards": ["Waterschap Limburg"]
     },
     "Berg en Dal": {
         "type": "gemeente",
@@ -277,7 +331,9 @@
         "origin": {
             "year": 2015,
             "municipalities": ["Groesbeek", "Millingen aan de Rijn", "Ubbergen"]
-        }
+        },
+        "province": "Provincie Gelderland",
+        "waterBoards": ["Waterschap Rivierenland"]
     },
     "Bergeijk": {
         "type": "gemeente",
@@ -286,7 +342,9 @@
         "center": {
             "lat": 51.32227,
             "lng": 5.35814
-        }
+        },
+        "province": "Provincie Noord-Brabant",
+        "waterBoards": ["Waterschap De Dommel"]
     },
     "Bergen (Limburg)": {
         "type": "gemeente",
@@ -297,7 +355,9 @@
         "center": {
             "lat": 51.60343,
             "lng": 6.04959
-        }
+        },
+        "province": "Provincie Limburg",
+        "waterBoards": ["Waterschap Limburg"]
     },
     "Bergen (Noord-Holland)": {
         "type": "gemeente",
@@ -311,7 +371,9 @@
         "origin": {
             "year": 2001,
             "municipalities": ["Bergen NH", "Egmond", "Schoorl"]
-        }
+        },
+        "province": "Provincie Noord-Holland",
+        "waterBoards": ["Hoogheemraadschap Hollands Noorderkwartier"]
     },
     "Bergen op Zoom": {
         "type": "gemeente",
@@ -320,7 +382,9 @@
         "center": {
             "lat": 51.49453,
             "lng": 4.28709
-        }
+        },
+        "province": "Provincie Noord-Brabant",
+        "waterBoards": ["Waterschap Brabantse Delta"]
     },
     "Berkelland": {
         "type": "gemeente",
@@ -333,7 +397,9 @@
         "origin": {
             "year": 2005,
             "municipalities": ["Borculo", "Eibergen", "Neede", "Ruurlo"]
-        }
+        },
+        "province": "Provincie Gelderland",
+        "waterBoards": ["Waterschap Rijn en IJssel", "Waterschap Vechtstromen"]
     },
     "Bernheze": {
         "type": "gemeente",
@@ -342,7 +408,9 @@
         "center": {
             "lat": 51.67832,
             "lng": 5.50811
-        }
+        },
+        "province": "Provincie Noord-Brabant",
+        "waterBoards": ["Waterschap Aa en Maas"]
     },
     "Best": {
         "type": "gemeente",
@@ -351,7 +419,9 @@
         "center": {
             "lat": 51.51213,
             "lng": 5.39427
-        }
+        },
+        "province": "Provincie Noord-Brabant",
+        "waterBoards": ["Waterschap De Dommel"]
     },
     "Beuningen": {
         "type": "gemeente",
@@ -360,7 +430,9 @@
         "center": {
             "lat": 51.86174,
             "lng": 5.76936
-        }
+        },
+        "province": "Provincie Gelderland",
+        "waterBoards": ["Waterschap Rivierenland"]
     },
     "Beverwijk": {
         "type": "gemeente",
@@ -369,7 +441,9 @@
         "center": {
             "lat": 52.47852,
             "lng": 4.65459
-        }
+        },
+        "province": "Provincie Noord-Holland",
+        "waterBoards": ["Hoogheemraadschap Hollands Noorderkwartier"]
     },
     "Bladel": {
         "type": "gemeente",
@@ -378,7 +452,9 @@
         "center": {
             "lat": 51.36649,
             "lng": 5.2152
-        }
+        },
+        "province": "Provincie Noord-Brabant",
+        "waterBoards": ["Waterschap De Dommel"]
     },
     "Blaricum": {
         "type": "gemeente",
@@ -387,7 +463,9 @@
         "center": {
             "lat": 52.27266,
             "lng": 5.24312
-        }
+        },
+        "province": "Provincie Noord-Holland",
+        "waterBoards": ["Waterschap Amstel, Gooi en Vecht"]
     },
     "Bloemendaal": {
         "type": "gemeente",
@@ -400,7 +478,9 @@
         "origin": {
             "year": 2009,
             "municipalities": ["Bennebroek", "Bloemendaal"]
-        }
+        },
+        "province": "Provincie Noord-Holland",
+        "waterBoards": ["Hoogheemraadschap van Rijnland"]
     },
     "Bodegraven-Reeuwijk": {
         "type": "gemeente",
@@ -413,7 +493,9 @@
         "origin": {
             "year": 2011,
             "municipalities": ["Bodegraven", "Reeuwijk"]
-        }
+        },
+        "province": "Provincie Zuid-Holland",
+        "waterBoards": ["Hoogheemraadschap van Rijnland", "Hoogheemraadschap De Stichtse Rijnlanden"]
     },
     "Boekel": {
         "type": "gemeente",
@@ -422,7 +504,9 @@
         "center": {
             "lat": 51.60289,
             "lng": 5.67399
-        }
+        },
+        "province": "Provincie Noord-Brabant",
+        "waterBoards": ["Waterschap Aa en Maas"]
     },
     "Borger-Odoorn": {
         "type": "gemeente",
@@ -431,7 +515,9 @@
         "center": {
             "lat": 52.924,
             "lng": 6.7914
-        }
+        },
+        "province": "Provincie Drenthe",
+        "waterBoards": ["Waterschap Hunze en Aa's", "Waterschap Vechtstromen"]
     },
     "Borne": {
         "type": "gemeente",
@@ -440,7 +526,9 @@
         "center": {
             "lat": 52.30028,
             "lng": 6.75713
-        }
+        },
+        "province": "Provincie Overijssel",
+        "waterBoards": ["Waterschap Vechtstromen"]
     },
     "Borsele": {
         "type": "gemeente",
@@ -449,7 +537,9 @@
         "center": {
             "lat": 51.44895,
             "lng": 3.81938
-        }
+        },
+        "province": "Provincie Zeeland",
+        "waterBoards": ["Waterschap Scheldestromen"]
     },
     "Boxtel": {
         "type": "gemeente",
@@ -458,7 +548,9 @@
         "center": {
             "lat": 51.58869,
             "lng": 5.32627
-        }
+        },
+        "province": "Provincie Noord-Brabant",
+        "waterBoards": ["Waterschap De Dommel"]
     },
     "Breda": {
         "type": "gemeente",
@@ -467,7 +559,9 @@
         "center": {
             "lat": 51.59539,
             "lng": 4.77963
-        }
+        },
+        "province": "Provincie Noord-Brabant",
+        "waterBoards": ["Waterschap Brabantse Delta"]
     },
     "Bronckhorst": {
         "type": "gemeente",
@@ -480,7 +574,9 @@
         "origin": {
             "year": 2005,
             "municipalities": ["Hengelo (Gld)", "Hummelo en Keppel", "Steenderen", "Vorden", "Zelhem"]
-        }
+        },
+        "province": "Provincie Gelderland",
+        "waterBoards": ["Waterschap Rijn en IJssel"]
     },
     "Brummen": {
         "type": "gemeente",
@@ -489,7 +585,9 @@
         "center": {
             "lat": 52.0932,
             "lng": 6.15438
-        }
+        },
+        "province": "Provincie Gelderland",
+        "waterBoards": ["Waterschap Vallei en Veluwe"]
     },
     "Brunssum": {
         "type": "gemeente",
@@ -498,7 +596,9 @@
         "center": {
             "lat": 50.94564,
             "lng": 5.97141
-        }
+        },
+        "province": "Provincie Limburg",
+        "waterBoards": ["Waterschap Limburg"]
     },
     "Bunnik": {
         "type": "gemeente",
@@ -507,7 +607,9 @@
         "center": {
             "lat": 52.06714,
             "lng": 5.20011
-        }
+        },
+        "province": "Provincie Utrecht",
+        "waterBoards": ["Hoogheemraadschap De Stichtse Rijnlanden"]
     },
     "Bunschoten": {
         "type": "gemeente",
@@ -516,7 +618,9 @@
         "center": {
             "lat": 52.2438,
             "lng": 5.37501
-        }
+        },
+        "province": "Provincie Utrecht",
+        "waterBoards": ["Waterschap Vallei en Veluwe"]
     },
     "Buren": {
         "type": "gemeente",
@@ -525,7 +629,9 @@
         "center": {
             "lat": 51.91242,
             "lng": 5.33412
-        }
+        },
+        "province": "Provincie Gelderland",
+        "waterBoards": ["Waterschap Rivierenland"]
     },
     "Capelle aan den IJssel": {
         "type": "gemeente",
@@ -534,7 +640,9 @@
         "center": {
             "lat": 51.93125,
             "lng": 4.58905
-        }
+        },
+        "province": "Provincie Zuid-Holland",
+        "waterBoards": ["Hoogheemraadschap van Schieland en de Krimpenerwaard"]
     },
     "Castricum": {
         "type": "gemeente",
@@ -547,7 +655,9 @@
         "origin": {
             "year": 2002,
             "municipalities": ["Akersloot", "Castricum"]
-        }
+        },
+        "province": "Provincie Noord-Holland",
+        "waterBoards": ["Hoogheemraadschap Hollands Noorderkwartier"]
     },
     "Coevorden": {
         "type": "gemeente",
@@ -556,7 +666,9 @@
         "center": {
             "lat": 52.66111,
             "lng": 6.7408
-        }
+        },
+        "province": "Provincie Drenthe",
+        "waterBoards": ["Waterschap Vechtstromen", "Waterschap Drents Overijsselse Delta", "Waterschap Hunze en Aa's"]
     },
     "Cranendonck": {
         "type": "gemeente",
@@ -565,7 +677,9 @@
         "center": {
             "lat": 51.27456,
             "lng": 5.57497
-        }
+        },
+        "province": "Provincie Noord-Brabant",
+        "waterBoards": ["Waterschap De Dommel"]
     },
     "Culemborg": {
         "type": "gemeente",
@@ -574,7 +688,9 @@
         "center": {
             "lat": 51.95823,
             "lng": 5.22483
-        }
+        },
+        "province": "Provincie Gelderland",
+        "waterBoards": ["Waterschap Rivierenland"]
     },
     "Dalfsen": {
         "type": "gemeente",
@@ -587,7 +703,9 @@
         "origin": {
             "year": 2001,
             "municipalities": ["Dalfsen", "Nieuwleusen"]
-        }
+        },
+        "province": "Provincie Overijssel",
+        "waterBoards": ["Waterschap Drents Overijsselse Delta"]
     },
     "Dantumadiel": {
         "type": "gemeente",
@@ -597,7 +715,9 @@
         "center": {
             "lat": 53.28581,
             "lng": 5.9907
-        }
+        },
+        "province": "Provincie Fryslân",
+        "waterBoards": ["Wetterskip Fryslân"]
     },
     "De Bilt": {
         "type": "gemeente",
@@ -610,7 +730,9 @@
         "origin": {
             "year": 2001,
             "municipalities": ["De Bilt", "Maartensdijk"]
-        }
+        },
+        "province": "Provincie Utrecht",
+        "waterBoards": ["Hoogheemraadschap De Stichtse Rijnlanden", "Waterschap Amstel, Gooi en Vecht", "Waterschap Vallei en Veluwe"]
     },
     "De Fryske Marren": {
         "type": "gemeente",
@@ -623,7 +745,9 @@
         "origin": {
             "year": 2016,
             "municipalities": ["Boarnsterhim", "De Friese Meren", "Gaasterlân-Sleat", "Lemsterland", "Skarsterlân"]
-        }
+        },
+        "province": "Provincie Fryslân",
+        "waterBoards": ["Wetterskip Fryslân", "Waterschap Zuiderzeeland"]
     },
     "De Ronde Venen": {
         "type": "gemeente",
@@ -636,7 +760,9 @@
         "origin": {
             "year": 2011,
             "municipalities": ["Abcoude", "De Ronde Venen"]
-        }
+        },
+        "province": "Provincie Utrecht",
+        "waterBoards": ["Waterschap Amstel, Gooi en Vecht"]
     },
     "De Wolden": {
         "type": "gemeente",
@@ -645,7 +771,9 @@
         "center": {
             "lat": 52.67673,
             "lng": 6.42173
-        }
+        },
+        "province": "Provincie Drenthe",
+        "waterBoards": ["Waterschap Drents Overijsselse Delta", "Waterschap Vechtstromen"]
     },
     "Delft": {
         "type": "gemeente",
@@ -654,7 +782,9 @@
         "center": {
             "lat": 52.01143,
             "lng": 4.35834
-        }
+        },
+        "province": "Provincie Zuid-Holland",
+        "waterBoards": ["Hoogheemraadschap van Delfland"]
     },
     "Den Bosch": {
         "type": "gemeente",
@@ -668,7 +798,9 @@
         "origin": {
             "year": 2015,
             "municipalities": ["'s-Hertogenbosch", "Maasdonk"]
-        }
+        },
+        "province": "Provincie Noord-Brabant",
+        "waterBoards": ["Waterschap Aa en Maas", "Waterschap De Dommel"]
     },
     "Den Haag": {
         "type": "gemeente",
@@ -679,7 +811,9 @@
         "center": {
             "lat": 52.08026,
             "lng": 4.3123
-        }
+        },
+        "province": "Provincie Zuid-Holland",
+        "waterBoards": ["Hoogheemraadschap van Delfland"]
     },
     "Den Helder": {
         "type": "gemeente",
@@ -688,7 +822,9 @@
         "center": {
             "lat": 52.95655,
             "lng": 4.76075
-        }
+        },
+        "province": "Provincie Noord-Holland",
+        "waterBoards": ["Hoogheemraadschap Hollands Noorderkwartier"]
     },
     "Deurne": {
         "type": "gemeente",
@@ -697,7 +833,9 @@
         "center": {
             "lat": 51.46238,
             "lng": 5.79481
-        }
+        },
+        "province": "Provincie Noord-Brabant",
+        "waterBoards": ["Waterschap Aa en Maas"]
     },
     "Deventer": {
         "type": "gemeente",
@@ -710,7 +848,9 @@
         "origin": {
             "year": 2005,
             "municipalities": ["Bathmen", "Deventer"]
-        }
+        },
+        "province": "Provincie Overijssel",
+        "waterBoards": ["Waterschap Drents Overijsselse Delta", "Waterschap Rijn en IJssel", "Waterschap Vallei en Veluwe"]
     },
     "Diemen": {
         "type": "gemeente",
@@ -719,7 +859,9 @@
         "center": {
             "lat": 52.34099,
             "lng": 4.96332
-        }
+        },
+        "province": "Provincie Noord-Holland",
+        "waterBoards": ["Waterschap Amstel, Gooi en Vecht"]
     },
     "Dijk en Waard": {
         "type": "gemeente",
@@ -732,7 +874,9 @@
         "origin": {
             "year": 2022,
             "municipalities": ["Heerhugowaard", "Langedijk"]
-        }
+        },
+        "province": "Provincie Noord-Holland",
+        "waterBoards": ["Hoogheemraadschap Hollands Noorderkwartier"]
     },
     "Dinkelland": {
         "type": "gemeente",
@@ -745,7 +889,9 @@
         "origin": {
             "year": 2001,
             "municipalities": ["Denekamp", "Ootmarsum", "Weerselo"]
-        }
+        },
+        "province": "Provincie Overijssel",
+        "waterBoards": ["Waterschap Vechtstromen"]
     },
     "Doesburg": {
         "type": "gemeente",
@@ -754,7 +900,9 @@
         "center": {
             "lat": 52.01465,
             "lng": 6.13458
-        }
+        },
+        "province": "Provincie Gelderland",
+        "waterBoards": ["Waterschap Rijn en IJssel"]
     },
     "Doetinchem": {
         "type": "gemeente",
@@ -767,7 +915,9 @@
         "origin": {
             "year": 2005,
             "municipalities": ["Doetinchem", "Wehl"]
-        }
+        },
+        "province": "Provincie Gelderland",
+        "waterBoards": ["Waterschap Rijn en IJssel"]
     },
     "Dongen": {
         "type": "gemeente",
@@ -776,7 +926,9 @@
         "center": {
             "lat": 51.6261,
             "lng": 4.9437
-        }
+        },
+        "province": "Provincie Noord-Brabant",
+        "waterBoards": ["Waterschap Brabantse Delta"]
     },
     "Dordrecht": {
         "type": "gemeente",
@@ -785,7 +937,9 @@
         "center": {
             "lat": 51.80269,
             "lng": 4.7194
-        }
+        },
+        "province": "Provincie Zuid-Holland",
+        "waterBoards": ["Waterschap Hollandse Delta"]
     },
     "Drechterland": {
         "type": "gemeente",
@@ -798,7 +952,9 @@
         "origin": {
             "year": 2006,
             "municipalities": ["Drechterland", "Venhuizen"]
-        }
+        },
+        "province": "Provincie Noord-Holland",
+        "waterBoards": ["Hoogheemraadschap Hollands Noorderkwartier"]
     },
     "Drimmelen": {
         "type": "gemeente",
@@ -807,7 +963,9 @@
         "center": {
             "lat": 51.70891,
             "lng": 4.81069
-        }
+        },
+        "province": "Provincie Noord-Brabant",
+        "waterBoards": ["Waterschap Brabantse Delta", "Waterschap Rivierenland"]
     },
     "Dronten": {
         "type": "gemeente",
@@ -816,7 +974,9 @@
         "center": {
             "lat": 52.52486,
             "lng": 5.71797
-        }
+        },
+        "province": "Provincie Flevoland",
+        "waterBoards": ["Waterschap Zuiderzeeland"]
     },
     "Druten": {
         "type": "gemeente",
@@ -825,7 +985,9 @@
         "center": {
             "lat": 51.89078,
             "lng": 5.61022
-        }
+        },
+        "province": "Provincie Gelderland",
+        "waterBoards": ["Waterschap Rivierenland"]
     },
     "Duiven": {
         "type": "gemeente",
@@ -834,7 +996,9 @@
         "center": {
             "lat": 51.95008,
             "lng": 6.02362
-        }
+        },
+        "province": "Provincie Gelderland",
+        "waterBoards": ["Waterschap Rijn en IJssel"]
     },
     "Echt-Susteren": {
         "type": "gemeente",
@@ -847,7 +1011,9 @@
         "origin": {
             "year": 2003,
             "municipalities": ["Echt", "Susteren"]
-        }
+        },
+        "province": "Provincie Limburg",
+        "waterBoards": ["Waterschap Limburg"]
     },
     "Edam-Volendam": {
         "type": "gemeente",
@@ -860,7 +1026,9 @@
         "origin": {
             "year": 2016,
             "municipalities": ["Edam-Volendam", "Zeevang"]
-        }
+        },
+        "province": "Provincie Noord-Holland",
+        "waterBoards": ["Hoogheemraadschap Hollands Noorderkwartier"]
     },
     "Ede": {
         "type": "gemeente",
@@ -869,7 +1037,9 @@
         "center": {
             "lat": 52.0432,
             "lng": 5.66808
-        }
+        },
+        "province": "Provincie Gelderland",
+        "waterBoards": ["Waterschap Vallei en Veluwe"]
     },
     "Eemnes": {
         "type": "gemeente",
@@ -878,7 +1048,9 @@
         "center": {
             "lat": 52.25143,
             "lng": 5.25709
-        }
+        },
+        "province": "Provincie Utrecht",
+        "waterBoards": ["Waterschap Vallei en Veluwe", "Waterschap Amstel, Gooi en Vecht"]
     },
     "Eemsdelta": {
         "type": "gemeente",
@@ -891,7 +1063,9 @@
         "origin": {
             "year": 2021,
             "municipalities": ["Appingedam", "Delfzijl", "Loppersum"]
-        }
+        },
+        "province": "Provincie Groningen",
+        "waterBoards": ["Waterschap Noorderzijlvest", "Waterschap Hunze en Aa's"]
     },
     "Eersel": {
         "type": "gemeente",
@@ -900,7 +1074,9 @@
         "center": {
             "lat": 51.35512,
             "lng": 5.30705
-        }
+        },
+        "province": "Provincie Noord-Brabant",
+        "waterBoards": ["Waterschap De Dommel"]
     },
     "Eijsden-Margraten": {
         "type": "gemeente",
@@ -913,7 +1089,9 @@
         "origin": {
             "year": 2011,
             "municipalities": ["Eijsden", "Margraten"]
-        }
+        },
+        "province": "Provincie Limburg",
+        "waterBoards": ["Waterschap Limburg"]
     },
     "Eindhoven": {
         "type": "gemeente",
@@ -922,7 +1100,9 @@
         "center": {
             "lat": 51.43931,
             "lng": 5.47844
-        }
+        },
+        "province": "Provincie Noord-Brabant",
+        "waterBoards": ["Waterschap De Dommel"]
     },
     "Elburg": {
         "type": "gemeente",
@@ -931,7 +1111,9 @@
         "center": {
             "lat": 52.44851,
             "lng": 5.83385
-        }
+        },
+        "province": "Provincie Gelderland",
+        "waterBoards": ["Waterschap Vallei en Veluwe"]
     },
     "Emmen": {
         "type": "gemeente",
@@ -940,7 +1122,9 @@
         "center": {
             "lat": 52.78284,
             "lng": 6.8945
-        }
+        },
+        "province": "Provincie Drenthe",
+        "waterBoards": ["Waterschap Vechtstromen", "Waterschap Hunze en Aa's"]
     },
     "Enkhuizen": {
         "type": "gemeente",
@@ -949,7 +1133,9 @@
         "center": {
             "lat": 52.70378,
             "lng": 5.29298
-        }
+        },
+        "province": "Provincie Noord-Holland",
+        "waterBoards": ["Hoogheemraadschap Hollands Noorderkwartier"]
     },
     "Enschede": {
         "type": "gemeente",
@@ -958,7 +1144,9 @@
         "center": {
             "lat": 52.21976,
             "lng": 6.89594
-        }
+        },
+        "province": "Provincie Overijssel",
+        "waterBoards": ["Waterschap Vechtstromen"]
     },
     "Epe": {
         "type": "gemeente",
@@ -967,7 +1155,9 @@
         "center": {
             "lat": 52.34823,
             "lng": 5.98339
-        }
+        },
+        "province": "Provincie Gelderland",
+        "waterBoards": ["Waterschap Vallei en Veluwe"]
     },
     "Ermelo": {
         "type": "gemeente",
@@ -976,7 +1166,9 @@
         "center": {
             "lat": 52.29923,
             "lng": 5.62138
-        }
+        },
+        "province": "Provincie Gelderland",
+        "waterBoards": ["Waterschap Vallei en Veluwe"]
     },
     "Etten-Leur": {
         "type": "gemeente",
@@ -985,7 +1177,9 @@
         "center": {
             "lat": 51.56889,
             "lng": 4.64067
-        }
+        },
+        "province": "Provincie Noord-Brabant",
+        "waterBoards": ["Waterschap Brabantse Delta"]
     },
     "Geertruidenberg": {
         "type": "gemeente",
@@ -994,7 +1188,9 @@
         "center": {
             "lat": 51.70082,
             "lng": 4.86125
-        }
+        },
+        "province": "Provincie Noord-Brabant",
+        "waterBoards": ["Waterschap Brabantse Delta"]
     },
     "Geldrop-Mierlo": {
         "type": "gemeente",
@@ -1007,7 +1203,9 @@
         "origin": {
             "year": 2004,
             "municipalities": ["Geldrop", "Mierlo"]
-        }
+        },
+        "province": "Provincie Noord-Brabant",
+        "waterBoards": ["Waterschap De Dommel", "Waterschap Aa en Maas"]
     },
     "Gemert-Bakel": {
         "type": "gemeente",
@@ -1016,7 +1214,9 @@
         "center": {
             "lat": 51.55721,
             "lng": 5.68217
-        }
+        },
+        "province": "Provincie Noord-Brabant",
+        "waterBoards": ["Waterschap Aa en Maas"]
     },
     "Gennep": {
         "type": "gemeente",
@@ -1025,7 +1225,9 @@
         "center": {
             "lat": 51.69958,
             "lng": 5.971
-        }
+        },
+        "province": "Provincie Limburg",
+        "waterBoards": ["Waterschap Limburg"]
     },
     "Gilze en Rijen": {
         "type": "gemeente",
@@ -1034,7 +1236,9 @@
         "center": {
             "lat": 51.58836,
             "lng": 4.91935
-        }
+        },
+        "province": "Provincie Noord-Brabant",
+        "waterBoards": ["Waterschap Brabantse Delta"]
     },
     "Goeree-Overflakkee": {
         "type": "gemeente",
@@ -1047,7 +1251,9 @@
         "origin": {
             "year": 2013,
             "municipalities": ["Dirksland", "Goedereede", "Middelharnis", "Oostflakkee"]
-        }
+        },
+        "province": "Provincie Zuid-Holland",
+        "waterBoards": ["Waterschap Hollandse Delta"]
     },
     "Goes": {
         "type": "gemeente",
@@ -1056,7 +1262,9 @@
         "center": {
             "lat": 51.50239,
             "lng": 3.89291
-        }
+        },
+        "province": "Provincie Zeeland",
+        "waterBoards": ["Waterschap Scheldestromen"]
     },
     "Goirle": {
         "type": "gemeente",
@@ -1065,7 +1273,9 @@
         "center": {
             "lat": 51.52013,
             "lng": 5.06732
-        }
+        },
+        "province": "Provincie Noord-Brabant",
+        "waterBoards": ["Waterschap Brabantse Delta", "Waterschap De Dommel"]
     },
     "Gooise Meren": {
         "type": "gemeente",
@@ -1078,7 +1288,9 @@
         "origin": {
             "year": 2016,
             "municipalities": ["Bussum", "Muiden", "Naarden"]
-        }
+        },
+        "province": "Provincie Noord-Holland",
+        "waterBoards": ["Waterschap Amstel, Gooi en Vecht"]
     },
     "Gorinchem": {
         "type": "gemeente",
@@ -1087,7 +1299,9 @@
         "center": {
             "lat": 51.83074,
             "lng": 4.97445
-        }
+        },
+        "province": "Provincie Zuid-Holland",
+        "waterBoards": ["Waterschap Rivierenland"]
     },
     "Gouda": {
         "type": "gemeente",
@@ -1096,7 +1310,9 @@
         "center": {
             "lat": 52.01166,
             "lng": 4.71047
-        }
+        },
+        "province": "Provincie Zuid-Holland",
+        "waterBoards": ["Hoogheemraadschap van Rijnland", "Hoogheemraadschap van Schieland en de Krimpenerwaard"]
     },
     "Groningen": {
         "type": "gemeente",
@@ -1110,7 +1326,9 @@
         "origin": {
             "year": 2019,
             "municipalities": ["Groningen", "Haren", "Ten Boer"]
-        }
+        },
+        "province": "Provincie Groningen",
+        "waterBoards": ["Waterschap Noorderzijlvest", "Waterschap Hunze en Aa's"]
     },
     "Gulpen-Wittem": {
         "type": "gemeente",
@@ -1119,7 +1337,9 @@
         "center": {
             "lat": 50.81586,
             "lng": 5.89329
-        }
+        },
+        "province": "Provincie Limburg",
+        "waterBoards": ["Waterschap Limburg"]
     },
     "Haaksbergen": {
         "type": "gemeente",
@@ -1128,7 +1348,9 @@
         "center": {
             "lat": 52.15597,
             "lng": 6.74108
-        }
+        },
+        "province": "Provincie Overijssel",
+        "waterBoards": ["Waterschap Vechtstromen", "Waterschap Rijn en IJssel"]
     },
     "Haarlem": {
         "type": "gemeente",
@@ -1137,7 +1359,9 @@
         "center": {
             "lat": 52.38002,
             "lng": 4.63597
-        }
+        },
+        "province": "Provincie Noord-Holland",
+        "waterBoards": ["Hoogheemraadschap van Rijnland"]
     },
     "Haarlemmermeer": {
         "type": "gemeente",
@@ -1150,7 +1374,9 @@
         "origin": {
             "year": 2019,
             "municipalities": ["Haarlemmerliede en Spaarnwoude", "Haarlemmermeer"]
-        }
+        },
+        "province": "Provincie Noord-Holland",
+        "waterBoards": ["Hoogheemraadschap van Rijnland"]
     },
     "Halderberge": {
         "type": "gemeente",
@@ -1159,7 +1385,9 @@
         "center": {
             "lat": 51.58881,
             "lng": 4.52731
-        }
+        },
+        "province": "Provincie Noord-Brabant",
+        "waterBoards": ["Waterschap Brabantse Delta"]
     },
     "Hardenberg": {
         "type": "gemeente",
@@ -1172,7 +1400,9 @@
         "origin": {
             "year": 2001,
             "municipalities": ["Avereest", "Gramsbergen", "Stad Hardenberg"]
-        }
+        },
+        "province": "Provincie Overijssel",
+        "waterBoards": ["Waterschap Vechtstromen", "Waterschap Drents Overijsselse Delta"]
     },
     "Harderwijk": {
         "type": "gemeente",
@@ -1181,7 +1411,9 @@
         "center": {
             "lat": 52.34908,
             "lng": 5.619
-        }
+        },
+        "province": "Provincie Gelderland",
+        "waterBoards": ["Waterschap Vallei en Veluwe"]
     },
     "Hardinxveld-Giessendam": {
         "type": "gemeente",
@@ -1190,7 +1422,9 @@
         "center": {
             "lat": 51.82762,
             "lng": 4.83477
-        }
+        },
+        "province": "Provincie Zuid-Holland",
+        "waterBoards": ["Waterschap Rivierenland"]
     },
     "Harlingen": {
         "type": "gemeente",
@@ -1199,7 +1433,9 @@
         "center": {
             "lat": 53.17451,
             "lng": 5.41973
-        }
+        },
+        "province": "Provincie Fryslân",
+        "waterBoards": ["Wetterskip Fryslân"]
     },
     "Hattem": {
         "type": "gemeente",
@@ -1208,7 +1444,9 @@
         "center": {
             "lat": 52.47471,
             "lng": 6.06821
-        }
+        },
+        "province": "Provincie Gelderland",
+        "waterBoards": ["Waterschap Vallei en Veluwe"]
     },
     "Heemskerk": {
         "type": "gemeente",
@@ -1217,7 +1455,9 @@
         "center": {
             "lat": 52.5106,
             "lng": 4.67092
-        }
+        },
+        "province": "Provincie Noord-Holland",
+        "waterBoards": ["Hoogheemraadschap Hollands Noorderkwartier"]
     },
     "Heemstede": {
         "type": "gemeente",
@@ -1226,7 +1466,9 @@
         "center": {
             "lat": 52.34983,
             "lng": 4.62125
-        }
+        },
+        "province": "Provincie Noord-Holland",
+        "waterBoards": ["Hoogheemraadschap van Rijnland"]
     },
     "Heerde": {
         "type": "gemeente",
@@ -1235,7 +1477,9 @@
         "center": {
             "lat": 52.38737,
             "lng": 6.04134
-        }
+        },
+        "province": "Provincie Gelderland",
+        "waterBoards": ["Waterschap Vallei en Veluwe"]
     },
     "Heerenveen": {
         "type": "gemeente",
@@ -1248,7 +1492,9 @@
         "origin": {
             "year": 2014,
             "municipalities": ["Boarnsterhim", "Heerenveen"]
-        }
+        },
+        "province": "Provincie Fryslân",
+        "waterBoards": ["Wetterskip Fryslân"]
     },
     "Heerlen": {
         "type": "gemeente",
@@ -1257,7 +1503,9 @@
         "center": {
             "lat": 50.88889,
             "lng": 5.97893
-        }
+        },
+        "province": "Provincie Limburg",
+        "waterBoards": ["Waterschap Limburg"]
     },
     "Heeze-Leende": {
         "type": "gemeente",
@@ -1266,7 +1514,9 @@
         "center": {
             "lat": 51.37981,
             "lng": 5.57787
-        }
+        },
+        "province": "Provincie Noord-Brabant",
+        "waterBoards": ["Waterschap De Dommel", "Waterschap Aa en Maas"]
     },
     "Heiloo": {
         "type": "gemeente",
@@ -1275,7 +1525,9 @@
         "center": {
             "lat": 52.60013,
             "lng": 4.70353
-        }
+        },
+        "province": "Provincie Noord-Holland",
+        "waterBoards": ["Hoogheemraadschap Hollands Noorderkwartier"]
     },
     "Hellendoorn": {
         "type": "gemeente",
@@ -1284,7 +1536,9 @@
         "center": {
             "lat": 52.39133,
             "lng": 6.44939
-        }
+        },
+        "province": "Provincie Overijssel",
+        "waterBoards": ["Waterschap Vechtstromen", "Waterschap Drents Overijsselse Delta"]
     },
     "Helmond": {
         "type": "gemeente",
@@ -1293,7 +1547,9 @@
         "center": {
             "lat": 51.48019,
             "lng": 5.65657
-        }
+        },
+        "province": "Provincie Noord-Brabant",
+        "waterBoards": ["Waterschap Aa en Maas", "Waterschap De Dommel"]
     },
     "Hendrik-Ido-Ambacht": {
         "type": "gemeente",
@@ -1302,7 +1558,9 @@
         "center": {
             "lat": 51.84217,
             "lng": 4.63345
-        }
+        },
+        "province": "Provincie Zuid-Holland",
+        "waterBoards": ["Waterschap Hollandse Delta"]
     },
     "Hengelo": {
         "type": "gemeente",
@@ -1311,7 +1569,9 @@
         "center": {
             "lat": 52.26713,
             "lng": 6.7919
-        }
+        },
+        "province": "Provincie Overijssel",
+        "waterBoards": ["Waterschap Vechtstromen"]
     },
     "Het Hogeland": {
         "type": "gemeente",
@@ -1324,7 +1584,9 @@
         "origin": {
             "year": 2019,
             "municipalities": ["Bedum", "De Marne", "Eemsmond", "Winsum"]
-        }
+        },
+        "province": "Provincie Groningen",
+        "waterBoards": ["Waterschap Noorderzijlvest"]
     },
     "Heumen": {
         "type": "gemeente",
@@ -1333,7 +1595,9 @@
         "center": {
             "lat": 51.76662,
             "lng": 5.84503
-        }
+        },
+        "province": "Provincie Gelderland",
+        "waterBoards": ["Waterschap Rivierenland"]
     },
     "Heusden": {
         "type": "gemeente",
@@ -1342,7 +1606,9 @@
         "center": {
             "lat": 51.73458,
             "lng": 5.13738
-        }
+        },
+        "province": "Provincie Noord-Brabant",
+        "waterBoards": ["Waterschap Aa en Maas", "Waterschap De Dommel"]
     },
     "Hillegom": {
         "type": "gemeente",
@@ -1351,7 +1617,9 @@
         "center": {
             "lat": 52.29314,
             "lng": 4.57941
-        }
+        },
+        "province": "Provincie Zuid-Holland",
+        "waterBoards": ["Hoogheemraadschap van Rijnland"]
     },
     "Hilvarenbeek": {
         "type": "gemeente",
@@ -1360,7 +1628,9 @@
         "center": {
             "lat": 51.48423,
             "lng": 5.1371
-        }
+        },
+        "province": "Provincie Noord-Brabant",
+        "waterBoards": ["Waterschap De Dommel"]
     },
     "Hilversum": {
         "type": "gemeente",
@@ -1374,7 +1644,9 @@
         "origin": {
             "year": 2027,
             "municipalities": ["'s-Graveland", "Hilversum", "Loosdrecht", "Nederhorst den Berg", "Wijdemeren"]
-        }
+        },
+        "province": "Provincie Noord-Holland",
+        "waterBoards": ["Waterschap Amstel, Gooi en Vecht"]
     },
     "Hoeksche Waard": {
         "type": "gemeente",
@@ -1387,7 +1659,9 @@
         "origin": {
             "year": 2019,
             "municipalities": ["Binnenmaas", "Cromstrijen", "Korendijk", "Oud-Beijerland", "Strijen"]
-        }
+        },
+        "province": "Provincie Zuid-Holland",
+        "waterBoards": ["Waterschap Hollandse Delta"]
     },
     "Hof van Twente": {
         "type": "gemeente",
@@ -1400,7 +1674,9 @@
         "origin": {
             "year": 2001,
             "municipalities": ["Ambt Delden", "Diepenheim", "Goor", "Markelo", "Stad Delden"]
-        }
+        },
+        "province": "Provincie Overijssel",
+        "waterBoards": ["Waterschap Vechtstromen", "Waterschap Rijn en IJssel"]
     },
     "Hollands Kroon": {
         "type": "gemeente",
@@ -1413,7 +1689,9 @@
         "origin": {
             "year": 2012,
             "municipalities": ["Anna Paulowna", "Niedorp", "Wieringen", "Wieringermeer"]
-        }
+        },
+        "province": "Provincie Noord-Holland",
+        "waterBoards": ["Hoogheemraadschap Hollands Noorderkwartier"]
     },
     "Hoogeveen": {
         "type": "gemeente",
@@ -1422,7 +1700,9 @@
         "center": {
             "lat": 52.72577,
             "lng": 6.47889
-        }
+        },
+        "province": "Provincie Drenthe",
+        "waterBoards": ["Waterschap Drents Overijsselse Delta", "Waterschap Vechtstromen"]
     },
     "Hoorn": {
         "type": "gemeente",
@@ -1431,7 +1711,9 @@
         "center": {
             "lat": 52.63934,
             "lng": 5.05925
-        }
+        },
+        "province": "Provincie Noord-Holland",
+        "waterBoards": ["Hoogheemraadschap Hollands Noorderkwartier"]
     },
     "Horst aan de Maas": {
         "type": "gemeente",
@@ -1444,7 +1726,9 @@
         "origin": {
             "year": 2010,
             "municipalities": ["Arcen en Velden", "Broekhuizen", "Grubbenvorst", "Horst", "Meerlo-Wanssum", "Sevenum"]
-        }
+        },
+        "province": "Provincie Limburg",
+        "waterBoards": ["Waterschap Limburg"]
     },
     "Houten": {
         "type": "gemeente",
@@ -1453,7 +1737,9 @@
         "center": {
             "lat": 52.03466,
             "lng": 5.16963
-        }
+        },
+        "province": "Provincie Utrecht",
+        "waterBoards": ["Hoogheemraadschap De Stichtse Rijnlanden"]
     },
     "Huizen": {
         "type": "gemeente",
@@ -1462,7 +1748,9 @@
         "center": {
             "lat": 52.29798,
             "lng": 5.2355
-        }
+        },
+        "province": "Provincie Noord-Holland",
+        "waterBoards": ["Waterschap Amstel, Gooi en Vecht"]
     },
     "Hulst": {
         "type": "gemeente",
@@ -1475,7 +1763,9 @@
         "origin": {
             "year": 2003,
             "municipalities": ["Hontenisse", "Hulst"]
-        }
+        },
+        "province": "Provincie Zeeland",
+        "waterBoards": ["Waterschap Scheldestromen"]
     },
     "IJsselstein": {
         "type": "gemeente",
@@ -1484,7 +1774,9 @@
         "center": {
             "lat": 52.0192,
             "lng": 5.04362
-        }
+        },
+        "province": "Provincie Utrecht",
+        "waterBoards": ["Hoogheemraadschap De Stichtse Rijnlanden"]
     },
     "Kaag en Braassem": {
         "type": "gemeente",
@@ -1497,7 +1789,9 @@
         "origin": {
             "year": 2009,
             "municipalities": ["Alkemade", "Jacobswoude", "Leimuiden", "Rijnsaterwoude", "Woubrugge"]
-        }
+        },
+        "province": "Provincie Zuid-Holland",
+        "waterBoards": ["Hoogheemraadschap van Rijnland"]
     },
     "Kampen": {
         "type": "gemeente",
@@ -1510,7 +1804,9 @@
         "origin": {
             "year": 2001,
             "municipalities": ["IJsselmuiden", "Kampen"]
-        }
+        },
+        "province": "Provincie Overijssel",
+        "waterBoards": ["Waterschap Drents Overijsselse Delta"]
     },
     "Kapelle": {
         "type": "gemeente",
@@ -1519,7 +1815,9 @@
         "center": {
             "lat": 51.48641,
             "lng": 3.95797
-        }
+        },
+        "province": "Provincie Zeeland",
+        "waterBoards": ["Waterschap Scheldestromen"]
     },
     "Katwijk": {
         "type": "gemeente",
@@ -1532,7 +1830,9 @@
         "origin": {
             "year": 2006,
             "municipalities": ["Katwijk", "Rijnsburg", "Valkenburg"]
-        }
+        },
+        "province": "Provincie Zuid-Holland",
+        "waterBoards": ["Hoogheemraadschap van Rijnland"]
     },
     "Kerkrade": {
         "type": "gemeente",
@@ -1541,7 +1841,9 @@
         "center": {
             "lat": 50.86624,
             "lng": 6.06401
-        }
+        },
+        "province": "Provincie Limburg",
+        "waterBoards": ["Waterschap Limburg"]
     },
     "Koggenland": {
         "type": "gemeente",
@@ -1554,7 +1856,9 @@
         "origin": {
             "year": 2007,
             "municipalities": ["Avenhorn", "Berkhout", "Obdam", "Oudendijk", "Ursem"]
-        }
+        },
+        "province": "Provincie Noord-Holland",
+        "waterBoards": ["Hoogheemraadschap Hollands Noorderkwartier"]
     },
     "Krimpen aan den IJssel": {
         "type": "gemeente",
@@ -1563,7 +1867,9 @@
         "center": {
             "lat": 51.91469,
             "lng": 4.58778
-        }
+        },
+        "province": "Provincie Zuid-Holland",
+        "waterBoards": ["Hoogheemraadschap van Schieland en de Krimpenerwaard"]
     },
     "Krimpenerwaard": {
         "type": "gemeente",
@@ -1576,7 +1882,13 @@
         "origin": {
             "year": 2015,
             "municipalities": ["Bergambacht", "Nederlek", "Ouderkerk", "Schoonhoven", "Vlist"]
-        }
+        },
+        "province": "Provincie Zuid-Holland",
+        "waterBoards": [
+            "Hoogheemraadschap van Schieland en de Krimpenerwaard",
+            "Hoogheemraadschap De Stichtse Rijnlanden",
+            "Hoogheemraadschap van Rijnland"
+        ]
     },
     "Laarbeek": {
         "type": "gemeente",
@@ -1585,7 +1897,9 @@
         "center": {
             "lat": 51.52933,
             "lng": 5.64225
-        }
+        },
+        "province": "Provincie Noord-Brabant",
+        "waterBoards": ["Waterschap Aa en Maas", "Waterschap De Dommel"]
     },
     "Land van Cuijk": {
         "type": "gemeente",
@@ -1598,7 +1912,9 @@
         "origin": {
             "year": 2022,
             "municipalities": ["Boxmeer", "Cuijk", "Grave", "Mill en Sint Hubert", "Sint Anthonis"]
-        }
+        },
+        "province": "Provincie Noord-Brabant",
+        "waterBoards": ["Waterschap Aa en Maas"]
     },
     "Landgraaf": {
         "type": "gemeente",
@@ -1607,7 +1923,9 @@
         "center": {
             "lat": 50.90683,
             "lng": 6.02572
-        }
+        },
+        "province": "Provincie Limburg",
+        "waterBoards": ["Waterschap Limburg"]
     },
     "Landsmeer": {
         "type": "gemeente",
@@ -1616,7 +1934,9 @@
         "center": {
             "lat": 52.43279,
             "lng": 4.91455
-        }
+        },
+        "province": "Provincie Noord-Holland",
+        "waterBoards": ["Hoogheemraadschap Hollands Noorderkwartier"]
     },
     "Lansingerland": {
         "type": "gemeente",
@@ -1629,7 +1949,9 @@
         "origin": {
             "year": 2007,
             "municipalities": ["Bergschenhoek", "Berkel en Rodenrijs", "Bleiswijk"]
-        }
+        },
+        "province": "Provincie Zuid-Holland",
+        "waterBoards": ["Hoogheemraadschap van Schieland en de Krimpenerwaard", "Hoogheemraadschap van Delfland"]
     },
     "Laren": {
         "type": "gemeente",
@@ -1638,7 +1960,9 @@
         "center": {
             "lat": 52.25684,
             "lng": 5.22408
-        }
+        },
+        "province": "Provincie Noord-Holland",
+        "waterBoards": ["Waterschap Amstel, Gooi en Vecht"]
     },
     "Leeuwarden": {
         "type": "gemeente",
@@ -1651,7 +1975,9 @@
         "origin": {
             "year": 2018,
             "municipalities": ["Boarnsterhim", "Leeuwarden", "Leeuwarderadeel"]
-        }
+        },
+        "province": "Provincie Fryslân",
+        "waterBoards": ["Wetterskip Fryslân"]
     },
     "Leiden": {
         "type": "gemeente",
@@ -1660,7 +1986,9 @@
         "center": {
             "lat": 52.15898,
             "lng": 4.4924
-        }
+        },
+        "province": "Provincie Zuid-Holland",
+        "waterBoards": ["Hoogheemraadschap van Rijnland"]
     },
     "Leiderdorp": {
         "type": "gemeente",
@@ -1669,7 +1997,9 @@
         "center": {
             "lat": 52.16166,
             "lng": 4.53168
-        }
+        },
+        "province": "Provincie Zuid-Holland",
+        "waterBoards": ["Hoogheemraadschap van Rijnland"]
     },
     "Leidschendam-Voorburg": {
         "type": "gemeente",
@@ -1682,7 +2012,9 @@
         "origin": {
             "year": 2002,
             "municipalities": ["Stompwijk", "Veur", "Voorburg"]
-        }
+        },
+        "province": "Provincie Zuid-Holland",
+        "waterBoards": ["Hoogheemraadschap van Rijnland", "Hoogheemraadschap van Delfland"]
     },
     "Lelystad": {
         "type": "gemeente",
@@ -1691,7 +2023,9 @@
         "center": {
             "lat": 52.52271,
             "lng": 5.44099
-        }
+        },
+        "province": "Provincie Flevoland",
+        "waterBoards": ["Waterschap Zuiderzeeland"]
     },
     "Leudal": {
         "type": "gemeente",
@@ -1704,7 +2038,9 @@
         "origin": {
             "year": 2007,
             "municipalities": ["Haelen", "Heythuysen", "Hunsel", "Neer", "Roggel", "Roggel en Neer"]
-        }
+        },
+        "province": "Provincie Limburg",
+        "waterBoards": ["Waterschap Limburg"]
     },
     "Leusden": {
         "type": "gemeente",
@@ -1713,7 +2049,9 @@
         "center": {
             "lat": 52.13178,
             "lng": 5.42948
-        }
+        },
+        "province": "Provincie Utrecht",
+        "waterBoards": ["Waterschap Vallei en Veluwe"]
     },
     "Lingewaard": {
         "type": "gemeente",
@@ -1726,7 +2064,9 @@
         "origin": {
             "year": 2001,
             "municipalities": ["Bemmel", "Gendt", "Huissen"]
-        }
+        },
+        "province": "Provincie Gelderland",
+        "waterBoards": ["Waterschap Rivierenland", "Waterschap Rijn en IJssel"]
     },
     "Lisse": {
         "type": "gemeente",
@@ -1735,7 +2075,9 @@
         "center": {
             "lat": 52.26332,
             "lng": 4.55644
-        }
+        },
+        "province": "Provincie Zuid-Holland",
+        "waterBoards": ["Hoogheemraadschap van Rijnland"]
     },
     "Lochem": {
         "type": "gemeente",
@@ -1748,7 +2090,9 @@
         "origin": {
             "year": 2005,
             "municipalities": ["Gorssel", "Lochem"]
-        }
+        },
+        "province": "Provincie Gelderland",
+        "waterBoards": ["Waterschap Rijn en IJssel"]
     },
     "Loon op Zand": {
         "type": "gemeente",
@@ -1757,7 +2101,9 @@
         "center": {
             "lat": 51.62701,
             "lng": 5.07389
-        }
+        },
+        "province": "Provincie Noord-Brabant",
+        "waterBoards": ["Waterschap Brabantse Delta", "Waterschap De Dommel"]
     },
     "Lopik": {
         "type": "gemeente",
@@ -1766,7 +2112,9 @@
         "center": {
             "lat": 51.97155,
             "lng": 4.95087
-        }
+        },
+        "province": "Provincie Utrecht",
+        "waterBoards": ["Hoogheemraadschap De Stichtse Rijnlanden"]
     },
     "Losser": {
         "type": "gemeente",
@@ -1775,7 +2123,9 @@
         "center": {
             "lat": 52.26392,
             "lng": 7.00313
-        }
+        },
+        "province": "Provincie Overijssel",
+        "waterBoards": ["Waterschap Vechtstromen"]
     },
     "Maasdriel": {
         "type": "gemeente",
@@ -1784,7 +2134,9 @@
         "center": {
             "lat": 51.77308,
             "lng": 5.33995
-        }
+        },
+        "province": "Provincie Gelderland",
+        "waterBoards": ["Waterschap Rivierenland"]
     },
     "Maasgouw": {
         "type": "gemeente",
@@ -1797,7 +2149,9 @@
         "origin": {
             "year": 2007,
             "municipalities": ["Beegden", "Heel", "Maasbracht", "Thorn", "Wessem"]
-        }
+        },
+        "province": "Provincie Limburg",
+        "waterBoards": ["Waterschap Limburg"]
     },
     "Maashorst": {
         "type": "gemeente",
@@ -1810,7 +2164,9 @@
         "origin": {
             "year": 2022,
             "municipalities": ["Landerd", "Schaijk", "Uden", "Zeeland"]
-        }
+        },
+        "province": "Provincie Noord-Brabant",
+        "waterBoards": ["Waterschap Aa en Maas"]
     },
     "Maassluis": {
         "type": "gemeente",
@@ -1819,7 +2175,9 @@
         "center": {
             "lat": 51.92153,
             "lng": 4.25343
-        }
+        },
+        "province": "Provincie Zuid-Holland",
+        "waterBoards": ["Hoogheemraadschap van Delfland"]
     },
     "Maastricht": {
         "type": "gemeente",
@@ -1828,7 +2186,9 @@
         "center": {
             "lat": 50.85187,
             "lng": 5.69592
-        }
+        },
+        "province": "Provincie Limburg",
+        "waterBoards": ["Waterschap Limburg"]
     },
     "Medemblik": {
         "type": "gemeente",
@@ -1841,7 +2201,9 @@
         "origin": {
             "year": 2011,
             "municipalities": ["Andijk", "Medemblik", "Nibbixwoud", "Noorder-Koggenland", "Wervershoof", "Wognum"]
-        }
+        },
+        "province": "Provincie Noord-Holland",
+        "waterBoards": ["Hoogheemraadschap Hollands Noorderkwartier"]
     },
     "Meerssen": {
         "type": "gemeente",
@@ -1850,7 +2212,9 @@
         "center": {
             "lat": 50.88382,
             "lng": 5.75417
-        }
+        },
+        "province": "Provincie Limburg",
+        "waterBoards": ["Waterschap Limburg"]
     },
     "Meierijstad": {
         "type": "gemeente",
@@ -1863,7 +2227,9 @@
         "origin": {
             "year": 2017,
             "municipalities": ["Schijndel", "Sint-Oedenrode", "Veghel"]
-        }
+        },
+        "province": "Provincie Noord-Brabant",
+        "waterBoards": ["Waterschap Aa en Maas", "Waterschap De Dommel"]
     },
     "Meppel": {
         "type": "gemeente",
@@ -1872,7 +2238,9 @@
         "center": {
             "lat": 52.6979,
             "lng": 6.19129
-        }
+        },
+        "province": "Provincie Drenthe",
+        "waterBoards": ["Waterschap Drents Overijsselse Delta"]
     },
     "Middelburg": {
         "type": "gemeente",
@@ -1881,7 +2249,9 @@
         "center": {
             "lat": 51.49848,
             "lng": 3.61161
-        }
+        },
+        "province": "Provincie Zeeland",
+        "waterBoards": ["Waterschap Scheldestromen"]
     },
     "Midden-Delfland": {
         "type": "gemeente",
@@ -1894,7 +2264,9 @@
         "origin": {
             "year": 2004,
             "municipalities": ["Maasland", "Schipluiden"]
-        }
+        },
+        "province": "Provincie Zuid-Holland",
+        "waterBoards": ["Hoogheemraadschap van Delfland"]
     },
     "Midden-Drenthe": {
         "type": "gemeente",
@@ -1907,7 +2279,9 @@
         "origin": {
             "year": 2000,
             "municipalities": ["Beilen", "Smilde", "Westerbork"]
-        }
+        },
+        "province": "Provincie Drenthe",
+        "waterBoards": ["Waterschap Drents Overijsselse Delta", "Waterschap Hunze en Aa's", "Waterschap Noorderzijlvest", "Waterschap Vechtstromen"]
     },
     "Midden-Groningen": {
         "type": "gemeente",
@@ -1920,7 +2294,9 @@
         "origin": {
             "year": 2018,
             "municipalities": ["Hoogezand-Sappemeer", "Menterwolde", "Slochteren"]
-        }
+        },
+        "province": "Provincie Groningen",
+        "waterBoards": ["Waterschap Hunze en Aa's"]
     },
     "Moerdijk": {
         "type": "gemeente",
@@ -1929,7 +2305,9 @@
         "center": {
             "lat": 51.66272,
             "lng": 4.5351
-        }
+        },
+        "province": "Provincie Noord-Brabant",
+        "waterBoards": ["Waterschap Brabantse Delta"]
     },
     "Molenlanden": {
         "type": "gemeente",
@@ -1942,7 +2320,9 @@
         "origin": {
             "year": 2019,
             "municipalities": ["Giessenlanden", "Graafstroom", "Liesveld", "Molenwaard", "Nieuw-Lekkerland"]
-        }
+        },
+        "province": "Provincie Zuid-Holland",
+        "waterBoards": ["Waterschap Rivierenland"]
     },
     "Montferland": {
         "type": "gemeente",
@@ -1955,7 +2335,9 @@
         "origin": {
             "year": 2005,
             "municipalities": ["'s-Heerenberg", "Didam", "Netterden", "Zeddam"]
-        }
+        },
+        "province": "Provincie Gelderland",
+        "waterBoards": ["Waterschap Rijn en IJssel"]
     },
     "Montfoort": {
         "type": "gemeente",
@@ -1964,7 +2346,9 @@
         "center": {
             "lat": 52.04538,
             "lng": 4.94776
-        }
+        },
+        "province": "Provincie Utrecht",
+        "waterBoards": ["Hoogheemraadschap De Stichtse Rijnlanden"]
     },
     "Mook en Middelaar": {
         "type": "gemeente",
@@ -1973,7 +2357,9 @@
         "center": {
             "lat": 51.75232,
             "lng": 5.88366
-        }
+        },
+        "province": "Provincie Limburg",
+        "waterBoards": ["Waterschap Limburg"]
     },
     "Neder-Betuwe": {
         "type": "gemeente",
@@ -1986,7 +2372,9 @@
         "origin": {
             "year": 2002,
             "municipalities": ["Dodewaard", "Echteld", "Kesteren"]
-        }
+        },
+        "province": "Provincie Gelderland",
+        "waterBoards": ["Waterschap Rivierenland"]
     },
     "Nederweert": {
         "type": "gemeente",
@@ -1995,7 +2383,9 @@
         "center": {
             "lat": 51.28529,
             "lng": 5.74842
-        }
+        },
+        "province": "Provincie Limburg",
+        "waterBoards": ["Waterschap Limburg"]
     },
     "Nieuwegein": {
         "type": "gemeente",
@@ -2004,7 +2394,9 @@
         "center": {
             "lat": 52.02942,
             "lng": 5.08424
-        }
+        },
+        "province": "Provincie Utrecht",
+        "waterBoards": ["Hoogheemraadschap De Stichtse Rijnlanden"]
     },
     "Nieuwkoop": {
         "type": "gemeente",
@@ -2017,7 +2409,9 @@
         "origin": {
             "year": 2007,
             "municipalities": ["Nieuwkoop", "Nieuwveen", "Ter Aar"]
-        }
+        },
+        "province": "Provincie Zuid-Holland",
+        "waterBoards": ["Hoogheemraadschap van Rijnland", "Waterschap Amstel, Gooi en Vecht", "Hoogheemraadschap De Stichtse Rijnlanden"]
     },
     "Nijkerk": {
         "type": "gemeente",
@@ -2030,7 +2424,9 @@
         "origin": {
             "year": 2000,
             "municipalities": ["Hoevelaken", "Nijkerk"]
-        }
+        },
+        "province": "Provincie Gelderland",
+        "waterBoards": ["Waterschap Vallei en Veluwe"]
     },
     "Nijmegen": {
         "type": "gemeente",
@@ -2039,7 +2435,9 @@
         "center": {
             "lat": 51.84212,
             "lng": 5.85937
-        }
+        },
+        "province": "Provincie Gelderland",
+        "waterBoards": ["Waterschap Rivierenland"]
     },
     "Nissewaard": {
         "type": "gemeente",
@@ -2052,7 +2450,9 @@
         "origin": {
             "year": 2015,
             "municipalities": ["Bernisse", "Spijkenisse"]
-        }
+        },
+        "province": "Provincie Zuid-Holland",
+        "waterBoards": ["Waterschap Hollandse Delta"]
     },
     "Noardeast-Fryslân": {
         "type": "gemeente",
@@ -2065,7 +2465,9 @@
         "origin": {
             "year": 2019,
             "municipalities": ["Dongeradeel", "Ferwerderadiel", "Kollumerland en Nieuwkruisland"]
-        }
+        },
+        "province": "Provincie Fryslân",
+        "waterBoards": ["Wetterskip Fryslân", "Waterschap Noorderzijlvest"]
     },
     "Noord-Beveland": {
         "type": "gemeente",
@@ -2074,7 +2476,9 @@
         "center": {
             "lat": 51.57396,
             "lng": 3.70378
-        }
+        },
+        "province": "Provincie Zeeland",
+        "waterBoards": ["Waterschap Scheldestromen"]
     },
     "Noordenveld": {
         "type": "gemeente",
@@ -2083,7 +2487,9 @@
         "center": {
             "lat": 53.138,
             "lng": 6.43334
-        }
+        },
+        "province": "Provincie Drenthe",
+        "waterBoards": ["Waterschap Noorderzijlvest", "Waterschap Drents Overijsselse Delta"]
     },
     "Noordoostpolder": {
         "type": "gemeente",
@@ -2092,7 +2498,9 @@
         "center": {
             "lat": 52.71096,
             "lng": 5.75854
-        }
+        },
+        "province": "Provincie Flevoland",
+        "waterBoards": ["Waterschap Zuiderzeeland"]
     },
     "Noordwijk": {
         "type": "gemeente",
@@ -2105,7 +2513,9 @@
         "origin": {
             "year": 2019,
             "municipalities": ["Noordwijk", "Noordwijkerhout"]
-        }
+        },
+        "province": "Provincie Zuid-Holland",
+        "waterBoards": ["Hoogheemraadschap van Rijnland"]
     },
     "Nuenen, Gerwen en Nederwetten": {
         "type": "gemeente",
@@ -2114,7 +2524,9 @@
         "center": {
             "lat": 51.47078,
             "lng": 5.55501
-        }
+        },
+        "province": "Provincie Noord-Brabant",
+        "waterBoards": ["Waterschap De Dommel", "Waterschap Aa en Maas"]
     },
     "Nunspeet": {
         "type": "gemeente",
@@ -2123,7 +2535,9 @@
         "center": {
             "lat": 52.37531,
             "lng": 5.78244
-        }
+        },
+        "province": "Provincie Gelderland",
+        "waterBoards": ["Waterschap Vallei en Veluwe"]
     },
     "Oegstgeest": {
         "type": "gemeente",
@@ -2132,7 +2546,9 @@
         "center": {
             "lat": 52.18261,
             "lng": 4.46722
-        }
+        },
+        "province": "Provincie Zuid-Holland",
+        "waterBoards": ["Hoogheemraadschap van Rijnland"]
     },
     "Oirschot": {
         "type": "gemeente",
@@ -2141,7 +2557,9 @@
         "center": {
             "lat": 51.50456,
             "lng": 5.30754
-        }
+        },
+        "province": "Provincie Noord-Brabant",
+        "waterBoards": ["Waterschap De Dommel"]
     },
     "Oisterwijk": {
         "type": "gemeente",
@@ -2154,7 +2572,9 @@
         "origin": {
             "year": 2021,
             "municipalities": ["Haaren", "Oisterwijk"]
-        }
+        },
+        "province": "Provincie Noord-Brabant",
+        "waterBoards": ["Waterschap De Dommel"]
     },
     "Oldambt": {
         "type": "gemeente",
@@ -2167,7 +2587,9 @@
         "origin": {
             "year": 2010,
             "municipalities": ["Reiderland", "Scheemda", "Winschoten"]
-        }
+        },
+        "province": "Provincie Groningen",
+        "waterBoards": ["Waterschap Hunze en Aa's"]
     },
     "Oldebroek": {
         "type": "gemeente",
@@ -2176,7 +2598,9 @@
         "center": {
             "lat": 52.4458,
             "lng": 5.89928
-        }
+        },
+        "province": "Provincie Gelderland",
+        "waterBoards": ["Waterschap Vallei en Veluwe"]
     },
     "Oldenzaal": {
         "type": "gemeente",
@@ -2185,7 +2609,9 @@
         "center": {
             "lat": 52.3124,
             "lng": 6.92847
-        }
+        },
+        "province": "Provincie Overijssel",
+        "waterBoards": ["Waterschap Vechtstromen"]
     },
     "Olst-Wijhe": {
         "type": "gemeente",
@@ -2198,7 +2624,9 @@
         "origin": {
             "year": 2001,
             "municipalities": ["Olst", "Wijhe"]
-        }
+        },
+        "province": "Provincie Overijssel",
+        "waterBoards": ["Waterschap Drents Overijsselse Delta", "Waterschap Vallei en Veluwe"]
     },
     "Ommen": {
         "type": "gemeente",
@@ -2207,7 +2635,9 @@
         "center": {
             "lat": 52.51852,
             "lng": 6.42337
-        }
+        },
+        "province": "Provincie Overijssel",
+        "waterBoards": ["Waterschap Vechtstromen", "Waterschap Drents Overijsselse Delta"]
     },
     "Oost Gelre": {
         "type": "gemeente",
@@ -2220,7 +2650,9 @@
         "origin": {
             "year": 2005,
             "municipalities": ["Groenlo", "Lichtenvoorde"]
-        }
+        },
+        "province": "Provincie Gelderland",
+        "waterBoards": ["Waterschap Rijn en IJssel"]
     },
     "Oosterhout": {
         "type": "gemeente",
@@ -2229,7 +2661,9 @@
         "center": {
             "lat": 51.64418,
             "lng": 4.85732
-        }
+        },
+        "province": "Provincie Noord-Brabant",
+        "waterBoards": ["Waterschap Brabantse Delta"]
     },
     "Ooststellingwerf": {
         "type": "gemeente",
@@ -2238,7 +2672,9 @@
         "center": {
             "lat": 52.99121,
             "lng": 6.29179
-        }
+        },
+        "province": "Provincie Fryslân",
+        "waterBoards": ["Wetterskip Fryslân"]
     },
     "Oostzaan": {
         "type": "gemeente",
@@ -2247,7 +2683,9 @@
         "center": {
             "lat": 52.44036,
             "lng": 4.87545
-        }
+        },
+        "province": "Provincie Noord-Holland",
+        "waterBoards": ["Hoogheemraadschap Hollands Noorderkwartier"]
     },
     "Opmeer": {
         "type": "gemeente",
@@ -2256,7 +2694,9 @@
         "center": {
             "lat": 52.70544,
             "lng": 4.94266
-        }
+        },
+        "province": "Provincie Noord-Holland",
+        "waterBoards": ["Hoogheemraadschap Hollands Noorderkwartier"]
     },
     "Opsterland": {
         "type": "gemeente",
@@ -2265,7 +2705,9 @@
         "center": {
             "lat": 53.00282,
             "lng": 6.06402
-        }
+        },
+        "province": "Provincie Fryslân",
+        "waterBoards": ["Wetterskip Fryslân", "Waterschap Noorderzijlvest"]
     },
     "Oss": {
         "type": "gemeente",
@@ -2278,7 +2720,9 @@
         "origin": {
             "year": 2011,
             "municipalities": ["Lith", "Oss", "Ravenstein"]
-        }
+        },
+        "province": "Provincie Noord-Brabant",
+        "waterBoards": ["Waterschap Aa en Maas"]
     },
     "Oude IJsselstreek": {
         "type": "gemeente",
@@ -2291,7 +2735,9 @@
         "origin": {
             "year": 2005,
             "municipalities": ["Gendringen", "Terborg", "Varsseveld"]
-        }
+        },
+        "province": "Provincie Gelderland",
+        "waterBoards": ["Waterschap Rijn en IJssel"]
     },
     "Ouder-Amstel": {
         "type": "gemeente",
@@ -2300,7 +2746,9 @@
         "center": {
             "lat": 52.29516,
             "lng": 4.91612
-        }
+        },
+        "province": "Provincie Noord-Holland",
+        "waterBoards": ["Waterschap Amstel, Gooi en Vecht"]
     },
     "Oudewater": {
         "type": "gemeente",
@@ -2309,7 +2757,9 @@
         "center": {
             "lat": 52.02284,
             "lng": 4.87088
-        }
+        },
+        "province": "Provincie Utrecht",
+        "waterBoards": ["Hoogheemraadschap De Stichtse Rijnlanden"]
     },
     "Overbetuwe": {
         "type": "gemeente",
@@ -2322,7 +2772,9 @@
         "origin": {
             "year": 2001,
             "municipalities": ["Elst", "Gendt", "Herveld", "Huissen", "Valburg"]
-        }
+        },
+        "province": "Provincie Gelderland",
+        "waterBoards": ["Waterschap Rivierenland"]
     },
     "Papendrecht": {
         "type": "gemeente",
@@ -2331,7 +2783,9 @@
         "center": {
             "lat": 51.82586,
             "lng": 4.68333
-        }
+        },
+        "province": "Provincie Zuid-Holland",
+        "waterBoards": ["Waterschap Rivierenland"]
     },
     "Peel en Maas": {
         "type": "gemeente",
@@ -2344,7 +2798,9 @@
         "origin": {
             "year": 2010,
             "municipalities": ["Helden", "Kessel", "Maasbree", "Meijel"]
-        }
+        },
+        "province": "Provincie Limburg",
+        "waterBoards": ["Waterschap Limburg"]
     },
     "Pekela": {
         "type": "gemeente",
@@ -2353,7 +2809,9 @@
         "center": {
             "lat": 53.10405,
             "lng": 7.00797
-        }
+        },
+        "province": "Provincie Groningen",
+        "waterBoards": ["Waterschap Hunze en Aa's"]
     },
     "Pijnacker-Nootdorp": {
         "type": "gemeente",
@@ -2366,7 +2824,9 @@
         "origin": {
             "year": 2002,
             "municipalities": ["Nootdorp", "Pijnacker"]
-        }
+        },
+        "province": "Provincie Zuid-Holland",
+        "waterBoards": ["Hoogheemraadschap van Delfland"]
     },
     "Purmerend": {
         "type": "gemeente",
@@ -2379,7 +2839,9 @@
         "origin": {
             "year": 2022,
             "municipalities": ["Beemster", "Purmerend"]
-        }
+        },
+        "province": "Provincie Noord-Holland",
+        "waterBoards": ["Hoogheemraadschap Hollands Noorderkwartier"]
     },
     "Putten": {
         "type": "gemeente",
@@ -2388,7 +2850,9 @@
         "center": {
             "lat": 52.26097,
             "lng": 5.61025
-        }
+        },
+        "province": "Provincie Gelderland",
+        "waterBoards": ["Waterschap Vallei en Veluwe"]
     },
     "Raalte": {
         "type": "gemeente",
@@ -2401,7 +2865,9 @@
         "origin": {
             "year": 2001,
             "municipalities": ["Heino", "Raalte"]
-        }
+        },
+        "province": "Provincie Overijssel",
+        "waterBoards": ["Waterschap Drents Overijsselse Delta"]
     },
     "Reimerswaal": {
         "type": "gemeente",
@@ -2410,7 +2876,9 @@
         "center": {
             "lat": 51.43062,
             "lng": 4.11212
-        }
+        },
+        "province": "Provincie Zeeland",
+        "waterBoards": ["Waterschap Scheldestromen", "Waterschap Brabantse Delta"]
     },
     "Renkum": {
         "type": "gemeente",
@@ -2419,7 +2887,9 @@
         "center": {
             "lat": 51.97272,
             "lng": 5.73099
-        }
+        },
+        "province": "Provincie Gelderland",
+        "waterBoards": ["Waterschap Vallei en Veluwe"]
     },
     "Renswoude": {
         "type": "gemeente",
@@ -2428,7 +2898,9 @@
         "center": {
             "lat": 52.07472,
             "lng": 5.53773
-        }
+        },
+        "province": "Provincie Utrecht",
+        "waterBoards": ["Waterschap Vallei en Veluwe"]
     },
     "Reusel-De Mierden": {
         "type": "gemeente",
@@ -2437,7 +2909,9 @@
         "center": {
             "lat": 51.36247,
             "lng": 5.16263
-        }
+        },
+        "province": "Provincie Noord-Brabant",
+        "waterBoards": ["Waterschap De Dommel"]
     },
     "Rheden": {
         "type": "gemeente",
@@ -2446,7 +2920,9 @@
         "center": {
             "lat": 52.01089,
             "lng": 6.03065
-        }
+        },
+        "province": "Provincie Gelderland",
+        "waterBoards": ["Waterschap Rijn en IJssel", "Waterschap Vallei en Veluwe"]
     },
     "Rhenen": {
         "type": "gemeente",
@@ -2455,7 +2931,9 @@
         "center": {
             "lat": 51.9573,
             "lng": 5.56989
-        }
+        },
+        "province": "Provincie Utrecht",
+        "waterBoards": ["Waterschap Vallei en Veluwe", "Hoogheemraadschap De Stichtse Rijnlanden"]
     },
     "Ridderkerk": {
         "type": "gemeente",
@@ -2464,7 +2942,9 @@
         "center": {
             "lat": 51.87065,
             "lng": 4.60227
-        }
+        },
+        "province": "Provincie Zuid-Holland",
+        "waterBoards": ["Waterschap Hollandse Delta"]
     },
     "Rijssen-Holten": {
         "type": "gemeente",
@@ -2477,7 +2957,9 @@
         "origin": {
             "year": 2003,
             "municipalities": ["Holten", "Rijssen"]
-        }
+        },
+        "province": "Provincie Overijssel",
+        "waterBoards": ["Waterschap Vechtstromen", "Waterschap Drents Overijsselse Delta", "Waterschap Rijn en IJssel"]
     },
     "Rijswijk": {
         "type": "gemeente",
@@ -2486,7 +2968,9 @@
         "center": {
             "lat": 52.03991,
             "lng": 4.31396
-        }
+        },
+        "province": "Provincie Zuid-Holland",
+        "waterBoards": ["Hoogheemraadschap van Delfland"]
     },
     "Roerdalen": {
         "type": "gemeente",
@@ -2499,7 +2983,9 @@
         "origin": {
             "year": 2007,
             "municipalities": ["Ambt Montfort", "Sint Odiliënberg"]
-        }
+        },
+        "province": "Provincie Limburg",
+        "waterBoards": ["Waterschap Limburg"]
     },
     "Roermond": {
         "type": "gemeente",
@@ -2512,7 +2998,9 @@
         "origin": {
             "year": 2007,
             "municipalities": ["Roermond", "Swalmen"]
-        }
+        },
+        "province": "Provincie Limburg",
+        "waterBoards": ["Waterschap Limburg"]
     },
     "Roosendaal": {
         "type": "gemeente",
@@ -2521,7 +3009,9 @@
         "center": {
             "lat": 51.53309,
             "lng": 4.45624
-        }
+        },
+        "province": "Provincie Noord-Brabant",
+        "waterBoards": ["Waterschap Brabantse Delta"]
     },
     "Rotterdam": {
         "type": "gemeente",
@@ -2534,7 +3024,9 @@
         "origin": {
             "year": 2010,
             "municipalities": ["Rotterdam", "Rozenburg"]
-        }
+        },
+        "province": "Provincie Zuid-Holland",
+        "waterBoards": ["Waterschap Hollandse Delta", "Hoogheemraadschap van Schieland en de Krimpenerwaard", "Hoogheemraadschap van Delfland"]
     },
     "Rozendaal": {
         "type": "gemeente",
@@ -2543,7 +3035,9 @@
         "center": {
             "lat": 52.00749,
             "lng": 5.96343
-        }
+        },
+        "province": "Provincie Gelderland",
+        "waterBoards": ["Waterschap Rijn en IJssel", "Waterschap Vallei en Veluwe"]
     },
     "Rucphen": {
         "type": "gemeente",
@@ -2552,7 +3046,9 @@
         "center": {
             "lat": 51.53285,
             "lng": 4.55973
-        }
+        },
+        "province": "Provincie Noord-Brabant",
+        "waterBoards": ["Waterschap Brabantse Delta"]
     },
     "Schagen": {
         "type": "gemeente",
@@ -2565,7 +3061,9 @@
         "origin": {
             "year": 2013,
             "municipalities": ["Harenkarspel", "Schagen", "Zijpe"]
-        }
+        },
+        "province": "Provincie Noord-Holland",
+        "waterBoards": ["Hoogheemraadschap Hollands Noorderkwartier"]
     },
     "Scherpenzeel": {
         "type": "gemeente",
@@ -2574,7 +3072,9 @@
         "center": {
             "lat": 52.07961,
             "lng": 5.48936
-        }
+        },
+        "province": "Provincie Gelderland",
+        "waterBoards": ["Waterschap Vallei en Veluwe"]
     },
     "Schiedam": {
         "type": "gemeente",
@@ -2583,7 +3083,9 @@
         "center": {
             "lat": 51.91823,
             "lng": 4.39682
-        }
+        },
+        "province": "Provincie Zuid-Holland",
+        "waterBoards": ["Hoogheemraadschap van Delfland"]
     },
     "Schiermonnikoog": {
         "type": "gemeente",
@@ -2592,7 +3094,9 @@
         "center": {
             "lat": 53.47911,
             "lng": 6.16044
-        }
+        },
+        "province": "Provincie Fryslân",
+        "waterBoards": ["Wetterskip Fryslân", "Waterschap Noorderzijlvest"]
     },
     "Schouwen-Duiveland": {
         "type": "gemeente",
@@ -2601,7 +3105,9 @@
         "center": {
             "lat": 51.65055,
             "lng": 3.91966
-        }
+        },
+        "province": "Provincie Zeeland",
+        "waterBoards": ["Waterschap Scheldestromen"]
     },
     "Simpelveld": {
         "type": "gemeente",
@@ -2610,7 +3116,9 @@
         "center": {
             "lat": 50.83526,
             "lng": 5.98221
-        }
+        },
+        "province": "Provincie Limburg",
+        "waterBoards": ["Waterschap Limburg"]
     },
     "Sint-Michielsgestel": {
         "type": "gemeente",
@@ -2619,7 +3127,9 @@
         "center": {
             "lat": 51.63946,
             "lng": 5.35181
-        }
+        },
+        "province": "Provincie Noord-Brabant",
+        "waterBoards": ["Waterschap De Dommel", "Waterschap Aa en Maas"]
     },
     "Sittard-Geleen": {
         "type": "gemeente",
@@ -2632,7 +3142,9 @@
         "origin": {
             "year": 2001,
             "municipalities": ["Born", "Geleen", "Sittard"]
-        }
+        },
+        "province": "Provincie Limburg",
+        "waterBoards": ["Waterschap Limburg"]
     },
     "Sliedrecht": {
         "type": "gemeente",
@@ -2641,7 +3153,9 @@
         "center": {
             "lat": 51.82213,
             "lng": 4.77157
-        }
+        },
+        "province": "Provincie Zuid-Holland",
+        "waterBoards": ["Waterschap Rivierenland"]
     },
     "Sluis": {
         "type": "gemeente",
@@ -2654,7 +3168,9 @@
         "origin": {
             "year": 2003,
             "municipalities": ["Aardenburg", "Oostburg", "Sluis-Aardenburg"]
-        }
+        },
+        "province": "Provincie Zeeland",
+        "waterBoards": ["Waterschap Scheldestromen"]
     },
     "Smallingerland": {
         "type": "gemeente",
@@ -2663,7 +3179,9 @@
         "center": {
             "lat": 53.10663,
             "lng": 6.09632
-        }
+        },
+        "province": "Provincie Fryslân",
+        "waterBoards": ["Wetterskip Fryslân", "Waterschap Noorderzijlvest"]
     },
     "Soest": {
         "type": "gemeente",
@@ -2672,7 +3190,9 @@
         "center": {
             "lat": 52.16496,
             "lng": 5.30622
-        }
+        },
+        "province": "Provincie Utrecht",
+        "waterBoards": ["Waterschap Vallei en Veluwe"]
     },
     "Someren": {
         "type": "gemeente",
@@ -2681,7 +3201,9 @@
         "center": {
             "lat": 51.38587,
             "lng": 5.71281
-        }
+        },
+        "province": "Provincie Noord-Brabant",
+        "waterBoards": ["Waterschap Aa en Maas", "Waterschap De Dommel"]
     },
     "Son en Breugel": {
         "type": "gemeente",
@@ -2690,7 +3212,9 @@
         "center": {
             "lat": 51.51119,
             "lng": 5.49358
-        }
+        },
+        "province": "Provincie Noord-Brabant",
+        "waterBoards": ["Waterschap De Dommel"]
     },
     "Stadskanaal": {
         "type": "gemeente",
@@ -2699,7 +3223,9 @@
         "center": {
             "lat": 52.9873,
             "lng": 6.95203
-        }
+        },
+        "province": "Provincie Groningen",
+        "waterBoards": ["Waterschap Hunze en Aa's"]
     },
     "Staphorst": {
         "type": "gemeente",
@@ -2708,7 +3234,9 @@
         "center": {
             "lat": 52.64402,
             "lng": 6.21074
-        }
+        },
+        "province": "Provincie Overijssel",
+        "waterBoards": ["Waterschap Drents Overijsselse Delta"]
     },
     "Stede Broec": {
         "type": "gemeente",
@@ -2717,7 +3245,9 @@
         "center": {
             "lat": 52.69762,
             "lng": 5.23528
-        }
+        },
+        "province": "Provincie Noord-Holland",
+        "waterBoards": ["Hoogheemraadschap Hollands Noorderkwartier"]
     },
     "Steenbergen": {
         "type": "gemeente",
@@ -2726,7 +3256,9 @@
         "center": {
             "lat": 51.58777,
             "lng": 4.32157
-        }
+        },
+        "province": "Provincie Noord-Brabant",
+        "waterBoards": ["Waterschap Brabantse Delta"]
     },
     "Steenwijkerland": {
         "type": "gemeente",
@@ -2739,7 +3271,9 @@
         "origin": {
             "year": 2001,
             "municipalities": ["Blankenham", "Blokzijl", "Brederwiede", "Giethoorn", "Kuinre", "Oldemarkt", "Vollenhove", "Wanneperveen"]
-        }
+        },
+        "province": "Provincie Overijssel",
+        "waterBoards": ["Waterschap Drents Overijsselse Delta", "Waterschap Zuiderzeeland"]
     },
     "Stein": {
         "type": "gemeente",
@@ -2748,7 +3282,9 @@
         "center": {
             "lat": 50.96769,
             "lng": 5.76482
-        }
+        },
+        "province": "Provincie Limburg",
+        "waterBoards": ["Waterschap Limburg"]
     },
     "Stichtse Vecht": {
         "type": "gemeente",
@@ -2761,7 +3297,9 @@
         "origin": {
             "year": 2011,
             "municipalities": ["Breukelen", "Loenen", "Maarssen"]
-        }
+        },
+        "province": "Provincie Utrecht",
+        "waterBoards": ["Waterschap Amstel, Gooi en Vecht", "Hoogheemraadschap De Stichtse Rijnlanden"]
     },
     "Súdwest-Fryslân": {
         "type": "gemeente",
@@ -2774,7 +3312,9 @@
         "origin": {
             "year": 2018,
             "municipalities": ["Bolsward", "Littenseradiel", "Nijefurd", "Sneek", "Súdwest-Fryslân", "Wymbritseradiel", "Wûnseradiel"]
-        }
+        },
+        "province": "Provincie Fryslân",
+        "waterBoards": ["Wetterskip Fryslân"]
     },
     "Terneuzen": {
         "type": "gemeente",
@@ -2787,7 +3327,9 @@
         "origin": {
             "year": 2003,
             "municipalities": ["Axel", "Sas van Gent", "Terneuzen", "Zaamslag"]
-        }
+        },
+        "province": "Provincie Zeeland",
+        "waterBoards": ["Waterschap Scheldestromen"]
     },
     "Terschelling": {
         "type": "gemeente",
@@ -2796,7 +3338,9 @@
         "center": {
             "lat": 53.38297,
             "lng": 5.28507
-        }
+        },
+        "province": "Provincie Fryslân",
+        "waterBoards": ["Wetterskip Fryslân"]
     },
     "Texel": {
         "type": "gemeente",
@@ -2805,7 +3349,9 @@
         "center": {
             "lat": 53.0543,
             "lng": 4.79846
-        }
+        },
+        "province": "Provincie Noord-Holland",
+        "waterBoards": ["Hoogheemraadschap Hollands Noorderkwartier"]
     },
     "Teylingen": {
         "type": "gemeente",
@@ -2818,7 +3364,9 @@
         "origin": {
             "year": 2006,
             "municipalities": ["Sassenheim", "Voorhout", "Warmond"]
-        }
+        },
+        "province": "Provincie Zuid-Holland",
+        "waterBoards": ["Hoogheemraadschap van Rijnland"]
     },
     "Tholen": {
         "type": "gemeente",
@@ -2827,7 +3375,9 @@
         "center": {
             "lat": 51.54922,
             "lng": 4.07736
-        }
+        },
+        "province": "Provincie Zeeland",
+        "waterBoards": ["Waterschap Scheldestromen", "Waterschap Brabantse Delta"]
     },
     "Tiel": {
         "type": "gemeente",
@@ -2836,7 +3386,9 @@
         "center": {
             "lat": 51.88757,
             "lng": 5.43079
-        }
+        },
+        "province": "Provincie Gelderland",
+        "waterBoards": ["Waterschap Rivierenland"]
     },
     "Tilburg": {
         "type": "gemeente",
@@ -2845,7 +3397,9 @@
         "center": {
             "lat": 51.5585,
             "lng": 5.08875
-        }
+        },
+        "province": "Provincie Noord-Brabant",
+        "waterBoards": ["Waterschap De Dommel", "Waterschap Brabantse Delta"]
     },
     "Tubbergen": {
         "type": "gemeente",
@@ -2854,7 +3408,9 @@
         "center": {
             "lat": 52.40605,
             "lng": 6.78183
-        }
+        },
+        "province": "Provincie Overijssel",
+        "waterBoards": ["Waterschap Vechtstromen"]
     },
     "Twenterand": {
         "type": "gemeente",
@@ -2867,7 +3423,9 @@
         "origin": {
             "year": 2001,
             "municipalities": ["Den Ham", "Vriezenveen"]
-        }
+        },
+        "province": "Provincie Overijssel",
+        "waterBoards": ["Waterschap Vechtstromen"]
     },
     "Tynaarlo": {
         "type": "gemeente",
@@ -2876,7 +3434,9 @@
         "center": {
             "lat": 53.13734,
             "lng": 6.56024
-        }
+        },
+        "province": "Provincie Drenthe",
+        "waterBoards": ["Waterschap Hunze en Aa's", "Waterschap Noorderzijlvest"]
     },
     "Tytsjerksteradiel": {
         "type": "gemeente",
@@ -2885,7 +3445,9 @@
         "center": {
             "lat": 53.1853,
             "lng": 5.98886
-        }
+        },
+        "province": "Provincie Fryslân",
+        "waterBoards": ["Wetterskip Fryslân"]
     },
     "Uitgeest": {
         "type": "gemeente",
@@ -2894,7 +3456,9 @@
         "center": {
             "lat": 52.52894,
             "lng": 4.71507
-        }
+        },
+        "province": "Provincie Noord-Holland",
+        "waterBoards": ["Hoogheemraadschap Hollands Noorderkwartier"]
     },
     "Uithoorn": {
         "type": "gemeente",
@@ -2903,7 +3467,9 @@
         "center": {
             "lat": 52.24513,
             "lng": 4.82647
-        }
+        },
+        "province": "Provincie Noord-Holland",
+        "waterBoards": ["Waterschap Amstel, Gooi en Vecht"]
     },
     "Urk": {
         "type": "gemeente",
@@ -2912,7 +3478,9 @@
         "center": {
             "lat": 52.66213,
             "lng": 5.59351
-        }
+        },
+        "province": "Provincie Flevoland",
+        "waterBoards": ["Waterschap Zuiderzeeland"]
     },
     "Utrecht": {
         "type": "gemeente",
@@ -2925,7 +3493,9 @@
         "origin": {
             "year": 2001,
             "municipalities": ["Haarzuilens", "Utrecht", "Vleuten-De Meern"]
-        }
+        },
+        "province": "Provincie Utrecht",
+        "waterBoards": ["Hoogheemraadschap De Stichtse Rijnlanden", "Waterschap Amstel, Gooi en Vecht"]
     },
     "Utrechtse Heuvelrug": {
         "type": "gemeente",
@@ -2938,7 +3508,9 @@
         "origin": {
             "year": 2006,
             "municipalities": ["Amerongen", "Doorn", "Driebergen-Rijsenburg", "Leersum", "Maarn"]
-        }
+        },
+        "province": "Provincie Utrecht",
+        "waterBoards": ["Hoogheemraadschap De Stichtse Rijnlanden", "Waterschap Vallei en Veluwe"]
     },
     "Vaals": {
         "type": "gemeente",
@@ -2947,7 +3519,9 @@
         "center": {
             "lat": 50.77297,
             "lng": 6.01337
-        }
+        },
+        "province": "Provincie Limburg",
+        "waterBoards": ["Waterschap Limburg"]
     },
     "Valkenburg aan de Geul": {
         "type": "gemeente",
@@ -2956,7 +3530,9 @@
         "center": {
             "lat": 50.86452,
             "lng": 5.83241
-        }
+        },
+        "province": "Provincie Limburg",
+        "waterBoards": ["Waterschap Limburg"]
     },
     "Valkenswaard": {
         "type": "gemeente",
@@ -2965,7 +3541,9 @@
         "center": {
             "lat": 51.34992,
             "lng": 5.46062
-        }
+        },
+        "province": "Provincie Noord-Brabant",
+        "waterBoards": ["Waterschap De Dommel"]
     },
     "Veendam": {
         "type": "gemeente",
@@ -2974,7 +3552,9 @@
         "center": {
             "lat": 53.10435,
             "lng": 6.87488
-        }
+        },
+        "province": "Provincie Groningen",
+        "waterBoards": ["Waterschap Hunze en Aa's"]
     },
     "Veenendaal": {
         "type": "gemeente",
@@ -2983,7 +3563,9 @@
         "center": {
             "lat": 52.02889,
             "lng": 5.55756
-        }
+        },
+        "province": "Provincie Utrecht",
+        "waterBoards": ["Waterschap Vallei en Veluwe"]
     },
     "Veere": {
         "type": "gemeente",
@@ -2992,7 +3574,9 @@
         "center": {
             "lat": 51.54196,
             "lng": 3.66744
-        }
+        },
+        "province": "Provincie Zeeland",
+        "waterBoards": ["Waterschap Scheldestromen"]
     },
     "Veldhoven": {
         "type": "gemeente",
@@ -3001,7 +3585,9 @@
         "center": {
             "lat": 51.41997,
             "lng": 5.40665
-        }
+        },
+        "province": "Provincie Noord-Brabant",
+        "waterBoards": ["Waterschap De Dommel"]
     },
     "Velsen": {
         "type": "gemeente",
@@ -3010,7 +3596,9 @@
         "center": {
             "lat": 52.46757,
             "lng": 4.60759
-        }
+        },
+        "province": "Provincie Noord-Holland",
+        "waterBoards": ["Hoogheemraadschap van Rijnland", "Hoogheemraadschap Hollands Noorderkwartier"]
     },
     "Venlo": {
         "type": "gemeente",
@@ -3023,7 +3611,9 @@
         "origin": {
             "year": 2001,
             "municipalities": ["Belfeld", "Tegelen", "Venlo"]
-        }
+        },
+        "province": "Provincie Limburg",
+        "waterBoards": ["Waterschap Limburg"]
     },
     "Venray": {
         "type": "gemeente",
@@ -3036,7 +3626,9 @@
         "origin": {
             "year": 2010,
             "municipalities": ["Blitterswijck", "Geijsteren", "Venray", "Wanssum"]
-        }
+        },
+        "province": "Provincie Limburg",
+        "waterBoards": ["Waterschap Limburg"]
     },
     "Vijfheerenlanden": {
         "type": "gemeente",
@@ -3049,7 +3641,9 @@
         "origin": {
             "year": 2019,
             "municipalities": ["Leerdam", "Vianen", "Zederik"]
-        }
+        },
+        "province": "Provincie Utrecht",
+        "waterBoards": ["Waterschap Rivierenland"]
     },
     "Vlaardingen": {
         "type": "gemeente",
@@ -3058,7 +3652,9 @@
         "center": {
             "lat": 51.90797,
             "lng": 4.34277
-        }
+        },
+        "province": "Provincie Zuid-Holland",
+        "waterBoards": ["Hoogheemraadschap van Delfland"]
     },
     "Vlieland": {
         "type": "gemeente",
@@ -3067,7 +3663,9 @@
         "center": {
             "lat": 53.29544,
             "lng": 5.06719
-        }
+        },
+        "province": "Provincie Fryslân",
+        "waterBoards": ["Wetterskip Fryslân"]
     },
     "Vlissingen": {
         "type": "gemeente",
@@ -3076,7 +3674,9 @@
         "center": {
             "lat": 51.44157,
             "lng": 3.57602
-        }
+        },
+        "province": "Provincie Zeeland",
+        "waterBoards": ["Waterschap Scheldestromen"]
     },
     "Voerendaal": {
         "type": "gemeente",
@@ -3085,7 +3685,9 @@
         "center": {
             "lat": 50.88203,
             "lng": 5.92708
-        }
+        },
+        "province": "Provincie Limburg",
+        "waterBoards": ["Waterschap Limburg"]
     },
     "Voorne aan Zee": {
         "type": "gemeente",
@@ -3098,7 +3700,9 @@
         "origin": {
             "year": 2023,
             "municipalities": ["Brielle", "Hellevoetsluis", "Westvoorne"]
-        }
+        },
+        "province": "Provincie Zuid-Holland",
+        "waterBoards": ["Waterschap Hollandse Delta"]
     },
     "Voorschoten": {
         "type": "gemeente",
@@ -3107,7 +3711,9 @@
         "center": {
             "lat": 52.1251,
             "lng": 4.44688
-        }
+        },
+        "province": "Provincie Zuid-Holland",
+        "waterBoards": ["Hoogheemraadschap van Rijnland"]
     },
     "Voorst": {
         "type": "gemeente",
@@ -3116,7 +3722,9 @@
         "center": {
             "lat": 52.23626,
             "lng": 6.10504
-        }
+        },
+        "province": "Provincie Gelderland",
+        "waterBoards": ["Waterschap Vallei en Veluwe"]
     },
     "Vught": {
         "type": "gemeente",
@@ -3125,7 +3733,9 @@
         "center": {
             "lat": 51.65844,
             "lng": 5.2984
-        }
+        },
+        "province": "Provincie Noord-Brabant",
+        "waterBoards": ["Waterschap De Dommel", "Waterschap Aa en Maas"]
     },
     "Waadhoeke": {
         "type": "gemeente",
@@ -3138,7 +3748,9 @@
         "origin": {
             "year": 2018,
             "municipalities": ["Franekeradeel", "Menameradiel", "het Bildt"]
-        }
+        },
+        "province": "Provincie Fryslân",
+        "waterBoards": ["Wetterskip Fryslân"]
     },
     "Waalre": {
         "type": "gemeente",
@@ -3147,7 +3759,9 @@
         "center": {
             "lat": 51.38695,
             "lng": 5.44742
-        }
+        },
+        "province": "Provincie Noord-Brabant",
+        "waterBoards": ["Waterschap De Dommel"]
     },
     "Waalwijk": {
         "type": "gemeente",
@@ -3156,7 +3770,9 @@
         "center": {
             "lat": 51.68844,
             "lng": 5.06189
-        }
+        },
+        "province": "Provincie Noord-Brabant",
+        "waterBoards": ["Waterschap Brabantse Delta", "Waterschap Aa en Maas"]
     },
     "Waddinxveen": {
         "type": "gemeente",
@@ -3165,7 +3781,9 @@
         "center": {
             "lat": 52.04501,
             "lng": 4.64812
-        }
+        },
+        "province": "Provincie Zuid-Holland",
+        "waterBoards": ["Hoogheemraadschap van Rijnland", "Hoogheemraadschap van Schieland en de Krimpenerwaard"]
     },
     "Wageningen": {
         "type": "gemeente",
@@ -3174,7 +3792,9 @@
         "center": {
             "lat": 51.96489,
             "lng": 5.66274
-        }
+        },
+        "province": "Provincie Gelderland",
+        "waterBoards": ["Waterschap Vallei en Veluwe", "Waterschap Rivierenland"]
     },
     "Wassenaar": {
         "type": "gemeente",
@@ -3183,7 +3803,9 @@
         "center": {
             "lat": 52.14287,
             "lng": 4.40109
-        }
+        },
+        "province": "Provincie Zuid-Holland",
+        "waterBoards": ["Hoogheemraadschap van Rijnland", "Hoogheemraadschap van Delfland"]
     },
     "Waterland": {
         "type": "gemeente",
@@ -3192,7 +3814,9 @@
         "center": {
             "lat": 52.44773,
             "lng": 5.04028
-        }
+        },
+        "province": "Provincie Noord-Holland",
+        "waterBoards": ["Hoogheemraadschap Hollands Noorderkwartier"]
     },
     "Weert": {
         "type": "gemeente",
@@ -3201,7 +3825,9 @@
         "center": {
             "lat": 51.25342,
             "lng": 5.70648
-        }
+        },
+        "province": "Provincie Limburg",
+        "waterBoards": ["Waterschap Limburg"]
     },
     "West Betuwe": {
         "type": "gemeente",
@@ -3214,7 +3840,9 @@
         "origin": {
             "year": 2019,
             "municipalities": ["Geldermalsen", "Lingewaal", "Neerijnen"]
-        }
+        },
+        "province": "Provincie Gelderland",
+        "waterBoards": ["Waterschap Rivierenland"]
     },
     "West Maas en Waal": {
         "type": "gemeente",
@@ -3223,7 +3851,9 @@
         "center": {
             "lat": 51.88214,
             "lng": 5.51481
-        }
+        },
+        "province": "Provincie Gelderland",
+        "waterBoards": ["Waterschap Rivierenland"]
     },
     "Westerkwartier": {
         "type": "gemeente",
@@ -3236,7 +3866,9 @@
         "origin": {
             "year": 2019,
             "municipalities": ["Grootegast", "Leek", "Marum", "Zuidhorn"]
-        }
+        },
+        "province": "Provincie Groningen",
+        "waterBoards": ["Waterschap Noorderzijlvest", "Wetterskip Fryslân"]
     },
     "Westerveld": {
         "type": "gemeente",
@@ -3245,7 +3877,9 @@
         "center": {
             "lat": 52.83327,
             "lng": 6.36743
-        }
+        },
+        "province": "Provincie Drenthe",
+        "waterBoards": ["Waterschap Drents Overijsselse Delta"]
     },
     "Westervoort": {
         "type": "gemeente",
@@ -3254,7 +3888,9 @@
         "center": {
             "lat": 51.95563,
             "lng": 5.9729
-        }
+        },
+        "province": "Provincie Gelderland",
+        "waterBoards": ["Waterschap Rijn en IJssel"]
     },
     "Westerwolde": {
         "type": "gemeente",
@@ -3267,7 +3903,9 @@
         "origin": {
             "year": 2018,
             "municipalities": ["Bellingwedde", "Vlagtwedde"]
-        }
+        },
+        "province": "Provincie Groningen",
+        "waterBoards": ["Waterschap Hunze en Aa's"]
     },
     "Westland": {
         "type": "gemeente",
@@ -3280,7 +3918,9 @@
         "origin": {
             "year": 2004,
             "municipalities": ["'s-Gravenzande", "De Lier", "Monster", "Naaldwijk", "Wateringen"]
-        }
+        },
+        "province": "Provincie Zuid-Holland",
+        "waterBoards": ["Hoogheemraadschap van Delfland"]
     },
     "Weststellingwerf": {
         "type": "gemeente",
@@ -3289,7 +3929,9 @@
         "center": {
             "lat": 52.87713,
             "lng": 6.00455
-        }
+        },
+        "province": "Provincie Fryslân",
+        "waterBoards": ["Wetterskip Fryslân", "Waterschap Drents Overijsselse Delta"]
     },
     "Wierden": {
         "type": "gemeente",
@@ -3298,7 +3940,9 @@
         "center": {
             "lat": 52.35958,
             "lng": 6.59237
-        }
+        },
+        "province": "Provincie Overijssel",
+        "waterBoards": ["Waterschap Vechtstromen"]
     },
     "Wijchen": {
         "type": "gemeente",
@@ -3307,7 +3951,9 @@
         "center": {
             "lat": 51.80722,
             "lng": 5.72613
-        }
+        },
+        "province": "Provincie Gelderland",
+        "waterBoards": ["Waterschap Rivierenland"]
     },
     "Wijk bij Duurstede": {
         "type": "gemeente",
@@ -3316,7 +3962,9 @@
         "center": {
             "lat": 51.97261,
             "lng": 5.34591
-        }
+        },
+        "province": "Provincie Utrecht",
+        "waterBoards": ["Hoogheemraadschap De Stichtse Rijnlanden"]
     },
     "Winterswijk": {
         "type": "gemeente",
@@ -3325,7 +3973,9 @@
         "center": {
             "lat": 51.97152,
             "lng": 6.72138
-        }
+        },
+        "province": "Provincie Gelderland",
+        "waterBoards": ["Waterschap Rijn en IJssel"]
     },
     "Woensdrecht": {
         "type": "gemeente",
@@ -3334,7 +3984,9 @@
         "center": {
             "lat": 51.42967,
             "lng": 4.30225
-        }
+        },
+        "province": "Provincie Noord-Brabant",
+        "waterBoards": ["Waterschap Brabantse Delta", "Waterschap Scheldestromen"]
     },
     "Woerden": {
         "type": "gemeente",
@@ -3347,7 +3999,9 @@
         "origin": {
             "year": 2001,
             "municipalities": ["Harmelen", "Woerden"]
-        }
+        },
+        "province": "Provincie Utrecht",
+        "waterBoards": ["Hoogheemraadschap De Stichtse Rijnlanden"]
     },
     "Wormerland": {
         "type": "gemeente",
@@ -3356,7 +4010,9 @@
         "center": {
             "lat": 52.49893,
             "lng": 4.81185
-        }
+        },
+        "province": "Provincie Noord-Holland",
+        "waterBoards": ["Hoogheemraadschap Hollands Noorderkwartier"]
     },
     "Woudenberg": {
         "type": "gemeente",
@@ -3365,7 +4021,9 @@
         "center": {
             "lat": 52.08163,
             "lng": 5.41414
-        }
+        },
+        "province": "Provincie Utrecht",
+        "waterBoards": ["Waterschap Vallei en Veluwe", "Hoogheemraadschap De Stichtse Rijnlanden"]
     },
     "Zaanstad": {
         "type": "gemeente",
@@ -3374,7 +4032,9 @@
         "center": {
             "lat": 52.43899,
             "lng": 4.82422
-        }
+        },
+        "province": "Provincie Noord-Holland",
+        "waterBoards": ["Hoogheemraadschap Hollands Noorderkwartier"]
     },
     "Zaltbommel": {
         "type": "gemeente",
@@ -3383,7 +4043,9 @@
         "center": {
             "lat": 51.81031,
             "lng": 5.25055
-        }
+        },
+        "province": "Provincie Gelderland",
+        "waterBoards": ["Waterschap Rivierenland"]
     },
     "Zandvoort": {
         "type": "gemeente",
@@ -3392,7 +4054,9 @@
         "center": {
             "lat": 52.37581,
             "lng": 4.53119
-        }
+        },
+        "province": "Provincie Noord-Holland",
+        "waterBoards": ["Hoogheemraadschap van Rijnland"]
     },
     "Zeewolde": {
         "type": "gemeente",
@@ -3401,7 +4065,9 @@
         "center": {
             "lat": 52.3304,
             "lng": 5.545
-        }
+        },
+        "province": "Provincie Flevoland",
+        "waterBoards": ["Waterschap Zuiderzeeland"]
     },
     "Zeist": {
         "type": "gemeente",
@@ -3410,7 +4076,9 @@
         "center": {
             "lat": 52.08466,
             "lng": 5.2427
-        }
+        },
+        "province": "Provincie Utrecht",
+        "waterBoards": ["Hoogheemraadschap De Stichtse Rijnlanden", "Waterschap Vallei en Veluwe"]
     },
     "Zevenaar": {
         "type": "gemeente",
@@ -3423,7 +4091,9 @@
         "origin": {
             "year": 2018,
             "municipalities": ["Angerlo", "Rijnwaarden", "Zevenaar"]
-        }
+        },
+        "province": "Provincie Gelderland",
+        "waterBoards": ["Waterschap Rijn en IJssel"]
     },
     "Zoetermeer": {
         "type": "gemeente",
@@ -3432,7 +4102,9 @@
         "center": {
             "lat": 52.06336,
             "lng": 4.49034
-        }
+        },
+        "province": "Provincie Zuid-Holland",
+        "waterBoards": ["Hoogheemraadschap van Rijnland", "Hoogheemraadschap van Schieland en de Krimpenerwaard", "Hoogheemraadschap van Delfland"]
     },
     "Zoeterwoude": {
         "type": "gemeente",
@@ -3441,7 +4113,9 @@
         "center": {
             "lat": 52.11803,
             "lng": 4.5008
-        }
+        },
+        "province": "Provincie Zuid-Holland",
+        "waterBoards": ["Hoogheemraadschap van Rijnland"]
     },
     "Zuidplas": {
         "type": "gemeente",
@@ -3454,7 +4128,9 @@
         "origin": {
             "year": 2010,
             "municipalities": ["Moerkapelle", "Moordrecht", "Nieuwerkerk aan den IJssel", "Zevenhuizen", "Zevenhuizen-Moerkapelle"]
-        }
+        },
+        "province": "Provincie Zuid-Holland",
+        "waterBoards": ["Hoogheemraadschap van Schieland en de Krimpenerwaard"]
     },
     "Zundert": {
         "type": "gemeente",
@@ -3463,7 +4139,9 @@
         "center": {
             "lat": 51.46953,
             "lng": 4.65838
-        }
+        },
+        "province": "Provincie Noord-Brabant",
+        "waterBoards": ["Waterschap Brabantse Delta"]
     },
     "Zutphen": {
         "type": "gemeente",
@@ -3476,7 +4154,9 @@
         "origin": {
             "year": 2005,
             "municipalities": ["Warnsveld", "Zutphen"]
-        }
+        },
+        "province": "Provincie Gelderland",
+        "waterBoards": ["Waterschap Rijn en IJssel", "Waterschap Vallei en Veluwe"]
     },
     "Zwartewaterland": {
         "type": "gemeente",
@@ -3489,7 +4169,9 @@
         "origin": {
             "year": 2001,
             "municipalities": ["Genemuiden", "Hasselt", "Zwartsluis"]
-        }
+        },
+        "province": "Provincie Overijssel",
+        "waterBoards": ["Waterschap Drents Overijsselse Delta"]
     },
     "Zwijndrecht": {
         "type": "gemeente",
@@ -3502,7 +4184,9 @@
         "origin": {
             "year": 2003,
             "municipalities": ["Heerjansdam", "Zwijndrecht"]
-        }
+        },
+        "province": "Provincie Zuid-Holland",
+        "waterBoards": ["Waterschap Hollandse Delta"]
     },
     "Zwolle": {
         "type": "gemeente",
@@ -3511,7 +4195,9 @@
         "center": {
             "lat": 52.51153,
             "lng": 6.09229
-        }
+        },
+        "province": "Provincie Overijssel",
+        "waterBoards": ["Waterschap Drents Overijsselse Delta"]
     },
     "Provincie Drenthe": {
         "type": "provincie",
@@ -3571,7 +4257,11 @@
             "lat": 51.20788,
             "lng": 5.9332
         },
-        "creators": ["Limburg"]
+        "creators": ["Limburg"],
+        "marker": {
+            "lat": 51.21123,
+            "lng": 5.93011
+        }
     },
     "Provincie Noord-Brabant": {
         "type": "provincie",
@@ -3617,8 +4307,8 @@
         },
         "creators": ["Utrecht"],
         "marker": {
-            "lat": 52.06303,
-            "lng": 5.15778
+            "lat": 52.06307,
+            "lng": 5.12283
         }
     },
     "Provincie Zeeland": {
@@ -3629,7 +4319,11 @@
             "lat": 51.47797,
             "lng": 3.81501
         },
-        "creators": ["Zeeland", "provincie Zeeland"]
+        "creators": ["Zeeland", "provincie Zeeland"],
+        "marker": {
+            "lat": 51.48241,
+            "lng": 3.81089
+        }
     },
     "Provincie Zuid-Holland": {
         "type": "provincie",
@@ -3641,8 +4335,8 @@
         },
         "creators": ["Zuid-Holland"],
         "marker": {
-            "lat": 51.94645,
-            "lng": 4.42823
+            "lat": 51.9575,
+            "lng": 4.43443
         }
     },
     "Hoogheemraadschap De Stichtse Rijnlanden": {
@@ -3655,8 +4349,8 @@
         },
         "creators": ["Hoogheemraadschap De Stichtse Rijnlanden"],
         "marker": {
-            "lat": 52.05688,
-            "lng": 5.0848
+            "lat": 52.0697,
+            "lng": 5.06389
         }
     },
     "Hoogheemraadschap Hollands Noorderkwartier": {
@@ -3707,8 +4401,8 @@
         },
         "creators": ["Hoogheemraadschap van Schieland en de Krimpenerwaard"],
         "marker": {
-            "lat": 51.99724,
-            "lng": 4.61281
+            "lat": 51.93917,
+            "lng": 4.65329
         }
     },
     "Waterschap Aa en Maas": {
@@ -3811,8 +4505,8 @@
             "municipalities": ["Waterschap Peel en Maasvallei", "Waterschap Roer en Overmaas"]
         },
         "marker": {
-            "lat": 51.20788,
-            "lng": 5.88788
+            "lat": 51.24001,
+            "lng": 5.93769
         }
     },
     "Waterschap Noorderzijlvest": {
@@ -3825,8 +4519,8 @@
         },
         "creators": ["Waterschap Noorderzijlvest"],
         "marker": {
-            "lat": 53.30803,
-            "lng": 6.53242
+            "lat": 53.30272,
+            "lng": 6.52925
         }
     },
     "Waterschap Rijn en IJssel": {
@@ -3859,8 +4553,8 @@
         },
         "creators": ["Waterschap Scheldestromen"],
         "marker": {
-            "lat": 51.50578,
-            "lng": 3.80637
+            "lat": 51.51083,
+            "lng": 3.80494
         }
     },
     "Waterschap Vallei en Veluwe": {
@@ -3915,8 +4609,8 @@
         },
         "creators": ["Wetterskip Fryslân"],
         "marker": {
-            "lat": 53.15113,
-            "lng": 5.73694
+            "lat": 53.17943,
+            "lng": 5.68955
         }
     }
 }
