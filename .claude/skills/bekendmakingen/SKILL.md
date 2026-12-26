@@ -422,6 +422,18 @@ The first line has the publication date and the government that published: „Ge
 
 ---
 
+## Location of the visitor
+
+Without `?in=` the map opens at the visitor (`getLocationAndLoadData`), and never asks for permission:
+
+1. The device position, only when the visitor allowed it before (`isDevicePositionAllowed`).
+2. Otherwise an estimate by IP address: `https://bouwmelding.nl/proxy-server/location.php` (`getLocationByIp`), in the bouwmelding.nl repository. It answers `{}` outside the Netherlands.
+3. Otherwise the default municipality, Hoorn.
+
+Only the button "Mijn locatie" (`showDeviceLocation`) makes the browser ask for permission. A device position is looked up in the files of `boundaries/` (`getMunicipalityAtPosition`), because the closest center belongs to another municipality for a quarter of the country.
+
+---
+
 ## URL parameters (permalinks)
 
 | Parameter  | Values                              | Effect                                              |
@@ -484,6 +496,7 @@ Useful checks in the browser console:
 | `map.css`                       | Styles                                                   |
 | `map.min.css`                   | Minified build output (do not edit)                      |
 | `index.html`                    | Entry point, Google Maps API key, PWA meta               |
+| `.htaccess`                     | Server settings of the Apache test site (caching)        |
 | `locations.json`                | Municipalities, provinces and water boards               |
 | `periods.json`                  | Time period filter options (rolling + monthly 2013–2026) |
 | `boundaries/*.json`             | Boundary per municipality                                |

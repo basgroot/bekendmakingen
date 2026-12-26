@@ -6,7 +6,12 @@
 }
 
 #idLoadingIndicator {
-    width: clamp(50px, 8vw, 90px);
+    width: clamp(75px, min(15vw, 45vh), 225px);
+}
+
+/* The map and its buttons stay usable behind the loading indicator. */
+div:has(> #idLoadingIndicator) {
+    pointer-events: none;
 }
 
 html,
@@ -19,6 +24,14 @@ body {
 body {
     display: flex;
     flex-direction: column;
+}
+
+/* The map and the info bar below it fill the page. */
+#mapPage {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
 }
 
 .info_window_image {
@@ -86,6 +99,31 @@ h2.info_window_heading {
         outline: 3px solid ButtonText;
         box-shadow: none;
     }
+}
+
+/* The button "Mijn locatie", in the style of the round camera button of Google Maps below it */
+.locationButton {
+    align-items: center;
+    background-color: #ffffff;
+    border: 0;
+    border-radius: 50%;
+    box-shadow: rgba(0, 0, 0, 0.3) 0 1px 4px -1px;
+    color: #666666;
+    cursor: pointer;
+    display: flex;
+    height: 40px;
+    justify-content: center;
+    margin: 0 10px 10px;
+    padding: 0;
+    width: 40px;
+}
+
+.locationButton:hover {
+    color: #111111;
+}
+
+.locationButton:focus-visible {
+    outline: 3px solid #5a01a7;
 }
 
 #siteInfo {
@@ -164,6 +202,11 @@ h2.info_window_heading {
     pointer-events: auto;
 }
 
+/* Without an ad the overlay is empty and invisible, but would still catch the clicks and scrolling meant for the map. */
+#adOverlay:has(> [data-ad-status="unfilled"]) {
+    display: none;
+}
+
 @media (max-width: 480px) {
     #adOverlay {
         top: auto;
@@ -189,7 +232,8 @@ h2.info_window_heading {
 
 /* Google Maps draws its controls on top of the info window. Hide ours while it is open, so they don't cover it.
    This includes their container, which would otherwise still catch the clicks. */
-#map:has(.gm-style-iw) div:has(> .controlStyle) {
+#map:has(.gm-style-iw) div:has(> .controlStyle),
+#map:has(.gm-style-iw) div:has(> .locationButton) {
     visibility: hidden;
 }
 

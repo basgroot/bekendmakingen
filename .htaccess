@@ -1,0 +1,18 @@
+# For Apache hosted sites. Hosts like GitHub Pages ignore this file.
+
+# Let the browser check for a new version every time. It only downloads a file again when it has changed.
+ExpiresActive On
+ExpiresDefault "access plus 0 seconds"
+# Compare by date only: Apache does not recognise its own ETag of a compressed file, and would send
+# the whole file again.
+FileETag None
+
+# Never keep the answer of a script, like the location of the visitor (proxy-server/location.php).
+<FilesMatch "\.php$">
+ExpiresActive Off
+<IfModule mod_headers.c>
+Header set Cache-Control "no-store"
+</IfModule>
+</FilesMatch>
+
+Options +FollowSymLinks

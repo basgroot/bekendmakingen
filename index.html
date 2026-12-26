@@ -3,8 +3,8 @@
     <head>
         <link rel="preconnect" href="https://basgroot.github.io" />
         <link rel="preconnect" href="https://repository.overheid.nl" />
-        <link rel="preconnect" href="https://basement.nl" />
-        <link rel="stylesheet" href="map.min.css" />
+        <link rel="preconnect" href="https://bouwmelding.nl" />
+        <link rel="stylesheet" href="map.min.css?v=2" />
         <link rel="shortcut icon" type="image/x-icon" href="favicon.ico" />
         <link rel="manifest" href="manifest.json" />
         <meta charset="UTF-8" />
@@ -33,7 +33,6 @@
             content="Bekijk recente vergunningen, besluiten en andere bekendmakingen van Nederlandse gemeenten, provincies en waterschappen op een interactieve kaart."
         />
         <meta name="twitter:image" content="https://basgroot.github.io/bekendmakingen/img/bekendmakingen.jpg" />
-        <link rel="preload" href="https://basgroot.github.io/bekendmakingen/img/ajax-loader.gif" as="image" />
         <link rel="preload" href="https://basgroot.github.io/bekendmakingen/img/gemeente.png" as="image" crossorigin="anonymous" />
         <link rel="preload" href="https://basgroot.github.io/bekendmakingen/img/wetboek.png" as="image" crossorigin="anonymous" />
         <link rel="preload" href="https://basgroot.github.io/bekendmakingen/img/constructie.png" as="image" crossorigin="anonymous" />
@@ -42,42 +41,44 @@
         <title>Bekendmakingen op kaart</title>
     </head>
     <body>
-        <h1 class="srOnly">Bekendmakingen op kaart</h1>
-        <div id="map" role="application" aria-label="Interactieve kaart van bekendmakingen"></div>
-        <div id="siteInfo">
-            <button type="button" id="siteInfoClose" class="closeButton" title="Sluiten" aria-label="Informatiebalk sluiten">×</button>
-            <strong>Bekendmakingen op kaart</strong> — Bekijk recent verleende vergunningen, aanvragen en andere bekendmakingen op de kaart. Kies een
-            gemeente, provincie of waterschap om de vergunningen in uw buurt te zien. Kies een periode voor het archief.
-            <details>
-                <summary>Meer informatie</summary>
-                <p>
-                    Deze website toont alle officiële bekendmakingen van de Nederlandse overheid op een interactieve kaart. Van bouwvergunningen en
-                    sloopvergunningen tot kapvergunningen en evenementenvergunningen — alle 341 gemeenten, 12 provincies en 21 waterschappen zijn
-                    beschikbaar.
-                </p>
-                <p>
-                    De gegevens komen rechtstreeks van de officiële bron (<a
-                        href="https://www.officielebekendmakingen.nl/?utm_source=bouwmelding.nl&amp;utm_medium=referral&amp;utm_campaign=bekendmakingen"
-                        target="_blank"
-                        rel="noopener"
-                        >officielebekendmakingen.nl</a
-                    >) via de SRU 2.0 API van de overheid. Per publicatie wordt de bezwaartermijn berekend, zodat u direct kunt zien hoeveel dagen u
-                    nog heeft om bezwaar te maken tegen een besluit in uw buurt. Meer info over bezwaar maken:
-                    <a
-                        href="https://www.rijksoverheid.nl/onderwerpen/bezwaar-en-beroep/vraag-en-antwoord/bezwaar-tegen-beslissing-overheid"
-                        target="_blank"
-                        rel="noopener"
-                        >rijksoverheid.nl/bezwaar-en-beroep</a
-                    >.
-                </p>
-                <p>
-                    Kies een gemeente, provincie of waterschap in het menu om alle recente vergunningen, aanvragen en besluiten te bekijken. Wijzig de
-                    periode om het archief te doorzoeken. Het archief gaat ruim 10 jaar terug. Klik op een icon voor de volledige publicatie,
-                    inclusief de resterende bezwaartermijn, als bezwaar nog mogelijk is.
-                </p>
-                <div id="recentPublications"></div>
-            </details>
-        </div>
+        <main id="mapPage">
+            <h1 class="srOnly">Bekendmakingen op kaart</h1>
+            <div id="map" role="application" aria-label="Interactieve kaart van bekendmakingen"></div>
+            <div id="siteInfo">
+                <button type="button" id="siteInfoClose" class="closeButton" title="Sluiten" aria-label="Informatiebalk sluiten">×</button>
+                <strong>Bekendmakingen op kaart</strong> — Bekijk recent verleende vergunningen, aanvragen en andere bekendmakingen op de kaart. Kies
+                een gemeente, provincie of waterschap om de vergunningen in uw buurt te zien. Kies een periode voor het archief.
+                <details>
+                    <summary>Meer informatie</summary>
+                    <p>
+                        Deze website toont alle officiële bekendmakingen van de Nederlandse overheid op een interactieve kaart. Van bouwvergunningen
+                        en sloopvergunningen tot kapvergunningen en evenementenvergunningen — alle 341 gemeenten, 12 provincies en 21 waterschappen
+                        zijn beschikbaar.
+                    </p>
+                    <p>
+                        De gegevens komen rechtstreeks van de officiële bron (<a
+                            href="https://www.officielebekendmakingen.nl/?utm_source=bouwmelding.nl&amp;utm_medium=referral&amp;utm_campaign=bekendmakingen"
+                            target="_blank"
+                            rel="noopener"
+                            >officielebekendmakingen.nl</a
+                        >) via de SRU 2.0 API van de overheid. Per publicatie wordt de bezwaartermijn berekend, zodat u direct kunt zien hoeveel dagen
+                        u nog heeft om bezwaar te maken tegen een besluit in uw buurt. Meer info over bezwaar maken:
+                        <a
+                            href="https://www.rijksoverheid.nl/onderwerpen/bezwaar-en-beroep/vraag-en-antwoord/bezwaar-tegen-beslissing-overheid"
+                            target="_blank"
+                            rel="noopener"
+                            >rijksoverheid.nl/bezwaar-en-beroep</a
+                        >.
+                    </p>
+                    <p>
+                        Kies een gemeente, provincie of waterschap in het menu om alle recente vergunningen, aanvragen en besluiten te bekijken.
+                        Wijzig de periode om het archief te doorzoeken. Het archief gaat ruim 10 jaar terug. Klik op een icon voor de volledige
+                        publicatie, inclusief de resterende bezwaartermijn, als bezwaar nog mogelijk is.
+                    </p>
+                    <div id="recentPublications"></div>
+                </details>
+            </div>
+        </main>
         <div id="adOverlay"></div>
         <noscript>
             <p>

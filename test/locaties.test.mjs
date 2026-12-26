@@ -25,6 +25,7 @@ const FUNCTION_NAMES = [
     "getLocationType",
     "getMapScale",
     "getMarkerLabel",
+    "getMunicipalitiesByDistance",
     "getMunicipalityFromUrl",
     "getOriginToMunicipality",
     "getSources",

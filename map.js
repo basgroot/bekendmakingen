@@ -1145,7 +1145,8 @@ window.initMap = async function initMap() {
     function forwardWheelToMap(event) {
         const control = event.currentTarget;
         const elementBehind = document.elementsFromPoint(event.clientX, event.clientY).find(function (element) {
-            return !element.contains(control);
+            // Skip the control, what it is in, and what is in it (the icon of a button)
+            return !element.contains(control) && !control.contains(element);
         });
         if (elementBehind) {
             event.preventDefault();
@@ -1356,6 +1357,31 @@ window.initMap = async function initMap() {
         createMapsControlLoadingIndicator();
         createMapsControlMunicipalities();
         createMapsControlPeriods();
+        createMapsControlLocation();
+    }
+
+    /**
+     * Create the button that moves the map to the visitor. This is shown in the bottom right.
+     * @returns {void}
+     */
+    function createMapsControlLocation() {
+        if (!navigator.geolocation) {
+            return;
+        }
+        const controlDiv = document.createElement("div"); // Create a DIV to attach the control UI to the Map.
+        const button = document.createElement("button");
+        button.type = "button";
+        button.title = "Mijn locatie";
+        button.setAttribute("aria-label", "Mijn locatie");
+        button.className = "locationButton";
+        button.innerHTML =
+            '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">' +
+            '<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/>' +
+            '<path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></svg>';
+        button.addEventListener("click", showDeviceLocation);
+        button.addEventListener("wheel", forwardWheelToMap, { "passive": false });
+        controlDiv.appendChild(button);
+        appState.map.controls[google.maps.ControlPosition.RIGHT_BOTTOM].push(controlDiv);
     }
 
     /**
@@ -2641,24 +2667,54 @@ window.initMap = async function initMap() {
     }
 
     /**
-     * Not accurate, but try to find the closest municipality center. Provinces and water boards are skipped.
-     * @param {!object} position Coordinate to start.
+     * Get the names of the municipalities, the closest one first. This is the distance to the center of the municipality.
+     * @param {!object} position Position with "lat" and "lng".
+     * @returns {!Array<string>} Municipality names.
+     */
+    function getMunicipalitiesByDistance(position) {
+        const distances = Object.keys(appState.municipalities)
+            .filter(function (name) {
+                return getLocationType(name) === "gemeente";
+            })
+            .map(function (name) {
+                return [name, computeDistanceBetween(position, appState.municipalities[name].center)];
+            });
+        distances.sort(function (first, second) {
+            return first[1] - second[1];
+        });
+        return distances.map(function (item) {
+            return item[0];
+        });
+    }
+
+    /**
+     * Activate the municipality with its center closest to a position.
+     * @param {!object} position Position with "lat" and "lng".
      * @returns {void}
      */
     function activateClosestMunicipality(position) {
-        const municipalityNames = Object.keys(appState.municipalities);
-        let distance = 1000000;
-        municipalityNames.forEach(function (municipalityName) {
-            if (getLocationType(municipalityName) !== "gemeente") {
-                return;
+        appState.activeMunicipality = getMunicipalitiesByDistance(position)[0];
+        console.log("Closest municipality: " + appState.activeMunicipality);
+    }
+
+    /**
+     * Find the municipality of a position, by the boundaries. The closest center often belongs to a neighbour: this is the case
+     * for a quarter of the country.
+     * @param {!object} position Position with "lat" and "lng".
+     * @returns {!Promise<?string>} Municipality name, or null outside the Netherlands.
+     */
+    function getMunicipalityAtPosition(position) {
+        const maxCandidates = 20; // The right one was at most the 17th closest, in a sample of the whole country
+        const names = getMunicipalitiesByDistance(position).slice(0, maxCandidates);
+        return Promise.all(names.map(loadBoundary)).then(function (boundaries) {
+            const index = boundaries.findIndex(function (boundary) {
+                return boundary !== null && isInsideArea(boundary, position.lat, position.lng);
+            });
+            if (index >= 0) {
+                return names[index];
             }
-            const municipalityObject = appState.municipalities[municipalityName];
-            const distanceBetweenMunicipalityAndViewer = computeDistanceBetween(position, municipalityObject.center) / 1000;
-            if (distanceBetweenMunicipalityAndViewer < distance) {
-                console.log("Found closer municipality: " + municipalityName);
-                distance = distanceBetweenMunicipalityAndViewer;
-                appState.activeMunicipality = municipalityName;
-            }
+            // Without all boundaries the closest one is the best guess
+            return boundaries.includes(null) ? names[0] : null;
         });
     }
 
@@ -2675,80 +2731,154 @@ window.initMap = async function initMap() {
     }
 
     /**
-     * Try to find the municipality of the visitor, by using an IP geolocation API. This is a fallback for when the device does not support GPS.
+     * Try to find the municipality of the visitor, by using an IP geolocation API. This is used when the visitor did not allow the site to use the device position before.
+     * The map opens in every case. Without a usable answer it shows the default municipality.
      * @returns {void}
      */
     function getLocationByIp() {
-        const url = "https://basement.nl/proxy-server/location.php";
+        const url = "https://bouwmelding.nl/proxy-server/location.php";
+        const maxWaitMilliseconds = 3000;
+        const abortController = new AbortController();
+        const timeoutId = globalThis.setTimeout(function () {
+            abortController.abort();
+        }, maxWaitMilliseconds);
         console.debug("Retrieving " + url + "..");
         fetch(url, {
-            "method": "GET"
+            "method": "GET",
+            "signal": abortController.signal
         })
             .then(function (response) {
-                if (response.ok) {
-                    response.json().then(function (responseJson) {
-                        if (appState.municipalities[responseJson.city] === undefined) {
-                            // Try to locate the closest municipality:
-                            activateClosestMunicipality({
-                                "lat": responseJson.lat,
-                                "lng": responseJson.lng
-                            });
-                        } else {
-                            // Name of the city is the same as the municipality.
-                            console.log("Client location in municipality " + responseJson.city);
-                            appState.activeMunicipality = responseJson.city;
-                        }
-                        internalInitMap();
+                if (!response.ok) {
+                    throw new Error("Location request failed with status " + response.status);
+                }
+                return response.json();
+            })
+            .then(function (responseJson) {
+                if (appState.municipalities[responseJson.city] !== undefined) {
+                    // Name of the city is the same as the municipality.
+                    console.log("Client location in municipality " + responseJson.city);
+                    appState.activeMunicipality = responseJson.city;
+                } else if (Number.isFinite(responseJson.lat) && Number.isFinite(responseJson.lng)) {
+                    // Try to locate the closest municipality:
+                    activateClosestMunicipality({
+                        "lat": responseJson.lat,
+                        "lng": responseJson.lng
                     });
                 } else {
-                    console.error(response);
-                    internalInitMap();
+                    // The answer is {} for a visitor outside the Netherlands.
+                    console.log("Client location unknown.");
                 }
             })
             .catch(function (error) {
                 console.error(error);
+            })
+            .then(function () {
+                globalThis.clearTimeout(timeoutId);
                 internalInitMap();
             });
     }
 
     /**
-     * Try to find the municipality of the visitor, by using the device position, or IP geolocation API.
+     * Get the position of the device. The browser asks for permission, when that is not given or denied before.
+     * https://developer.mozilla.org/en-US/docs/Web/API/Geolocation_API
+     * @returns {!Promise<!object>} Position with "lat" and "lng". Rejects when it is not available.
+     */
+    function getDevicePosition() {
+        return new Promise(function (resolve, reject) {
+            navigator.geolocation.getCurrentPosition(
+                function (position) {
+                    resolve({
+                        "lat": position.coords.latitude,
+                        "lng": position.coords.longitude
+                    });
+                },
+                reject,
+                { "maximumAge": 60000, "timeout": 8000 } // Milliseconds. The time to answer the question of the browser doesn't count.
+            );
+        });
+    }
+
+    /**
+     * Is the site allowed to use the device position, without asking the visitor?
+     * @returns {!Promise<boolean>} True when permission was given before.
+     */
+    function isDevicePositionAllowed() {
+        if (!navigator.geolocation || !navigator.permissions) {
+            return Promise.resolve(false);
+        }
+        return navigator.permissions
+            .query({ "name": "geolocation" })
+            .then(function (permission) {
+                return permission.state === "granted";
+            })
+            .catch(function () {
+                return false;
+            });
+    }
+
+    /**
+     * Open the municipality of the visitor. This uses the device position when that was allowed before, and the IP address otherwise.
+     * Opening the map never asks for permission, only the button "Mijn locatie" does.
      * @returns {void}
      */
     function getLocationAndLoadData() {
-        /**
-         * Callback function for when the device's location is found.
-         * @param {!object} position The position object containing the device's coordinates.
-         */
-        function deviceLocationFound(position) {
-            activateClosestMunicipality({
-                "lat": position.coords.latitude,
-                "lng": position.coords.longitude
-            });
-            internalInitMap();
-        }
-
-        /**
-         * This function is called when the device location request is rejected. This can happen when the user denies the request, or when the device does not support GPS.
-         */
-        function deviceLocationRequestRejected() {
-            console.log("Unable to retrieve device location.");
-            // Fallback:
-            getLocationByIp();
-        }
-
         if (isLocationInUrl()) {
             internalInitMap();
             return; // The location is explicitly requested. Don't adapt location based on visitors IP address.
         }
-        // Try to get the location of the device:
-        if (!navigator.geolocation) {
-            // GPS is not available for this browser. Determine the location by IP Address:
-            getLocationByIp();
-            return;
-        }
-        // https://developer.mozilla.org/en-US/docs/Web/API/Geolocation_API
-        navigator.geolocation.getCurrentPosition(deviceLocationFound, deviceLocationRequestRejected);
+        isDevicePositionAllowed()
+            .then(function (isAllowed) {
+                if (!isAllowed) {
+                    return false;
+                }
+                return getDevicePosition().then(function (position) {
+                    return getMunicipalityAtPosition(position).then(function (name) {
+                        if (name === null) {
+                            activateClosestMunicipality(position);
+                        } else {
+                            appState.activeMunicipality = name;
+                        }
+                        return true;
+                    });
+                });
+            })
+            .catch(function (error) {
+                console.log("Unable to retrieve device location: " + error.message);
+                return false;
+            })
+            .then(function (isFound) {
+                if (isFound) {
+                    internalInitMap();
+                } else {
+                    getLocationByIp();
+                }
+            });
+    }
+
+    /**
+     * Move the map to the visitor and open the municipality there. This is done with the button "Mijn locatie".
+     * @returns {!Promise<void>} Resolves when the map is moved, or when a message is shown.
+     */
+    function showDeviceLocation() {
+        return getDevicePosition()
+            .then(function (position) {
+                return getMunicipalityAtPosition(position).then(function (name) {
+                    if (name === null) {
+                        showToast("Uw locatie ligt niet in een Nederlandse gemeente");
+                        return;
+                    }
+                    if (name !== appState.activeMunicipality) {
+                        document.getElementById("idCbxMunicipality").value = name;
+                        loadData(true);
+                    }
+                    appState.map.setZoom(Math.max(appState.map.getZoom(), getInitialZoomLevel(name)));
+                    appState.map.setCenter(position);
+                });
+            })
+            .catch(function (error) {
+                console.log("Unable to retrieve device location: " + error.message);
+                showToast("Uw locatie is niet beschikbaar");
+            });
     }
 
     /**
@@ -2883,7 +3013,16 @@ window.initMap = async function initMap() {
         const mapSettings = getInitialMapSettings();
         appState.loadingIndicator.id = "idLoadingIndicator";
         appState.loadingIndicator.alt = "";
-        appState.loadingIndicator.src = cdnHost + "/img/ajax-loader.gif"; // ConnectedWizard, CC BY-SA 4.0 <https://creativecommons.org/licenses/by-sa/4.0>, via Wikimedia Commons
+        // Part of the code, so it shows at once and needs no download. Redrawn after the loader of ConnectedWizard,
+        // CC BY-SA 4.0 <https://creativecommons.org/licenses/by-sa/4.0>, via Wikimedia Commons
+        appState.loadingIndicator.src =
+            "data:image/svg+xml," +
+            encodeURIComponent(
+                '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 208 208" fill="#4b4b4b">' +
+                    '<path d="M104 5a99 99 0 1 1-99 99" fill="none" stroke="#4b4b4b" stroke-width="2.5">' +
+                    '<animateTransform attributeName="transform" type="rotate" from="0 104 104" to="360 104 104" dur=".8s" repeatCount="indefinite"/></path>' +
+                    '<text x="104" y="112" font-family="Futura,Century Gothic,sans-serif" font-size="24" text-anchor="middle" textLength="104">LOADING</text></svg>'
+            );
         // https://developers.google.com/maps/documentation/javascript/reference/info-window#InfoWindowOptions
         appState.infoWindow = new google.maps.InfoWindow();
         // When the user closes the info-window via the built-in [x], drop the
