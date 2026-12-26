@@ -365,7 +365,7 @@ def process_coordinate(coord_list, gebiedsmarkering):
                     lat, lng = convert_rijksdriehoek(float(parts[0]), float(parts[1]))
                     add_coord(f"{lat} {lng}")
         else:
-            coords = geometrie.replace("POINT", "").strip().replace("(", "").replace(")", "").split("  ")
+            coords = geometrie.replace("POINT", "").replace("(", "").replace(")", "").split()
             if len(coords) == 2:
                 lat, lng = convert_rijksdriehoek(float(coords[0]), float(coords[1]))
                 add_coord(f"{lat} {lng}")
@@ -383,7 +383,7 @@ def process_coordinate(coord_list, gebiedsmarkering):
         add_coord(locatiepunt)
     elif tag_name == "Punt" and punt_geometrie:
         process_point_legacy(punt_geometrie)
-    elif tag_name == "Adres" and locatiepunt:
+    elif tag_name in ("Adres", "Hectometerpaal") and locatiepunt:
         add_coord(locatiepunt)
     elif tag_name in ("Vlak", "Perceel", "Buurt", "Wijk", "GeometrieRef"):
         for locatiegebied in locatiegebieden:

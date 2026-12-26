@@ -75,7 +75,7 @@ The raw JSON record is nested under `recordData.gzd.originalData`:
 - `meta.owmsmantel.available` — ISO date string; the primary **publication date** used by `getDate` and for sorting. Falls back to `meta.tpmeta.datumTijdstipWijzigingWork`, then today.
 - `meta.owmskern.title` — title (falls back to `meta.owmsmantel.abstract`); `abstract` is the description (falls back to title).
 - `recordData.gzd.enrichedData.preferredUrl` — the publication's `urlDoc`; the licence ID (e.g. `gmb-2023-56454`) is derived from it via `getLicenseIdFromUrl`, not from `owmskern.identifier`.
-- Geographic data: `meta.tpmeta.gebiedsmarkering` (Punt/Adres/Vlak/Perceel/Weg/Lijn/…); RD (Rijksdriehoek) coordinates are converted to WGS84 lat/lng in `map.js`.
+- Geographic data: `meta.tpmeta.gebiedsmarkering` (Punt/Adres/Hectometerpaal/Vlak/Perceel/Weg/Lijn/…); RD (Rijksdriehoek) coordinates are converted to WGS84 lat/lng in `map.js`.
 
 ---
 
@@ -443,6 +443,7 @@ Provinces and water boards use their full key: `?in=Provincie Utrecht`, `?in=Wat
 - Every location has a marker with the icon of its type: `img/gemeente.png`, `img/provincie.png` or `img/waterschap.png`. From zoom level 10 (`COAT_OF_ARMS_MIN_ZOOM`) its coat of arms replaces that icon. `getMarkerLabel` puts "Provincie" on a line above the name of a province, and leaves out the type of a water board ("Waterschap Limburg" → "Limburg"). They are visible at every zoom level, like the municipalities.
 - From zoom level 11 they overlap no other marker; further out there is no room, and municipalities overlap each other as well. Where the `center` is too close to one, the location has a `marker` position beside it. `test/locaties.test.mjs` checks this, including the width of the labels.
 - The coats of arms are in `img/wapens/<code>.webp`: the `code` in lower case (`gm0361.webp`), at most 80×80 pixels (shown at 38, so sharp on a phone) and about 3 KB each. `updateCoatsOfArms` runs on every `idle` and only loads the ones in or just outside the view, each one once, so opening a municipality at level 16 loads next to nothing. Until an image is there, or when it is missing, the icon of the type stays (`setMunicipalityMarkerImage`). The border has the colour of the type: blue, brown or teal (`.coatOfArms` in `map.css`).
+- The coat of arms of the active location is also the favicon (`updateFavicon`), drawn on a square canvas as PNG. `favicon.ico` stays until it is loaded, and returns when it is missing.
 - Source of the coats of arms: Wikimedia Commons, public domain. Drents Overijsselse Delta, Rijn en IJssel, Scheldestromen and Zuiderzeeland have none; those show the symbol from the logo on their website. After a merger, add the file of the new municipality and delete those of the old ones: `test/locaties.test.mjs` checks that every location has exactly one.
 - They open at zoom level 11 (`initialZoomLevelRegion`) instead of 16. `getMapScale` spreads and thins out the publication markers accordingly, and the limits of `getPeriodForZoom` shift along.
 - The location of the visitor only selects a municipality (`activateClosestMunicipality`).

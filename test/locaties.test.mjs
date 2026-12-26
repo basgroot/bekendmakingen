@@ -17,6 +17,7 @@ const FUNCTION_NAMES = [
     "computeDistanceBetween",
     "createCoordinate",
     "findUniquePosition",
+    "getCoatOfArmsUrl",
     "getCoveredArea",
     "getHistoryPath",
     "getInitialMapSettings",
@@ -32,11 +33,13 @@ const FUNCTION_NAMES = [
     "loadDataForMunicipality",
     "selectSpreadCoordinates",
     "setMunicipalityMarkerImage",
-    "updateCoatsOfArms"
+    "updateCoatsOfArms",
+    "updateFavicon"
 ];
 const CONSTANT_NAMES = [
     "COAT_OF_ARMS_MIN_ZOOM",
     "COAT_OF_ARMS_VIEW_MARGIN",
+    "FAVICON_SIZE",
     "MARKER_MERGE_SIZE_METERS",
     "MARKER_SPACING_METERS",
     "MAX_MARKERS_PER_PUBLICATION",
@@ -79,6 +82,8 @@ const appState = {};
 const browser = { URLSearchParams, "location": { "search": "" } };
 const requestedUrls = [];
 const images = [];
+const drawnBoxes = [];
+const favicon = {};
 
 /** Image that loads when the test says so. */
 class FakeImage {
@@ -89,9 +94,8 @@ class FakeImage {
     }
 
     addEventListener(type, listener) {
-        assert.equal(type, "load");
-        this.load = () => {
-            this.naturalWidth = 80;
+        this[type] = () => {
+            Object.assign(this, type === "load" ? { "naturalWidth": 80, "naturalHeight": 40 } : {});
             listener();
         };
     }
@@ -105,7 +109,7 @@ const google = {
         }
     }
 };
-const map = runInThisContext(`(function (appState, globalThis, google, fetch, console, Image) {
+const map = runInThisContext(`(function (appState, globalThis, google, fetch, console, Image, document) {
 const cdnHost = "https://cdn";
 let originToMunicipalityCache = null;
 const updateUrlForLocation = () => {};
@@ -121,7 +125,11 @@ return { ${FUNCTION_NAMES.join(", ")} };
         return new Promise(() => {});
     },
     { "debug": () => {}, "error": assert.fail, "log": () => {}, "warn": () => {} },
-    FakeImage
+    FakeImage,
+    {
+        "createElement": () => ({ "getContext": () => ({ "drawImage": (image, ...box) => drawnBoxes.push(box) }), "toDataURL": () => "data:wapen" }),
+        "querySelector": () => favicon
+    }
 );
 
 beforeEach(() => {
@@ -138,6 +146,9 @@ beforeEach(() => {
     browser.location.search = "";
     requestedUrls.length = 0;
     images.length = 0;
+    drawnBoxes.length = 0;
+    Object.assign(favicon, { "href": "favicon.ico", "type": "image/x-icon" });
+    appState.faviconMunicipality = null;
 });
 
 // [name in the link, location]
@@ -323,6 +334,32 @@ test("uitgezoomd komt het gewone icoon terug, ook als het wapen dan pas binnen i
     assert.equal(icon.src, "https://cdn/img/provincie.png");
     assert.equal(classes.size, 0);
     assert.equal(images.length, 1);
+});
+
+test("het wapen van de geopende gemeente is het favicon", () => {
+    map.updateFavicon();
+    map.updateFavicon();
+    assert.equal(images.length, 1);
+    assert.equal(images[0].src, "https://cdn/img/wapens/gm0405.webp");
+    assert.equal(favicon.href, "favicon.ico");
+    images[0].load();
+    assert.deepEqual(favicon, { "href": "data:wapen", "type": "image/png" });
+    assert.deepEqual(drawnBoxes, [[0, 16, 64, 32]]); // Not stretched
+
+    appState.activeMunicipality = "Provincie Utrecht";
+    map.updateFavicon();
+    images[1].error();
+    assert.deepEqual(favicon, { "href": "favicon.ico", "type": "image/x-icon" });
+});
+
+test("een favicon dat te laat binnenkomt, wordt niet meer getoond", () => {
+    map.updateFavicon();
+    appState.activeMunicipality = "Alkmaar";
+    map.updateFavicon();
+    images[1].load();
+    favicon.href = "data:alkmaar";
+    images[0].load();
+    assert.equal(favicon.href, "data:alkmaar");
 });
 
 test("geen wapens zolang de kaart nog niet getekend is", () => {

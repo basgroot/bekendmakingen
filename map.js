@@ -30,6 +30,8 @@ window.initMap = async function initMap() {
         "initialPeriod": null,
         // The marker objects of the municipalities, provinces and water boards:
         "municipalityMarkers": [],
+        // The location whose coat of arms is the favicon (see updateFavicon):
+        "faviconMunicipality": null,
         // The locations of which publications are shown: the active one and, for a municipality, its province and water boards.
         "sources": [],
         // Rings of the boundary of the active municipality, to select the publications of its province and water boards:
@@ -88,6 +90,7 @@ window.initMap = async function initMap() {
     const COAT_OF_ARMS_MIN_ZOOM = 10;
     // Also load the coats of arms this far outside the view (part of its size), for the markers that stick out at the edge:
     const COAT_OF_ARMS_VIEW_MARGIN = 0.1;
+    const FAVICON_SIZE = 64; // Pixels
     const MARKER_MERGE_SIZE_METERS = 50; // An area whose diagonal is shorter than this gets one marker in its middle: a marker icon is 35 pixels wide, which covers about 50 meters at the default zoom level of 16, so separate markers would only stack.
 
     const ORGANISATION_CLAUSES = {
@@ -2380,6 +2383,15 @@ window.initMap = async function initMap() {
     }
 
     /**
+     * Get the link to the coat of arms of a municipality, province or water board.
+     * @param {string} municipalityName Key in locations.json.
+     * @returns {string} Link to the image.
+     */
+    function getCoatOfArmsUrl(municipalityName) {
+        return cdnHost + "/img/wapens/" + appState.municipalities[municipalityName].code.toLowerCase() + ".webp";
+    }
+
+    /**
      * Load the coats of arms of the markers in view, each one only once. Nothing is loaded when zoomed out.
      * @returns {void}
      */
@@ -2402,7 +2414,7 @@ window.initMap = async function initMap() {
                 image.addEventListener("load", function () {
                     setMunicipalityMarkerImage(markerObject);
                 });
-                image.src = cdnHost + "/img/wapens/" + municipalityObject.code.toLowerCase() + ".webp";
+                image.src = getCoatOfArmsUrl(markerObject.municipalityName);
                 markerObject.coatOfArms = image;
             }
             setMunicipalityMarkerImage(markerObject);
@@ -2530,6 +2542,7 @@ window.initMap = async function initMap() {
         }
         document.title = "Bekendmakingen " + appState.activeMunicipality;
         updateCanonicalUrl();
+        updateFavicon();
         updateSiteInfo();
         // Update the meta tags for the preview on social media:
         const ogTitle = document.querySelector('meta[property="og:title"]');
@@ -2540,6 +2553,44 @@ window.initMap = async function initMap() {
         if (twitterTitle) {
             twitterTitle.setAttribute("content", document.title);
         }
+    }
+
+    /**
+     * Use the coat of arms of the active municipality, province or water board as favicon. The favicon of the
+     * site returns when the image is not available.
+     * @returns {void}
+     */
+    function updateFavicon() {
+        const favicon = document.querySelector('link[rel~="icon"]');
+        const municipalityName = appState.activeMunicipality;
+        if (favicon === null || appState.faviconMunicipality === municipalityName) {
+            return;
+        }
+        appState.faviconMunicipality = municipalityName;
+        const image = new Image();
+        image.crossOrigin = "anonymous"; // Otherwise the canvas cannot be read
+        image.addEventListener("load", function () {
+            if (appState.faviconMunicipality !== municipalityName) {
+                return; // Another municipality was opened in the meantime
+            }
+            // A favicon is square and the images are not. PNG, because not every browser shows a WebP favicon:
+            const canvas = document.createElement("canvas");
+            canvas.width = FAVICON_SIZE;
+            canvas.height = FAVICON_SIZE;
+            const scale = FAVICON_SIZE / Math.max(image.naturalWidth, image.naturalHeight);
+            const width = image.naturalWidth * scale;
+            const height = image.naturalHeight * scale;
+            canvas.getContext("2d").drawImage(image, (FAVICON_SIZE - width) / 2, (FAVICON_SIZE - height) / 2, width, height);
+            favicon.type = "image/png";
+            favicon.href = canvas.toDataURL("image/png");
+        });
+        image.addEventListener("error", function () {
+            if (appState.faviconMunicipality === municipalityName) {
+                favicon.type = "image/x-icon";
+                favicon.href = "favicon.ico";
+            }
+        });
+        image.src = getCoatOfArmsUrl(municipalityName);
     }
 
     /**
@@ -3354,8 +3405,8 @@ window.initMap = async function initMap() {
                             }
                         });
                     } else {
-                        // POINT(120097.26  488031.32)
-                        const coordinates = geometrie.replace("POINT", "").trim().replace("(", "").replace(")", "").split("  ");
+                        // POINT(120097.26  488031.32), sometimes with one space, or a line break before the ")"
+                        const coordinates = geometrie.replace("POINT", "").replace(/[()]/g, "").trim().split(/\s+/);
                         if (coordinates.length === 2) {
                             const latLng = convertRijksdriehoekToLatLng(parseFloat(coordinates[0]), parseFloat(coordinates[1]));
                             addCoordinateToList(latLng.lat + " " + latLng.lng);
@@ -3372,6 +3423,8 @@ window.initMap = async function initMap() {
                     processPointLegacy(gebiedsmarkering.Punt.geometrie); // "POINT(120097.26  488031.32)"
                 } else if (gebiedsmarkering.hasOwnProperty("Adres") && gebiedsmarkering.Adres.hasOwnProperty("locatiepunt")) {
                     addCoordinateToList(gebiedsmarkering.Adres.locatiepunt); // "51.5153294378518 4.6993593555447"
+                } else if (gebiedsmarkering.hasOwnProperty("Hectometerpaal") && gebiedsmarkering.Hectometerpaal.hasOwnProperty("locatiepunt")) {
+                    addCoordinateToList(gebiedsmarkering.Hectometerpaal.locatiepunt); // "51.9801054800726 6.00665240922127"
                 } else if (gebiedsmarkering.hasOwnProperty("Vlak") && gebiedsmarkering.Vlak.hasOwnProperty("locatiegebied")) {
                     // POLYGON((4.6486927 51.821361,4.6486994 51.821359,4.6490134 51.821248,4.6493861 51.82149,4.6493794 51.821528,4.6491439 51.821666,4.6490908 51.82163,4.6488611 51.821475,4.6486927 51.821361))
                     processPolygon(gebiedsmarkering.Vlak.locatiegebied);

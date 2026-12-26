@@ -183,6 +183,24 @@ class SruParsingTests(unittest.TestCase):
                     ["53.47865 6.1623977", "53.478849 6.1621905", "53.478727 6.1616761", "53.478731 6.1610737"],
                 )
 
+    def test_point_with_other_whitespace(self):
+        # The spacing of prb-2026-8033
+        for point in ("POINT(155000  463000)", "POINT(155000 463000)", "POINT (155000 463000\n        )"):
+            geometry = f"<gebiedsmarkering><Punt><geometrie>{point}</geometrie></Punt></gebiedsmarkering>"
+            with self.subTest(point=point):
+                pubs, _, _ = self.parse(RECORD_RESPONSE.replace("<available>", geometry + "<available>"))
+                self.assertEqual(pubs[0]["location"], ["52.15517 5.387206"])
+
+    def test_hectometre_post_is_a_location(self):
+        # prb-2026-22255 (N338 in Lathum)
+        geometry = """<gebiedsmarkering><Hectometerpaal>
+          <geometrie>POINT(197557.174 443703.596)</geometrie>
+          <locatiepunt>51.9801054800726 6.00665240922127</locatiepunt>
+          <locatiegebied>51.980105,6.0066524</locatiegebied>
+        </Hectometerpaal></gebiedsmarkering>"""
+        pubs, _, _ = self.parse(RECORD_RESPONSE.replace("<available>", geometry + "<available>"))
+        self.assertEqual(pubs[0]["location"], ["51.9801054800726 6.00665240922127"])
+
     def test_unexpected_geometry_error_is_not_treated_as_a_bad_coordinate(self):
         geometry = "<gebiedsmarkering><Punt><geometrie>POINT(155000  463000)</geometrie></Punt></gebiedsmarkering>"
         xml = RECORD_RESPONSE.replace("<available>", geometry + "<available>")
