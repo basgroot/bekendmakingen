@@ -318,7 +318,7 @@ Many publications only have a generic type (`andere vergunning`, `ruimtelijke or
 | `constructie`   | Title is about asbestos or demolition, or type `ruimtelijke ordening` with a building term in the title                                                                        |
 | `wetboek`       | Fallback                                                                                                                                                                       |
 
-Every icon has four files: `img/<name>.svg` (350×450, popup), `img/<name>.png` and `img/<name>-highlight.png` (35×45, map) and `img/src/<name>.png` (700×900). The map and the popup load these files from GitHub Pages (`cdnHost`), not from the web server of the site, so a new icon is missing everywhere, also on a local map, until it is on `main`. The choice is tested with real titles in `test/iconen.test.mjs`.
+Every icon has four files: `img/<name>.svg` (350×450, popup), `img/<name>.png` and `img/<name>-highlight.png` (70×90, shown at 35×45 on the map, so they are sharp on phones) and `img/src/<name>.png` (700×900). The map and the popup load these files from GitHub Pages (`cdnHost`), not from the web server of the site, so a new icon is missing everywhere, also on a local map, until it is on `main`. The choice is tested with real titles in `test/iconen.test.mjs`.
 
 ---
 
@@ -452,7 +452,7 @@ Provinces and water boards use their full key: `?in=Provincie Utrecht`, `?in=Wat
 
 ## Provinces and water boards on the map (`map.js`)
 
-- Every location has a marker with the icon of its type: `img/gemeente.png`, `img/provincie.png` or `img/waterschap.png`. From zoom level 10 (`COAT_OF_ARMS_MIN_ZOOM`) its coat of arms replaces that icon. `getMarkerLabel` puts "Provincie" on a line above the name of a province, and leaves out the type of a water board ("Waterschap Limburg" → "Limburg"). They are visible at every zoom level, like the municipalities.
+- Every location has a marker with the icon of its type: `img/gemeente.png`, `img/provincie.png` or `img/waterschap.png` (100×122, shown at 50×61). From zoom level 10 (`COAT_OF_ARMS_MIN_ZOOM`) its coat of arms replaces that icon. `getMarkerLabel` puts "Provincie" on a line above the name of a province, and leaves out the type of a water board ("Waterschap Limburg" → "Limburg"). They are visible at every zoom level, like the municipalities.
 - From zoom level 11 they overlap no other marker; further out there is no room, and municipalities overlap each other as well. Where the `center` is too close to one, the location has a `marker` position beside it. `test/locaties.test.mjs` checks this, including the width of the labels.
 - The coats of arms are in `img/wapens/<code>.webp`: the `code` in lower case (`gm0361.webp`), at most 80×80 pixels (shown at 38, so sharp on a phone) and about 3 KB each. `updateCoatsOfArms` runs on every `idle` and only loads the ones in or just outside the view, each one once, so opening a municipality at level 16 loads next to nothing. Until an image is there, or when it is missing, the icon of the type stays (`setMunicipalityMarkerImage`). The border has the colour of the type: blue, brown or teal (`.coatOfArms` in `map.css`).
 - The coat of arms of the active location is also the favicon (`updateFavicon`), drawn on a square canvas as PNG. `favicon.ico` stays until it is loaded, and returns when it is missing.

@@ -199,12 +199,12 @@ h2.info_window_heading {
     transform: translateY(-50%);
     width: 160px;
     z-index: 1000;
-    pointer-events: auto;
+    pointer-events: none;
 }
 
-/* Without an ad the overlay is empty and invisible, but would still catch the clicks and scrolling meant for the map. */
-#adOverlay:has(> [data-ad-status="unfilled"]) {
-    display: none;
+/* Without an ad the overlay is empty and invisible. Only catch clicks and scrolling when there is one, so the map behind it works. */
+#adOverlay:has(> [data-ad-status="filled"]) {
+    pointer-events: auto;
 }
 
 @media (max-width: 480px) {
