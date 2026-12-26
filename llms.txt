@@ -32,6 +32,14 @@ Examples:
 
 The interactive map can be used to discover government publications for other Dutch municipalities.
 
+## Provinces and water boards
+
+The 12 provinces and 21 water boards (waterschappen) use the same `in` parameter, with their full name. Without "Provincie", `Utrecht` and `Groningen` are the municipalities.
+
+- [Provincie Utrecht](https://bouwmelding.nl/?in=Provincie+Utrecht)
+- [Waterschap Limburg](https://bouwmelding.nl/?in=Waterschap+Limburg)
+- [Hoogheemraadschap van Delfland](https://bouwmelding.nl/?in=Hoogheemraadschap+van+Delfland)
+
 ## Data source
 
 Bouwmelding.nl uses data from the official Dutch government publication system:
@@ -40,7 +48,7 @@ Bouwmelding.nl uses data from the official Dutch government publication system:
 
 ## Coverage
 
-Bouwmelding.nl provides access to government publications from municipalities and other public authorities across the Netherlands.
+Bouwmelding.nl provides access to government publications from municipalities, provinces, water boards and other public authorities across the Netherlands.
 
 Publications may include:
 

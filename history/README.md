@@ -4,7 +4,7 @@ Deze map bevat gecachte publicatiegegevens opgehaald van de API van de officiël
 
 ## Mapstructuur
 
-Bestanden zijn georganiseerd per jaar, en daarbinnen per gemeente en maand:
+Bestanden zijn georganiseerd per jaar, en daarbinnen per gemeente, provincie of waterschap en per maand:
 
 ```
 history/
@@ -23,7 +23,7 @@ Elke maand die `periods.json` aanbiedt moet hier een bestand hebben. Andersom ge
 
 ## Bestandsformaat
 
-Elk bestand heeft de naam `<gemeente-slug>-<jaar>-<maand>.json` en bevat één JSON-object:
+Elk bestand heeft de naam `<slug>-<jaar>-<maand>.json` en bevat één JSON-object:
 
 ```json
 {
@@ -51,9 +51,9 @@ Elk bestand heeft de naam `<gemeente-slug>-<jaar>-<maand>.json` en bevat één J
 | `description` | Omschrijving van de publicatie (vaak gelijk aan `title`) |
 | `location` | Array van `"lat lng"`-strings; lege array als er geen locatie beschikbaar is |
 
-## Gemeenteslugs
+## Slugs
 
-Gemeenteslugs zijn afgeleid van `municipalities.json` in de hoofdmap van deze repository. De slug is de gemeentenaam in kleine letters, waarbij spaties zijn vervangen door koppeltekens (`get_storage_name` in `scripts/fetch_history.py`):
+Slugs zijn afgeleid van `locations.json` in de hoofdmap van deze repository, met daarin gemeenten, provincies en waterschappen. De slug is de naam in kleine letters, waarbij spaties zijn vervangen door koppeltekens (`get_storage_name` in `scripts/fetch_history.py`):
 
 ```python
 return get_lookup_name(key, data).lower().replace(" ", "-")
@@ -61,19 +61,21 @@ return get_lookup_name(key, data).lower().replace(" ", "-")
 
 Er wordt verder **niets** genormaliseerd of weggehaald. Diakriet blijft dus in de bestandsnaam staan:
 
-| Gemeente | Slug |
+| Naam | Slug |
 |---|---|
 | `Amsterdam` | `amsterdam` |
 | `'s-Gravenhage` | `'s-gravenhage` |
 | `IJsselstein` | `ijsselstein` (enkel kleine letters, geen normalisatie) |
 | `Noardeast-Fryslân` | `noardeast-fryslân` |
 | `Súdwest-Fryslân` | `súdwest-fryslân` |
+| `Provincie Utrecht` | `provincie-utrecht` |
+| `Waterschap Limburg` | `waterschap-limburg` |
 
 Wie de diakriet weghaalt bij het samenstellen van een bestandsnaam, krijgt een 404.
 
-Sommige gemeenten hebben een `lookupName` in `municipalities.json` om te verwijzen naar de juiste slug die de publicatie-API gebruikt. Bijvoorbeeld:
+Sommige gemeenten hebben een `lookupName` in `locations.json` om te verwijzen naar de juiste slug die de publicatie-API gebruikt. Bijvoorbeeld:
 
-| Sleutel in municipalities.json | lookupName (slug in bestandsnamen) |
+| Sleutel in locations.json | lookupName (slug in bestandsnamen) |
 |-------------------------------|-------------------------------------|
 | Den Haag | 's-Gravenhage → `'s-gravenhage` |
 | Den Bosch | 's-Hertogenbosch → `'s-hertogenbosch` |
@@ -82,11 +84,11 @@ Sommige gemeenten hebben een `lookupName` in `municipalities.json` om te verwijz
 
 ## Bron gemeentelijst
 
-De lijst van gemeenten in `municipalities.json` is gecontroleerd aan de hand van de gemeentelijke indelingen van het CBS (Centraal Bureau voor de Statistiek). Het uitgangspunt voor de indeling van 2017 is:
+De lijst van gemeenten in `locations.json` is gecontroleerd aan de hand van de gemeentelijke indelingen van het CBS (Centraal Bureau voor de Statistiek). Het uitgangspunt voor de indeling van 2017 is:
 
 > https://www.cbs.nl/nl-nl/onze-diensten/methoden/classificaties/overig/gemeentelijke-indelingen-per-jaar/indeling-per-jaar/gemeentelijke-indeling-op-1-januari-2017
 
-Gemeenten die na 2017 zijn ontstaan door een herindeling hebben een `origin`-veld in `municipalities.json` met het jaar van de herindeling en de voorgangers. Bijvoorbeeld:
+Gemeenten die na 2017 zijn ontstaan door een herindeling hebben een `origin`-veld in `locations.json` met het jaar van de herindeling en de voorgangers. Bijvoorbeeld:
 
 ```json
 "Altena": {

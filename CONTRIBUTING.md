@@ -7,7 +7,7 @@ Thank you for your interest in contributing! This project displays Dutch governm
 - **Bug reports** -- something broken or displaying incorrectly? Open an issue.
 - **Feature requests** -- have an idea to improve the map or data display? Open an issue to discuss it first.
 - **Code contributions** -- bug fixes and improvements are welcome via pull request.
-- **Data corrections** -- if municipality data in `municipalities.json` or period data in `periods.json` is outdated, a PR is the fastest fix.
+- **Data corrections** -- if a municipality, province or water board in `locations.json` or period data in `periods.json` is outdated, a PR is the fastest fix.
 
 ## Getting Started
 
@@ -70,7 +70,7 @@ npm run lint:fix
 npm test
 ```
 
-This runs the objection period (bezwaartermijn) code of `map.js` on real publications stored in `test/fixtures/`. When you add a wording to `map.js`, save the XML of a publication that uses it there and add a line to `test/bezwaartermijn.test.mjs`. The choice of the marker icon (`getIconName`) is tested with real titles in `test/iconen.test.mjs`. How the live API response becomes publications (`addPublications`) is tested in `test/publicaties.test.mjs`. Which history files and which days the map loads, also around New Year, is tested in `test/periodes.test.mjs`. How many markers a publication gets, and where, is tested in `test/markers.test.mjs`. Which municipality a link opens, and how it is requested from the API, is tested in `test/gemeentes.test.mjs` with the real `municipalities.json`.
+This runs the objection period (bezwaartermijn) code of `map.js` on real publications stored in `test/fixtures/`. When you add a wording to `map.js`, save the XML of a publication that uses it there and add a line to `test/bezwaartermijn.test.mjs`. The choice of the marker icon (`getIconName`) is tested with real titles in `test/iconen.test.mjs`. How the live API response becomes publications (`addPublications`) is tested in `test/publicaties.test.mjs`. Which history files and which days the map loads, also around New Year, is tested in `test/periodes.test.mjs`. How many markers a publication gets, and where, is tested in `test/markers.test.mjs`. Which municipality a link opens, and how it is requested from the API, is tested in `test/gemeentes.test.mjs` with the real `locations.json`. The same for provinces and water boards, and whether their markers stay clear of all others, is tested in `test/locaties.test.mjs`.
 
 ### Build Artifacts
 

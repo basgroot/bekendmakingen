@@ -1,5 +1,5 @@
 // Tests which municipality a link opens (?in=), where the map starts, and how that
-// municipality is requested from the SRU API. This uses the real municipalities.json, so a
+// municipality is requested from the SRU API. This uses the real locations.json, so a
 // municipal reorganisation that breaks existing links shows up here.
 //
 // The functions are cut out of map.js, because that file is a classic browser script that
@@ -15,12 +15,16 @@ const FUNCTION_NAMES = [
     "buildCreatorClause",
     "getHistoryPath",
     "getInitialMapSettings",
+    "getInitialZoomLevel",
+    "getLocationType",
     "getMunicipalityFromUrl",
     "getOriginToMunicipality",
     "isLocationInUrl"
 ];
 const source = readFileSync(new URL("../map.js", import.meta.url), "utf8");
-const municipalities = JSON.parse(readFileSync(new URL("../municipalities.json", import.meta.url), "utf8"));
+const locations = JSON.parse(readFileSync(new URL("../locations.json", import.meta.url), "utf8"));
+// Provinces and water boards are tested in locaties.test.mjs, but the lookups below have to work with all of them.
+const municipalities = Object.fromEntries(Object.entries(locations).filter(([, data]) => data.type === "gemeente"));
 
 /**
  * Collect the source of the functions under test from map.js.
@@ -67,7 +71,7 @@ return { ${FUNCTION_NAMES.join(", ")} };
 })`)(appState, browser, google, (zoom, { lat, lng }) => updatedUrls.push({ "in": appState.activeMunicipality, zoom, lat, lng }), { "log": () => {} });
 
 beforeEach(() => {
-    Object.assign(appState, { "activeMunicipality": "Hoorn", "initialZoomLevel": 16, municipalities });
+    Object.assign(appState, { "activeMunicipality": "Hoorn", "initialZoomLevel": 16, "initialZoomLevelRegion": 11, "municipalities": locations });
     browser.location.search = "";
     updatedUrls.length = 0;
 });

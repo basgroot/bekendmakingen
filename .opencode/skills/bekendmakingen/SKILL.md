@@ -1,11 +1,11 @@
 ---
 name: bekendmakingen
-description: Architecture, data sources, and key logic of the bekendmakingen repo (bouwmelding.nl) — covers the SRU 2.0 API, municipalities.json structure and CBS verification, history file format, bezwaartermijn calculation, and icon classification.
+description: Architecture, data sources, and key logic of the bekendmakingen repo (bouwmelding.nl) — covers the SRU 2.0 API, locations.json structure and CBS verification, history file format, bezwaartermijn calculation, and icon classification.
 ---
 
 # bekendmakingen (bouwmelding.nl)
 
-This skill describes the architecture, data sources, and key logic of the `bekendmakingen` repository, which powers [bouwmelding.nl](https://bouwmelding.nl/) — an interactive map showing official Dutch government publications (vergunningen, meldingen, besluiten) per gemeente.
+This skill describes the architecture, data sources, and key logic of the `bekendmakingen` repository, which powers [bouwmelding.nl](https://bouwmelding.nl/) — an interactive map showing official Dutch government publications (vergunningen, meldingen, besluiten) per gemeente, provincie or waterschap.
 
 ---
 
@@ -48,7 +48,7 @@ https://repository.overheid.nl/sru
   &httpAccept=application/json
 ```
 
-- `dt.creator` is the municipality name as used by the API (see `lookupName` in `municipalities.json`).
+- `dt.creator` is the municipality name as used by the API (see `lookupName` in `locations.json`). It is the same for the municipality and the province of Utrecht or Groningen, so the query also has a clause on `w.organisatietype` that depends on the `type` (`ORGANISATION_CLAUSES`).
 - The live query has no end-date clause — it always requests everything from `{startDate}` onward (`startDate` is ~6 weeks back, or the 1st of the current month when last month's history file exists). A `dt.available<=` clause only appears in a commented example URL, not in the constructed query.
 - Pagination: each page returns `nextRecordPosition`; the code follows it (`maximumRecords=500`, so effectively +500 per page) until the field is absent, fetching and merging all pages.
 - Retries: up to `MAX_RETRIES` (= 7) attempts with **linear** back-off — `attemptNumber * 5` seconds (5 s, 10 s, 15 s, …), in `loadDataWithRetries`.
@@ -78,15 +78,17 @@ The raw JSON record is nested under `recordData.gzd.originalData`:
 
 ---
 
-## `municipalities.json`
+## `locations.json`
 
-Located at the repository root. Contains **341 municipalities** (matching the CBS count for 1 January 2027).
+Located at the repository root. Contains **341 municipalities** (matching the CBS count for 1 January 2027), the **12 provinces** and the **21 water boards** (waterschappen). The site (`map.js`), the sitemap, `scripts/fetch_history.py` and the update workflow read this file.
 
 ### Structure
 
 ```json
 {
   "Amsterdam": {
+    "type": "gemeente",
+    "code": "GM0363",
     "center": { "lat": 52.37208, "lng": 4.89921 },
     "origin": {
       "year": 2022,
@@ -94,21 +96,34 @@ Located at the repository root. Contains **341 municipalities** (matching the CB
     }
   },
   "Den Haag": {
+    "type": "gemeente",
+    "code": "GM0518",
     "center": { "lat": 52.07667, "lng": 4.29861 },
     "lookupName": "'s-Gravenhage"
+  },
+  "Provincie Utrecht": {
+    "type": "provincie",
+    "code": "PV26",
+    "center": { "lat": 52.08423, "lng": 5.16386 },
+    "marker": { "lat": 52.06303, "lng": 5.15778 },
+    "creators": ["Utrecht"]
   }
 }
 ```
 
-| Field        | Required | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| ------------ | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `center.lat` | yes      | WGS84 latitude of municipality centre                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| `center.lng` | yes      | WGS84 longitude of municipality centre                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| `code`       | yes      | CBS gemeentecode with `GM` prefix (e.g. `"GM0893"`). Lowercased it is the TOOI id: `https://identifier.overheid.nl/tooi/id/gemeente/gm0893`. Not usable in SRU queries: the API only knows names.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| `url`        | no       | Official website of the municipality (e.g. `"https://www.amsterdam.nl"`). Present on most entries.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| `origin`     | no       | Present when the municipality was formed by a merger after the baseline year (2017). Contains `year` (year of merger) and `municipalities` (array of predecessor names).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| `lookupName` | no       | If present, this name is sent to the SRU API instead of the key. Used for municipalities whose official API name differs from the display name (e.g. `Den Haag` → `'s-Gravenhage`).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| `creators`   | no       | Exact `dt.creator` names for this municipality, e.g. `["Bergen (L)", "Bergen (Li)", "Bergen (LI)"]`. Replaces the partial match on `lookupName` or the key by an exact match on every name in the list, joined with OR, in the live query of the site and in the history scripts; it never expires. Use it where a partial match catches an unrelated creator ("Bergen" also matches Bergen (NH), Bergen op Zoom and Berg en Dal), for an old spelling (Dantumadiel, Dantumadeel), or to keep a dissolved municipality's name after a merger (Hilversum: `Wijdemeren`). An `origin` name that also appears here is not queried separately but covered by the exact query (Hilversum: `Loosdrecht`, whose partial match only finds "Plassenschap Loosdrecht e.o."). Exact matching misses unlisted variants, so list every spelling. File names still come from `lookupName` or the key. |
+| Field        | Required | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| ------------ | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `center.lat` | yes      | WGS84 latitude of the centre. Publications without a location are placed here                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| `center.lng` | yes      | WGS84 longitude of the centre. Publications without a location are placed here                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| `type`       | yes      | `gemeente`, `provincie` or `waterschap`. Selects the tier of government in the query (`w.organisatietype`, `ORGANISATION_CLAUSES` in `map.js` and `scripts/fetch_history.py`), because `dt.creator` is "Utrecht" for both the municipality and the province. Also selects the icon of the marker.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| `marker`     | no       | Position of the marker, for a province or water board whose `center` is too close to another marker.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| `code`       | yes      | TOOI code in upper case: `GM0893` (the CBS gemeentecode), `PV26` or `WS0665`. Lowercased it is the TOOI id: `https://identifier.overheid.nl/tooi/id/gemeente/gm0893`. Not usable in SRU queries: the API only knows names.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| `url`        | no       | Official website (e.g. `"https://www.amsterdam.nl"`). Present on most entries.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| `origin`     | no       | Present when the municipality was formed by a merger after the baseline year (2017). Contains `year` (year of merger) and `municipalities` (array of predecessor names).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| `lookupName` | no       | If present, this name is sent to the SRU API instead of the key. Used for municipalities whose official API name differs from the display name (e.g. `Den Haag` → `'s-Gravenhage`).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| `creators`   | no       | Exact `dt.creator` names for this municipality, e.g. `["Bergen (L)", "Bergen (Li)", "Bergen (LI)"]`. Replaces the partial match on `lookupName` or the key by an exact match on every name in the list, joined with OR, in the live query of the site and in the history scripts; it never expires. Use it where a partial match catches an unrelated creator ("Bergen" also matches Bergen (NH), Bergen op Zoom and Berg en Dal), for an old spelling (Dantumadiel, Dantumadeel), or to keep a dissolved municipality's name after a merger (Hilversum: `Wijdemeren`). An `origin` name that also appears here is not queried separately but covered by the exact query (Hilversum: `Loosdrecht`, whose partial match only finds "Plassenschap Loosdrecht e.o."). Exact matching misses unlisted variants, so list every spelling. Provinces and water boards always have this list, with every name used since 2013, including predecessors. File names still come from `lookupName` or the key. |
+
+Provinces and water boards have their type in the key (`Provincie Utrecht`, `Waterschap Limburg`), so keys and file names stay unique.
 
 ### Notable `lookupName` mappings
 
@@ -156,7 +171,7 @@ history/
 
 ### File naming
 
-`<gemeente-slug>-<YYYY>-<MM>.json`
+`<slug>-<YYYY>-<MM>.json`
 
 **Slug derivation** (`get_storage_name` in `scripts/fetch_history.py`): lowercase the name and replace spaces with hyphens. That is all — nothing else is stripped or normalised, so diacritics survive into the file name:
 
@@ -169,10 +184,12 @@ return get_lookup_name(key, data).lower().replace(" ", "-")
 - `IJsselstein` → `ijsselstein` (plain lowercasing, not normalisation)
 - `Noardeast-Fryslân` → `noardeast-fryslân`
 - `Súdwest-Fryslân` → `súdwest-fryslân`
+- `Provincie Utrecht` → `provincie-utrecht`
+- `Waterschap Amstel, Gooi en Vecht` → `waterschap-amstel,-gooi-en-vecht`
 
 Building a file name by stripping the diacritics yields a 404. The non-ASCII names also do not match ASCII-only sparse-checkout patterns, which is why those files stay in the working tree of an otherwise sparse checkout.
 
-If a `lookupName` is present in `municipalities.json`, the slug is derived from `lookupName` instead of the key.
+If a `lookupName` is present in `locations.json`, the slug is derived from `lookupName` instead of the key.
 
 ### File format
 
@@ -316,7 +333,7 @@ Two invariants make that safe:
 
 Measured over `history/2026-07` + `2026-08`, 76.430 publications in all 342 municipalities: **699.351 → 294.302 markers (42%)**. Amsterdam over a six week window: 40.843 → 15.206. The worst extent loss of any single publication is 37 m. Computing the reduction costs about 24 ms for Amsterdam, spread over the chunks.
 
-Note that `findUniquePosition` still shifts markers that land on exactly the same coordinate, and that publications without any location are all placed on the municipality centre.
+Note that `findUniquePosition` still shifts markers that land on exactly the same coordinate, and that publications without any location are all placed on the `center` of the location.
 
 ---
 
@@ -375,13 +392,25 @@ The extracted date is the deadline; 6 weeks (42 days) are subtracted to derive t
 
 | Parameter  | Values                              | Effect                                              |
 | ---------- | ----------------------------------- | --------------------------------------------------- |
-| `?in=`     | gemeente name                       | Pre-selects a municipality (see below)              |
+| `?in=`     | name in `locations.json`            | Pre-selects a location (see below)                  |
 | `?period=` | `3d`, `7d`, `14d`, `all`, `YYYY-MM` | Pre-selects a time period                           |
 | `?zoom=`   | number                              | Sets map zoom level                                 |
 | `?center=` | `lat,lng`                           | Sets map centre                                     |
 | `?pub=`    | licence ID (e.g. `gmb-2023-56454`)  | Opens the info window for that publication directly |
 
-`?in=` is matched case insensitive (`getMunicipalityFromUrl`). A former municipality from an `origin` list resolves to the municipality it merged into, and the URL is rewritten to the current name: `?in=Weesp` → `?in=Amsterdam`. So does a name from a `creators` list: `?in='s-Gravenhage` → `?in=Den Haag`. Without its province, `?in=Bergen` opens Bergen (Noord-Holland). The combobox uses the same lookup (`getOriginToMunicipality`). A former municipality that was split over several successors (Boarnsterhim) resolves to the last one in `municipalities.json`.
+`?in=` is matched case insensitive (`getMunicipalityFromUrl`). A former municipality from an `origin` list resolves to the municipality it merged into, and the URL is rewritten to the current name: `?in=Weesp` → `?in=Amsterdam`. So does a name from a `creators` list: `?in='s-Gravenhage` → `?in=Den Haag`. Without its province, `?in=Bergen` opens Bergen (Noord-Holland). The combobox uses the same lookup (`getOriginToMunicipality`). A former municipality that was split over several successors (Boarnsterhim) resolves to the last one in `locations.json`.
+
+Provinces and water boards use their full key: `?in=Provincie Utrecht`, `?in=Waterschap Limburg`. A municipality goes before a province of the same name, so `?in=Utrecht` stays the municipality, while `?in=Limburg` opens the province.
+
+---
+
+## Provinces and water boards on the map (`map.js`)
+
+- Every location has a marker with the icon of its type: `img/gemeente.png`, `img/provincie.png` or `img/waterschap.png`. `getMarkerLabel` leaves out the type ("Provincie Utrecht" → "Utrecht").
+- Below zoom level 11 (`REGION_MARKER_ZOOM`) the markers of provinces and water boards are hidden: there is no room for them between the municipalities. `isMunicipalityMarkerVisible` decides this for every marker.
+- From zoom level 11 they overlap no other marker. Where the `center` is too close to one, the location has a `marker` position beside it. `test/locaties.test.mjs` checks this, including the width of the labels.
+- They open at zoom level 11 (`initialZoomLevelRegion`) instead of 16. `getMapScale` spreads and thins out the publication markers accordingly, and the limits of `getPeriodForZoom` shift along.
+- The location of the visitor only selects a municipality (`activateClosestMunicipality`).
 
 ---
 
@@ -400,7 +429,7 @@ The Google Maps API key in `index.html` is restricted by referrer. Besides the p
 - `http://127.0.0.1:8765/*`: the static server from `.claude/launch.json` (`python -m http.server 8765 --bind 127.0.0.1`). Start it with `preview_start` and the name `bekendmakingen`.
 - `index.html` opened as a file from `C:/repos/bekendmakingen/`.
 
-Any other address fails with `RefererNotAllowedMapError` and the map stays blank: `http://localhost:8765` is a different referrer, so is another port, and so is a checkout in another folder. The data still loads, because `getData` reads `periods.json`, `municipalities.json` and `history/` from GitHub Pages (`cdnHost`, the `main` branch), not from the local files. Only `map.min.js` and `map.min.css` come from the working tree, so run `npm run build` before testing a change to `map.js` (the pre-commit hook does it as well).
+Any other address fails with `RefererNotAllowedMapError` and the map stays blank: `http://localhost:8765` is a different referrer, so is another port, and so is a checkout in another folder. The data still loads, because `getData` reads `periods.json`, `locations.json` and `history/` from GitHub Pages (`cdnHost`, the `main` branch), not from the local files. Only `map.min.js` and `map.min.css` come from the working tree, so run `npm run build` before testing a change to `map.js` (the pre-commit hook does it as well).
 
 Useful checks in the browser console:
 
@@ -419,9 +448,9 @@ Useful checks in the browser console:
 | `map.css`                       | Styles                                                   |
 | `map.min.css`                   | Minified build output (do not edit)                      |
 | `index.html`                    | Entry point, Google Maps API key, PWA meta               |
-| `municipalities.json`           | Municipality list with coordinates and merger history    |
+| `locations.json`                | Municipalities, provinces and water boards               |
 | `periods.json`                  | Time period filter options (rolling + monthly 2013–2026) |
-| `history/<year>/*.json`         | Cached monthly publication data per municipality         |
+| `history/<year>/*.json`         | Cached monthly publication data per location             |
 | `manual/*.pdf`                  | SRU 2.0 API documentation (v1.2, v1.3, v1.4)             |
 | `manual/example-amsterdam.json` | Sample raw SRU API JSON response                         |
 | `.githooks/pre-commit.cjs`      | Pre-commit: prettier → eslint → rebuild min.js/min.css   |

@@ -1,9 +1,9 @@
 # Keeps the history files up to date.
-# Runs every three days. scripts/fetch_history.py resumes per municipality from
-# the most recent publication in its most recent history file, in whichever
-# month that is, and requests everything from that date up to and including the
-# target month in a single query. When that period crosses a month boundary the
-# result is split and every affected month is written, so the month that just
+# Runs every three days. scripts/fetch_history.py resumes per location
+# (municipality, province or water board) from the most recent publication in its
+# most recent history file, in whichever month that is, and requests everything
+# from that date up to and including the target month in a single query. When
+# that period crosses a month boundary the result is split and every affected month is written, so the month that just
 # ended is completed automatically and a run that has been missing for weeks
 # repairs itself. No calendar rule is involved.
 # The authoritative file for a completed month is still exported from the
@@ -98,12 +98,12 @@ jobs:
           MONTH=$(printf "%02d" "$((10#$MONTH))")
 
           # The full working tree is large, so only check out what is needed:
-          # the script, the municipality list, periods.json and the months the
+          # the script, the list of locations, periods.json and the months the
           # script may read or write. Collect the years as well, for staging the
           # result.
           SPARSE="/scripts/
           /.gitignore
-          /municipalities.json
+          /locations.json
           /periods.json"
           YEARS=""
           for OFFSET in $(seq 0 "$LOOKBACK_MONTHS"); do
@@ -170,7 +170,7 @@ jobs:
             --max-failures 3 \
             ${{ steps.period.outputs.args }}
 
-      # The script writes each municipality to disk as it finishes it, so hours
+      # The script writes each location to disk as it finishes it, so hours
       # of work are already on disk by the time it gives up over --max-failures
       # or the job runs into timeout-minutes above. A plain `if: inputs.dry_run
       # != true` has success() ANDed onto it implicitly, which skipped this step

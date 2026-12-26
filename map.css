@@ -196,6 +196,7 @@ h2.info_window_heading {
 .municipalityCombo {
     min-width: 220px;
     text-align: left;
+    text-overflow: ellipsis;
     padding: 0 10px;
 }
 

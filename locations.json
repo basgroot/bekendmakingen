@@ -3581,7 +3581,11 @@
             "lat": 51.56172,
             "lng": 5.18513
         },
-        "creators": ["Noord-Brabant"]
+        "creators": ["Noord-Brabant"],
+        "marker": {
+            "lat": 51.55279,
+            "lng": 5.18639
+        }
     },
     "Provincie Noord-Holland": {
         "type": "provincie",
@@ -3611,7 +3615,11 @@
             "lat": 52.08423,
             "lng": 5.16386
         },
-        "creators": ["Utrecht"]
+        "creators": ["Utrecht"],
+        "marker": {
+            "lat": 52.06303,
+            "lng": 5.15778
+        }
     },
     "Provincie Zeeland": {
         "type": "provincie",
@@ -3631,7 +3639,11 @@
             "lat": 51.9391,
             "lng": 4.44243
         },
-        "creators": ["Zuid-Holland"]
+        "creators": ["Zuid-Holland"],
+        "marker": {
+            "lat": 51.94645,
+            "lng": 4.42823
+        }
     },
     "Hoogheemraadschap De Stichtse Rijnlanden": {
         "type": "waterschap",
@@ -3641,7 +3653,11 @@
             "lat": 52.05321,
             "lng": 5.0864
         },
-        "creators": ["Hoogheemraadschap De Stichtse Rijnlanden"]
+        "creators": ["Hoogheemraadschap De Stichtse Rijnlanden"],
+        "marker": {
+            "lat": 52.05688,
+            "lng": 5.0848
+        }
     },
     "Hoogheemraadschap Hollands Noorderkwartier": {
         "type": "waterschap",
@@ -3661,7 +3677,11 @@
             "lat": 52.00288,
             "lng": 4.30275
         },
-        "creators": ["Hoogheemraadschap van Delfland"]
+        "creators": ["Hoogheemraadschap van Delfland"],
+        "marker": {
+            "lat": 52.0031,
+            "lng": 4.30072
+        }
     },
     "Hoogheemraadschap van Rijnland": {
         "type": "waterschap",
@@ -3671,7 +3691,11 @@
             "lat": 52.22407,
             "lng": 4.60225
         },
-        "creators": ["Hoogheemraadschap van Rijnland"]
+        "creators": ["Hoogheemraadschap van Rijnland"],
+        "marker": {
+            "lat": 52.23153,
+            "lng": 4.6001
+        }
     },
     "Hoogheemraadschap van Schieland en de Krimpenerwaard": {
         "type": "waterschap",
@@ -3681,7 +3705,11 @@
             "lat": 51.96725,
             "lng": 4.62139
         },
-        "creators": ["Hoogheemraadschap van Schieland en de Krimpenerwaard"]
+        "creators": ["Hoogheemraadschap van Schieland en de Krimpenerwaard"],
+        "marker": {
+            "lat": 51.99724,
+            "lng": 4.61281
+        }
     },
     "Waterschap Aa en Maas": {
         "type": "waterschap",
@@ -3691,7 +3719,11 @@
             "lat": 51.61796,
             "lng": 5.6471
         },
-        "creators": ["Waterschap Aa en Maas"]
+        "creators": ["Waterschap Aa en Maas"],
+        "marker": {
+            "lat": 51.61412,
+            "lng": 5.6364
+        }
     },
     "Waterschap Amstel, Gooi en Vecht": {
         "type": "waterschap",
@@ -3711,7 +3743,11 @@
             "lat": 51.56942,
             "lng": 4.64804
         },
-        "creators": ["Waterschap Brabantse Delta"]
+        "creators": ["Waterschap Brabantse Delta"],
+        "marker": {
+            "lat": 51.56942,
+            "lng": 4.68718
+        }
     },
     "Waterschap De Dommel": {
         "type": "waterschap",
@@ -3735,6 +3771,10 @@
         "origin": {
             "year": 2016,
             "municipalities": ["Waterschap Groot Salland", "Waterschap Reest en Wieden"]
+        },
+        "marker": {
+            "lat": 52.64117,
+            "lng": 6.2763
         }
     },
     "Waterschap Hollandse Delta": {
@@ -3769,6 +3809,10 @@
         "origin": {
             "year": 2017,
             "municipalities": ["Waterschap Peel en Maasvallei", "Waterschap Roer en Overmaas"]
+        },
+        "marker": {
+            "lat": 51.20788,
+            "lng": 5.88788
         }
     },
     "Waterschap Noorderzijlvest": {
@@ -3779,7 +3823,11 @@
             "lat": 53.32111,
             "lng": 6.52656
         },
-        "creators": ["Waterschap Noorderzijlvest"]
+        "creators": ["Waterschap Noorderzijlvest"],
+        "marker": {
+            "lat": 53.30803,
+            "lng": 6.53242
+        }
     },
     "Waterschap Rijn en IJssel": {
         "type": "waterschap",
@@ -3809,7 +3857,11 @@
             "lat": 51.47799,
             "lng": 3.81424
         },
-        "creators": ["Waterschap Scheldestromen"]
+        "creators": ["Waterschap Scheldestromen"],
+        "marker": {
+            "lat": 51.50578,
+            "lng": 3.80637
+        }
     },
     "Waterschap Vallei en Veluwe": {
         "type": "waterschap",
@@ -3847,7 +3899,11 @@
             "lat": 52.55064,
             "lng": 5.51561
         },
-        "creators": ["Waterschap Zuiderzeeland"]
+        "creators": ["Waterschap Zuiderzeeland"],
+        "marker": {
+            "lat": 52.57777,
+            "lng": 5.50774
+        }
     },
     "Wetterskip Fryslân": {
         "type": "waterschap",
@@ -3857,6 +3913,10 @@
             "lat": 53.15113,
             "lng": 5.69368
         },
-        "creators": ["Wetterskip Fryslân"]
+        "creators": ["Wetterskip Fryslân"],
+        "marker": {
+            "lat": 53.15113,
+            "lng": 5.73694
+        }
     }
 }

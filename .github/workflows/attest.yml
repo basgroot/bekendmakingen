@@ -33,12 +33,12 @@ jobs:
         run: |
           tar -czf bouwmelding-site.tar.gz \
             index.html \
+            locations.json \
             map.js \
             map.min.js \
             map.css \
             map.min.css \
             manifest.json \
-            municipalities.json \
             periods.json \
             img/
 

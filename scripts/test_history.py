@@ -215,7 +215,7 @@ class ValidationTests(unittest.TestCase):
             self.assertEqual(result.returncode, 1)
             self.assertIn(temporary.name, result.stderr)
 
-    def test_cli_blocks_a_municipal_publication_in_two_municipalities(self):
+    def test_cli_blocks_a_publication_of_one_government_in_two_locations(self):
         script = str(Path(validate_history.__file__).resolve())
 
         def validate(blad, second_month="11"):
@@ -234,6 +234,8 @@ class ValidationTests(unittest.TestCase):
         result = validate("gmb")
         self.assertEqual(result.returncode, 1)
         self.assertIn("bergen-2026-11.json", result.stderr)
+        self.assertEqual(validate("prb").returncode, 1)
+        self.assertEqual(validate("wsb").returncode, 1)
         self.assertEqual(validate("bgr").returncode, 0)
         self.assertEqual(validate("gmb", "10").returncode, 0)
 

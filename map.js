@@ -15,7 +15,7 @@ window.initMap = async function initMap() {
         "periods": null,
         "periodsByKey": new Map(),
         "recentDays": null,
-        // Municipalities
+        // Municipalities, provinces and water boards (locations.json)
         "municipalities": null,
         // The selected (or initial) municipality:
         "activeMunicipality": "Hoorn",
@@ -24,10 +24,16 @@ window.initMap = async function initMap() {
         "isOpenedWithoutMunicipality": !globalThis.URLSearchParams || !new globalThis.URLSearchParams(globalThis.location.search).has("in"),
         // The zoom level when starting the app:
         "initialZoomLevel": 16,
+        // The same for a province or water board, which covers a much larger area:
+        "initialZoomLevelRegion": 11,
         // The initial period to show:
         "initialPeriod": null,
-        // The marker objects of the municipalities:
+        // The marker objects of the municipalities, provinces and water boards:
         "municipalityMarkers": [],
+        // The location without marker, because its publications are shown:
+        "hiddenMunicipality": "",
+        // Are the markers of provinces and water boards shown at the current zoom level?
+        "isRegionVisible": false,
         // The list with markers on the map:
         "markersArray": [],
         // The markers outside the screen, to be shown after becoming visible (scroll):
@@ -80,13 +86,60 @@ window.initMap = async function initMap() {
     const MAX_MARKERS_PER_PUBLICATION = 100; // Upper bound on top of the spacing, for a trench of several kilometers.
     const MARKER_MERGE_SIZE_METERS = 50; // An area whose diagonal is shorter than this gets one marker in its middle: a marker icon is 35 pixels wide, which covers about 50 meters at the default zoom level of 16, so separate markers would only stack.
 
+    const REGION_MARKER_ZOOM = 11; // Provinces and water boards have a marker from this zoom level. Below it, there is no room between the municipalities.
+    const ORGANISATION_CLAUSES = {
+        "gemeente": 'w.organisatietype any "gemeente deelgemeente"',
+        "provincie": "w.organisatietype==provincie",
+        "waterschap": "w.organisatietype==waterschap"
+    };
     let originToMunicipalityCache = null;
+
+    /**
+     * Get the type of a location.
+     * @param {string} municipalityName Key in locations.json.
+     * @returns {string} "gemeente", "provincie" or "waterschap".
+     */
+    function getLocationType(municipalityName) {
+        return appState.municipalities[municipalityName].type || "gemeente";
+    }
+
+    /**
+     * Get the zoom level to open a location with.
+     * @param {string} municipalityName Key in locations.json.
+     * @returns {number} Zoom level.
+     */
+    function getInitialZoomLevel(municipalityName) {
+        return getLocationType(municipalityName) === "gemeente" ? appState.initialZoomLevel : appState.initialZoomLevelRegion;
+    }
+
+    /**
+     * How much further the map of this location is zoomed out than that of a municipality.
+     * Distances between markers are multiplied by this, to look the same on the screen.
+     * @param {string} municipalityName Key in locations.json.
+     * @returns {number} 1 for a municipality.
+     */
+    function getMapScale(municipalityName) {
+        return 2 ** (appState.initialZoomLevel - getInitialZoomLevel(municipalityName));
+    }
+
+    /**
+     * Get the text on the marker. The icon already tells a province from a water board, so the
+     * type is left out: "Provincie Utrecht" → "Utrecht", "Hoogheemraadschap van Delfland" → "Delfland".
+     * @param {string} municipalityName Key in locations.json.
+     * @returns {string} Label.
+     */
+    function getMarkerLabel(municipalityName) {
+        if (getLocationType(municipalityName) === "gemeente") {
+            return municipalityName;
+        }
+        return municipalityName.replace(/^(Provincie|Waterschap|Hoogheemraadschap|Wetterskip) (van )?/, "");
+    }
 
     /**
      * Reverse lookup of the origin lists: former municipality name → municipality it merged into.
      * Origins that are themselves a current municipality are left out (Amsterdam stays Amsterdam).
      * A former municipality that was split over several municipalities maps to the last one in the list.
-     * Built once, after municipalities.json is loaded.
+     * Built once, after locations.json is loaded.
      * @returns {!{[key: string]: string}} Former municipality name → current municipality key.
      */
     function getOriginToMunicipality() {
@@ -111,6 +164,7 @@ window.initMap = async function initMap() {
      * A former municipality resolves to the municipality it merged into: ?in=Weesp → Amsterdam.
      * Another name from the "creators" list works as well: ?in='s-Gravenhage → Den Haag.
      * The province may be left out: ?in=Bergen → Bergen (Noord-Holland).
+     * A municipality goes before a province of the same name: ?in=Utrecht → Utrecht, ?in=Limburg → Provincie Limburg.
      * @param {string} municipalityName Municipality name from the URL query parameter.
      * @returns {string|boolean} Municipality key or false if not found.
      */
@@ -165,7 +219,7 @@ window.initMap = async function initMap() {
      * @returns {!object} Map settings.
      */
     function getInitialMapSettings() {
-        let zoomLevel = appState.initialZoomLevel;
+        let zoomLevel = getInitialZoomLevel(appState.activeMunicipality);
         let center = Object.assign({}, appState.municipalities[appState.activeMunicipality].center); // Create new copy
         let lat;
         let lng;
@@ -179,9 +233,11 @@ window.initMap = async function initMap() {
                 console.log("Adjusted municipality from URL: " + municipalityParam);
             }
             center = Object.assign({}, appState.municipalities[appState.activeMunicipality].center);
+            zoomLevel = getInitialZoomLevel(appState.activeMunicipality);
             if (zoomParam && centerParam) {
                 zoomParam = parseFloat(zoomParam);
-                if (zoomParam > 14 && zoomParam < 20) {
+                // Zoomed out further than this, there are too many markers in view
+                if (zoomParam > zoomLevel - 2 && zoomParam < 20) {
                     zoomLevel = zoomParam;
                     console.log("Adjusted zoom level from URL: " + zoomParam);
                 }
@@ -1089,7 +1145,7 @@ window.initMap = async function initMap() {
     }
 
     /**
-     * Create the drop down with all municipalities of The Netherlands.
+     * Create the drop down with all municipalities, provinces and water boards of The Netherlands.
      * Uses an input + datalist so the user can type to filter the list.
      * @returns {void}
      */
@@ -1098,24 +1154,28 @@ window.initMap = async function initMap() {
         const label = document.createElement("label");
         label.htmlFor = "idCbxMunicipality";
         label.className = "srOnly";
-        label.textContent = "Gemeente selecteren";
+        label.textContent = "Gemeente, provincie of waterschap selecteren";
         const combobox = document.createElement("input");
         const datalist = document.createElement("datalist");
         const municipalityNames = Object.keys(appState.municipalities);
         const originToMunicipality = getOriginToMunicipality();
         const datalistId = "idDlMunicipality";
         combobox.id = "idCbxMunicipality";
-        combobox.title = "Gemeente selecteren";
+        combobox.title = "Gemeente, provincie of waterschap selecteren";
         combobox.type = "text";
         combobox.setAttribute("list", datalistId);
         combobox.setAttribute("autocomplete", "off");
         combobox.setAttribute("spellcheck", "false");
-        combobox.placeholder = "Zoek gemeente\u2026";
+        combobox.placeholder = "Zoek gemeente, provincie\u2026";
         combobox.value = appState.activeMunicipality;
         datalist.id = datalistId;
         municipalityNames.forEach(function (municipalityName) {
             const option = document.createElement("option");
             option.value = municipalityName;
+            if (getLocationType(municipalityName) === "waterschap" && !municipalityName.startsWith("Waterschap")) {
+                // Also find Hoogheemraadschap van Delfland and Wetterskip Fryslân with "waterschap":
+                option.label = municipalityName + " (waterschap)";
+            }
             datalist.appendChild(option);
         });
         // Add origin (former) municipality names to the datalist
@@ -1503,9 +1563,10 @@ window.initMap = async function initMap() {
     /**
      * When two licenses are on the same location, move the second, to see them both.
      * @param {!object} proposedCoordinate Coordinate to place marker.
+     * @param {number=} scale Move further when the map is zoomed out, see getMapScale.
      * @returns {!object} Coordinate to place marker.
      */
-    function findUniquePosition(proposedCoordinate) {
+    function findUniquePosition(proposedCoordinate, scale = 1) {
         /**
          * Key identifying one coordinate in appState.occupiedPositions.
          * @param {!object} coordinate The coordinate to describe.
@@ -1520,8 +1581,8 @@ window.initMap = async function initMap() {
             "lng": proposedCoordinate.lng
         };
         // The deviation from the original coordinate
-        const latShift = 0.000017;
-        const lngShift = 0.000016;
+        const latShift = 0.000017 * scale;
+        const lngShift = 0.000016 * scale;
         // Pigeonhole bound: along a strictly monotonic shift sequence, an
         // unoccupied coordinate must be reached within one more step than there
         // are occupied ones.
@@ -1792,7 +1853,7 @@ window.initMap = async function initMap() {
     }
 
     /**
-     * Update the site info bar with the active municipality and period description.
+     * Update the site info bar with the active location and period description.
      * @returns {void}
      */
     function updateSiteInfo() {
@@ -1828,7 +1889,8 @@ window.initMap = async function initMap() {
         const closeButton = document.getElementById("siteInfoClose");
         siteInfoElm.replaceChildren(
             boldTitle,
-            " — Bekijk recent verleende vergunningen, aanvragen en andere bekendmakingen op de kaart. De gemeente ",
+            " — Bekijk recent verleende vergunningen, aanvragen en andere bekendmakingen op de kaart. " +
+                (getLocationType(appState.activeMunicipality) === "gemeente" ? "De gemeente " : ""),
             municipalityLink,
             " wordt nu getoond. " + periodText
         );
@@ -1866,7 +1928,8 @@ window.initMap = async function initMap() {
             return;
         }
         const heading = document.createElement("h2");
-        heading.textContent = "Nieuwste bekendmakingen in " + appState.activeMunicipality;
+        heading.textContent =
+            "Nieuwste bekendmakingen " + (getLocationType(appState.activeMunicipality) === "gemeente" ? "in " : "van ") + appState.activeMunicipality;
         const list = document.createElement("ul");
         recentPublications.forEach(function (publication) {
             const item = document.createElement("li");
@@ -2025,9 +2088,10 @@ window.initMap = async function initMap() {
      * thirty metres over four markers only stacks four identical icons on top
      * of each other, and the one in the middle is easier to hit.
      * @param {!Array<string>} locations Locations of the publication.
+     * @param {number=} scale Place fewer markers when the map is zoomed out, see getMapScale.
      * @returns {!Array<!object>} Coordinates to place a marker on.
      */
-    function limitLocations(locations) {
+    function limitLocations(locations, scale = 1) {
         const coordinates = [];
         let outlineLength = 0;
         let markerCount;
@@ -2055,7 +2119,7 @@ window.initMap = async function initMap() {
         }
         // Math.round of an outline shorter than half the spacing yields 0, so
         // the lower bound of 1 is what keeps a small parcel on the map.
-        markerCount = Math.round(outlineLength / MARKER_SPACING_METERS);
+        markerCount = Math.round(outlineLength / (MARKER_SPACING_METERS * scale));
         markerCount = Math.max(1, Math.min(MAX_MARKERS_PER_PUBLICATION, coordinates.length, markerCount));
         if (markerCount >= coordinates.length) {
             return coordinates;
@@ -2134,6 +2198,7 @@ window.initMap = async function initMap() {
         const periodFilter = getPeriodFilter();
         const bounds = appState.map.getBounds();
         const chunkEnd = Math.min(startRecord - 1 + MARKER_CHUNK_SIZE, endRecord);
+        const scale = getMapScale(appState.activeMunicipality);
         let position;
         let i;
         let publication;
@@ -2148,11 +2213,11 @@ window.initMap = async function initMap() {
             publication = publications[i];
             try {
                 if (publication.location.length === 0) {
-                    // Take the center of the municipality:
-                    position = findUniquePosition(appState.municipalities[appState.activeMunicipality].center);
+                    // Take the center of the municipality, province or water board:
+                    position = findUniquePosition(appState.municipalities[appState.activeMunicipality].center, scale);
                     prepareToAddMarker(publication, periodFilter.periodToShow, position, bounds);
                 } else {
-                    limitLocations(publication.location).forEach(function (coordinate) {
+                    limitLocations(publication.location, scale).forEach(function (coordinate) {
                         position = findUniquePosition(coordinate);
                         prepareToAddMarker(publication, periodFilter.periodToShow, position, bounds);
                     });
@@ -2214,18 +2279,22 @@ window.initMap = async function initMap() {
     }
 
     /**
-     * Add municipality markers to the map. This is done in batches, to improve performance.
+     * Add the markers of municipalities, provinces and water boards to the map.
      * @returns {void}
      */
     function addMunicipalityMarkers() {
+        appState.hiddenMunicipality = appState.activeMunicipality;
+        appState.isRegionVisible = appState.map.getZoom() >= REGION_MARKER_ZOOM;
         const municipalityNames = Object.keys(appState.municipalities);
         municipalityNames.forEach(function (municipalityName) {
             const municipalityObject = appState.municipalities[municipalityName];
+            const locationType = getLocationType(municipalityName);
             const marker = new AdvancedMarkerElement({
-                "map": municipalityName === appState.activeMunicipality ? null : appState.map,
+                "map": isMunicipalityMarkerVisible(municipalityName) ? appState.map : null,
                 "gmpClickable": true,
-                "position": municipalityObject.center,
-                "content": createMarkerIcon(cdnHost + "/img/gemeente.png", 50, 61, municipalityName),
+                // A province or water board can have its marker beside the center, to keep it clear of the municipalities:
+                "position": municipalityObject.marker || municipalityObject.center,
+                "content": createMarkerIcon(cdnHost + "/img/" + locationType + ".png", 50, 61, getMarkerLabel(municipalityName)),
                 "title": municipalityName
             });
             appState.municipalityMarkers.push({
@@ -2240,6 +2309,33 @@ window.initMap = async function initMap() {
                 appState.activeMunicipality = municipalityName;
                 loadData(true);
             });
+        });
+    }
+
+    /**
+     * Must this municipality, province or water board have a marker?
+     * @param {string} municipalityName Key in locations.json.
+     * @returns {boolean} False when its publications are shown, or when the map is zoomed out too far.
+     */
+    function isMunicipalityMarkerVisible(municipalityName) {
+        return municipalityName !== appState.hiddenMunicipality && (appState.isRegionVisible || getLocationType(municipalityName) === "gemeente");
+    }
+
+    /**
+     * Show the markers of provinces and water boards when zooming in, and hide them when zooming out.
+     * @param {number} zoom Current zoom level.
+     * @returns {void}
+     */
+    function updateRegionMarkers(zoom) {
+        const isRegionVisible = zoom >= REGION_MARKER_ZOOM;
+        if (isRegionVisible === appState.isRegionVisible) {
+            return;
+        }
+        appState.isRegionVisible = isRegionVisible;
+        appState.municipalityMarkers.forEach(function (markerObject) {
+            if (getLocationType(markerObject.municipalityName) !== "gemeente") {
+                setMarkerVisibility(markerObject.marker, isMunicipalityMarkerVisible(markerObject.municipalityName));
+            }
         });
     }
 
@@ -2424,7 +2520,7 @@ window.initMap = async function initMap() {
     }
 
     /**
-     * Not accurate, but try to find the closest municipality center.
+     * Not accurate, but try to find the closest municipality center. Provinces and water boards are skipped.
      * @param {!object} position Coordinate to start.
      * @returns {void}
      */
@@ -2432,6 +2528,9 @@ window.initMap = async function initMap() {
         const municipalityNames = Object.keys(appState.municipalities);
         let distance = 1000000;
         municipalityNames.forEach(function (municipalityName) {
+            if (getLocationType(municipalityName) !== "gemeente") {
+                return;
+            }
             const municipalityObject = appState.municipalities[municipalityName];
             const distanceBetweenMunicipalityAndViewer = computeDistanceBetween(position, municipalityObject.center) / 1000;
             if (distanceBetweenMunicipalityAndViewer < distance) {
@@ -2726,11 +2825,14 @@ window.initMap = async function initMap() {
             // Add to URL: /?zoom=15.81&center=52.43660,4.84418
             const periodFilter = getPeriodFilter();
             const zoom = appState.map.getZoom();
+            updateRegionMarkers(zoom);
             // Only auto-shrink on user-initiated zoom, not on programmatic
             // zooms (initial load, panTo for permalink, etc.). This keeps
             // ?period=…&pub=… working from a shared link.
             if (!periodFilter.isHistory && appState.isUserZooming && periodFilter.elm !== null) {
-                const period = getPeriodForZoom(zoom, periodFilter.period);
+                // The limits are for a municipality; a province or water board starts zoomed out further.
+                const zoomOffset = appState.initialZoomLevel - getInitialZoomLevel(appState.activeMunicipality);
+                const period = getPeriodForZoom(zoom + zoomOffset, periodFilter.period);
                 if (period) {
                     periodFilter.elm.value = period.key;
                     updatePeriodFilter();
@@ -2771,7 +2873,7 @@ window.initMap = async function initMap() {
      */
     function navigateTo(municipality) {
         const center = appState.municipalities[municipality].center;
-        appState.map.setZoom(appState.initialZoomLevel);
+        appState.map.setZoom(getInitialZoomLevel(municipality));
         appState.map.setCenter(new google.maps.LatLng(center.lat, center.lng));
     }
 
@@ -3306,6 +3408,7 @@ window.initMap = async function initMap() {
      * @returns {void}
      */
     function hideActiveMunicipalityMarker() {
+        appState.hiddenMunicipality = appState.activeMunicipality;
         appState.municipalityMarkers.forEach(function (markerObject) {
             if (markerObject.municipalityName === appState.activeMunicipality) {
                 setMarkerVisibility(markerObject.marker, false);
@@ -3648,7 +3751,10 @@ window.initMap = async function initMap() {
             appState.requestPeriod.startDateString +
             "%20AND%20" +
             buildCreatorClause(municipality) +
-            "%20AND%20w.organisatietype%20any%20%22gemeente%20deelgemeente%22%20sortBy%20dt.available%20/sort.descending&maximumRecords=500&startRecord=" +
+            "%20AND%20" +
+            // The name alone does not separate the municipality of Utrecht from the province:
+            encodeURIComponent(ORGANISATION_CLAUSES[getLocationType(municipality)]) +
+            "%20sortBy%20dt.available%20/sort.descending&maximumRecords=500&startRecord=" +
             startRecord +
             "&httpAccept=application/json";
         loadDataWithRetries(url, MAX_RETRIES);
@@ -3660,6 +3766,7 @@ window.initMap = async function initMap() {
      * @returns {void}
      */
     function clearMarkers(municipalityToHide) {
+        appState.hiddenMunicipality = municipalityToHide;
         // Detach Advanced Markers by clearing their map property.
         // https://developers.google.com/maps/documentation/javascript/reference/advanced-markers#AdvancedMarkerElement.map
         appState.markersArray.forEach(function (markerObject) {
@@ -3667,7 +3774,7 @@ window.initMap = async function initMap() {
             markerObject.marker = null;
         });
         appState.municipalityMarkers.forEach(function (markerObject) {
-            setMarkerVisibility(markerObject.marker, markerObject.municipalityName !== municipalityToHide);
+            setMarkerVisibility(markerObject.marker, isMunicipalityMarkerVisible(markerObject.municipalityName));
         });
         appState.markersArray = [];
         appState.delayedMarkersArray = [];
@@ -3750,19 +3857,19 @@ window.initMap = async function initMap() {
     }
 
     /**
-     * Application entry point. Loads the static periods and municipalities
+     * Application entry point. Loads the static periods and locations
      * configuration files in parallel, then resolves the user's location and
      * kicks off the initial SRU fetch.
      * @returns {void}
      */
     function init() {
-        Promise.all([getData("/periods.json"), getData("/municipalities.json")])
+        Promise.all([getData("/periods.json"), getData("/locations.json")])
             .then(function (results) {
                 const periodsJson = results[0];
-                const municipalitiesJson = results[1];
+                const locationsJson = results[1];
                 configurePeriods(periodsJson);
                 // Source: https://organisaties.overheid.nl/Gemeenten/
-                appState.municipalities = municipalitiesJson;
+                appState.municipalities = locationsJson;
                 getLocationAndLoadData();
             })
             .catch(function (error) {
