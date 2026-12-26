@@ -28,9 +28,9 @@
         "@eslint/js": "^10.0.1",
         "clean-css": "^5.3.3",
         "eslint": "^10.17.0",
-        "eslint-plugin-jsdoc": "^65.8.5",
+        "eslint-plugin-jsdoc": "^65.9.3",
         "espree": "^11.2.0",
-        "globals": "^17.15.0",
+        "globals": "^17.15.1",
         "jsdom": "^31.3.0",
         "prettier": "^3.10.3",
         "terser": "^5.51.4"
