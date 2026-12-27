@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="350" height="450" viewBox="0 0 350 450">
+  <title>Kansspelautomaat: gokkast</title>
+  <path d="M175 12 C85 12 18 78 18 165 C18 267 92 361 175 438 C258 361 332 267 332 165 C332 78 265 12 175 12 Z" fill="#955593" stroke="#173444" stroke-width="10" stroke-linejoin="round"/>
+  <circle cx="175" cy="165" r="122" fill="#ffffff"/>
+  <path d="M112 74 H214 A14 14 0 0 1 228 88 V236 H98 V88 A14 14 0 0 1 112 74 Z" fill="#173444"/>
+  <path d="M112 106 H214 V164 H112 Z M122 192 H204 V206 H122 Z" fill="#ffffff"/>
+  <path d="M121 121 H135 L126 150 M156 121 H170 L161 150 M191 121 H205 L196 150" fill="none" stroke="#173444" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M228 178 H252 V124" fill="none" stroke="#173444" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="252" cy="114" r="14" fill="#173444"/>
+</svg>

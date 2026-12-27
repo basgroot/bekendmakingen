@@ -1,0 +1,50 @@
+# Build provenance attestation for bouwmelding.nl.
+# On every push to main, the site files are archived and a signed
+# attestation is generated so consumers can verify the artifact was
+# produced by this repository and workflow.
+# Docs: https://docs.github.com/en/actions/security-guides/using-artifact-attestations-to-establish-provenance-for-builds
+name: Attest build provenance
+
+on:
+  push:
+    branches: ["main"]
+
+jobs:
+  attest:
+    name: Attest site artifact
+    runs-on: "ubuntu-latest"
+    permissions:
+      id-token: write # required to mint the OIDC token used for signing
+      attestations: write # required to persist the attestation
+      contents: read
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          # Only the files that go into the archive below are needed. Cone mode
+          # always adds the files in the repository root, so boundaries/ and img/ are
+          # the only directories to ask for; history/ is not part of the attested artifact.
+          filter: "blob:none"
+          sparse-checkout: |
+            boundaries
+            img
+
+      - name: Archive site files
+        run: |
+          tar -czf bouwmelding-site.tar.gz \
+            index.html \
+            locations.json \
+            map.js \
+            map.min.js \
+            map.css \
+            map.min.css \
+            manifest.json \
+            periods.json \
+            boundaries/ \
+            img/
+
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@v4
+        with:
+          subject-path: "bouwmelding-site.tar.gz"

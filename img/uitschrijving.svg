@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="350" height="450" viewBox="0 0 350 450">
+  <title>Uitschrijving basisregistratie personen: persoon met vraagteken</title>
+  <path d="M175 12 C85 12 18 78 18 165 C18 267 92 361 175 438 C258 361 332 267 332 165 C332 78 265 12 175 12 Z" fill="#a44d60" stroke="#173444" stroke-width="10" stroke-linejoin="round"/>
+  <circle cx="175" cy="165" r="122" fill="#ffffff"/>
+  <circle cx="142" cy="122" r="33" fill="#173444"/>
+  <path d="M82 232 V214 A48 48 0 0 1 130 166 H154 A48 48 0 0 1 202 214 V232 Z" fill="#173444"/>
+  <path d="M206 112 A25 25 0 1 1 241 135 Q231 141 231 156" fill="none" stroke="#173444" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="231" cy="182" r="9.5" fill="#173444"/>
+</svg>

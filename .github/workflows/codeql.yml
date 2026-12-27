@@ -1,0 +1,57 @@
+# CodeQL static analysis for JavaScript (map.js and the build tooling) and
+# Python (scripts/fetch_history.py, which runs unattended in the history
+# workflow and writes to the repository).
+# Results appear under the repo's Security -> Code scanning tab.
+# Docs: https://docs.github.com/en/code-security/code-scanning
+name: CodeQL
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  schedule:
+    - cron: "35 23 * * 4"
+
+jobs:
+  analyze:
+    name: Analyze (${{ matrix.language }})
+    runs-on: "ubuntu-latest"
+    permissions:
+      actions: read
+      contents: read
+      security-events: write
+    strategy:
+      # One language must not cancel the analysis of the other.
+      fail-fast: false
+      matrix:
+        # "javascript" is the legacy alias of "javascript-typescript". Keeping
+        # the old name keeps the SARIF category below unchanged, so existing
+        # alerts are not closed and reopened as new ones.
+        language: ["javascript", "python"]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          # The JavaScript extractor also picks up JSON, so without this it
+          # would download and analyse the ~64k files in history/. Those are
+          # data, not code. Cone mode always adds the files in the repository
+          # root, which is where map.js, index.html and the manifests live;
+          # scripts/ holds the only Python file.
+          filter: "blob:none"
+          sparse-checkout: |
+            .github
+            .githooks
+            scripts
+
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v4.39.7
+        with:
+          languages: ${{ matrix.language }}
+          queries: security-extended
+
+      - name: Perform CodeQL Analysis
+        uses: github/codeql-action/analyze@v4.39.7
+        with:
+          category: "/language:${{ matrix.language }}"

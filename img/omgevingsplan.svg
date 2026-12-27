@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="350" height="450" viewBox="0 0 350 450">
+  <title>Ruimtelijk plan: plankaart met locatie</title>
+  <path d="M175 12 C85 12 18 78 18 165 C18 267 92 361 175 438 C258 361 332 267 332 165 C332 78 265 12 175 12 Z" fill="#ad6241" stroke="#173444" stroke-width="10" stroke-linejoin="round"/>
+  <circle cx="175" cy="165" r="122" fill="#ffffff"/>
+  <path d="M84 126 L144 104 L206 126 L266 104 V212 L206 234 L144 212 L84 234 Z M144 104 V212 M206 126 V234" fill="none" stroke="#173444" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M175 206 C149 178 137 160 137 136 A38 38 0 0 1 213 136 C213 160 201 178 175 206 Z" transform="translate(0 -22)" fill="#173444" stroke="#ffffff" stroke-width="9"/>
+  <circle cx="175" cy="114" r="14" fill="#ffffff"/>
+</svg>

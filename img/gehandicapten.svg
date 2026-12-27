@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="350" height="450" viewBox="0 0 350 450">
+  <title>Gehandicaptenparkeerplaats: persoon in rolstoel</title>
+  <path d="M175 12 C85 12 18 78 18 165 C18 267 92 361 175 438 C258 361 332 267 332 165 C332 78 265 12 175 12 Z" fill="#4272a7" stroke="#173444" stroke-width="10" stroke-linejoin="round"/>
+  <circle cx="175" cy="165" r="122" fill="#ffffff"/>
+  <circle cx="157" cy="84" r="17" fill="#173444"/>
+  <path d="M159 118 L165 172 L211 172 L230 222 L248 215" fill="none" stroke="#173444" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M163 142 L203 142" fill="none" stroke="#173444" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M141 146 A48 48 0 1 0 209 214" fill="none" stroke="#173444" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,38 @@
+{
+    "name": "bekendmakingen",
+    "version": "1.0.1",
+    "private": true,
+    "description": "Bouwmelding.nl — Dutch government publications (vergunningen) on an interactive map.",
+    "homepage": "https://bouwmelding.nl/",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/basgroot/bekendmakingen.git"
+    },
+    "license": "GPL-3.0-only",
+    "engines": {
+        "node": ">=24.0.0"
+    },
+    "type": "module",
+    "scripts": {
+        "prepare": "git config core.hooksPath .githooks",
+        "build": "node node_modules/terser/bin/terser map.js -o map.min.js --compress --mangle && node scripts/minify-css.mjs && node scripts/generate-sitemap.mjs",
+        "sitemap": "node scripts/generate-sitemap.mjs",
+        "lint": "eslint .",
+        "lint:fix": "eslint . --fix",
+        "format": "prettier --write .",
+        "format:check": "prettier --check .",
+        "check": "npm run lint && npm run format:check",
+        "test": "node --test \"test/**/*.test.mjs\""
+    },
+    "devDependencies": {
+        "@eslint/js": "^10.0.1",
+        "clean-css": "^5.3.3",
+        "eslint": "^10.17.0",
+        "eslint-plugin-jsdoc": "^65.9.3",
+        "espree": "^11.2.0",
+        "globals": "^17.15.1",
+        "jsdom": "^31.3.0",
+        "prettier": "^3.10.3",
+        "terser": "^5.51.4"
+    }
+}

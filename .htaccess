@@ -1,0 +1,39 @@
+# For Apache hosted sites. Hosts like GitHub Pages ignore this file.
+
+# Own pages for an unknown address and for other errors.
+ErrorDocument 404 /404.html
+ErrorDocument 410 /404.html
+ErrorDocument 400 /fout.html
+ErrorDocument 403 /fout.html
+ErrorDocument 500 /fout.html
+ErrorDocument 502 /fout.html
+ErrorDocument 503 /fout.html
+ErrorDocument 504 /fout.html
+
+# Let the browser check for a new version every time. It only downloads a file again when it has changed.
+ExpiresActive On
+ExpiresDefault "access plus 0 seconds"
+# Compare by date only: Apache does not recognise its own ETag of a compressed file, and would send
+# the whole file again.
+FileETag None
+
+# Never keep the answer of a script, like the location of the visitor (proxy-server/location.php).
+<FilesMatch "\.php$">
+ExpiresActive Off
+<IfModule mod_headers.c>
+Header set Cache-Control "no-store"
+</IfModule>
+</FilesMatch>
+
+# Security headers. HSTS: browsers only use https for this site and all its subdomains. They remember it for
+# max-age (one year, in seconds) after the last visit. "preload" allows the domain on the list that is built into
+# browsers, after signing up at https://hstspreload.org. Keep this line as it is while the domain is on that list.
+# COOP: other sites that open this site in a window have no access to it.
+# X-Frame-Options: other sites cannot show this site inside their own page (clickjacking).
+<IfModule mod_headers.c>
+Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+Header always set Cross-Origin-Opener-Policy "same-origin-allow-popups"
+Header always set X-Frame-Options "SAMEORIGIN"
+</IfModule>
+
+Options +FollowSymLinks

@@ -1,0 +1,701 @@
+{
+    "defaultPeriod": "14d",
+    "recentDays": 42,
+    "periods": [
+        {
+            "key": "3d",
+            "val": "Publicaties laatste drie dagen",
+            "days": 3,
+            "description": "Dit zijn de bekendmakingen van de laatste 3 dagen.",
+            "zoomMessage": "Periode verkleind naar laatste 3 dagen"
+        },
+        {
+            "key": "7d",
+            "val": "Publicaties laatste week",
+            "days": 7,
+            "description": "Met de bekendmakingen van de laatste week.",
+            "zoomMessage": "Periode verkleind naar laatste week"
+        },
+        {
+            "key": "14d",
+            "val": "Publicaties laatste twee weken",
+            "days": 14,
+            "description": "Met de bekendmakingen van de laatste twee weken.",
+            "zoomMessage": "Periode verkleind naar laatste twee weken"
+        },
+        {
+            "key": "all",
+            "val": "Alle recente publicaties",
+            "days": null,
+            "description": "Met alle recente bekendmakingen (zo'n 6 weken)."
+        },
+        {
+            "key": "2026-11",
+            "val": "November 2026"
+        },
+        {
+            "key": "2026-10",
+            "val": "Oktober 2026"
+        },
+        {
+            "key": "2026-09",
+            "val": "September 2026"
+        },
+        {
+            "key": "2026-08",
+            "val": "Augustus 2026"
+        },
+        {
+            "key": "2026-07",
+            "val": "Juli 2026"
+        },
+        {
+            "key": "2026-06",
+            "val": "Juni 2026"
+        },
+        {
+            "key": "2026-05",
+            "val": "Mei 2026"
+        },
+        {
+            "key": "2026-04",
+            "val": "April 2026"
+        },
+        {
+            "key": "2026-03",
+            "val": "Maart 2026"
+        },
+        {
+            "key": "2026-02",
+            "val": "Februari 2026"
+        },
+        {
+            "key": "2026-01",
+            "val": "Januari 2026"
+        },
+        {
+            "key": "2025-12",
+            "val": "December 2025"
+        },
+        {
+            "key": "2025-11",
+            "val": "November 2025"
+        },
+        {
+            "key": "2025-10",
+            "val": "Oktober 2025"
+        },
+        {
+            "key": "2025-09",
+            "val": "September 2025"
+        },
+        {
+            "key": "2025-08",
+            "val": "Augustus 2025"
+        },
+        {
+            "key": "2025-07",
+            "val": "Juli 2025"
+        },
+        {
+            "key": "2025-06",
+            "val": "Juni 2025"
+        },
+        {
+            "key": "2025-05",
+            "val": "Mei 2025"
+        },
+        {
+            "key": "2025-04",
+            "val": "April 2025"
+        },
+        {
+            "key": "2025-03",
+            "val": "Maart 2025"
+        },
+        {
+            "key": "2025-02",
+            "val": "Februari 2025"
+        },
+        {
+            "key": "2025-01",
+            "val": "Januari 2025"
+        },
+        {
+            "key": "2024-12",
+            "val": "December 2024"
+        },
+        {
+            "key": "2024-11",
+            "val": "November 2024"
+        },
+        {
+            "key": "2024-10",
+            "val": "Oktober 2024"
+        },
+        {
+            "key": "2024-09",
+            "val": "September 2024"
+        },
+        {
+            "key": "2024-08",
+            "val": "Augustus 2024"
+        },
+        {
+            "key": "2024-07",
+            "val": "Juli 2024"
+        },
+        {
+            "key": "2024-06",
+            "val": "Juni 2024"
+        },
+        {
+            "key": "2024-05",
+            "val": "Mei 2024"
+        },
+        {
+            "key": "2024-04",
+            "val": "April 2024"
+        },
+        {
+            "key": "2024-03",
+            "val": "Maart 2024"
+        },
+        {
+            "key": "2024-02",
+            "val": "Februari 2024"
+        },
+        {
+            "key": "2024-01",
+            "val": "Januari 2024"
+        },
+        {
+            "key": "2023-12",
+            "val": "December 2023"
+        },
+        {
+            "key": "2023-11",
+            "val": "November 2023"
+        },
+        {
+            "key": "2023-10",
+            "val": "Oktober 2023"
+        },
+        {
+            "key": "2023-09",
+            "val": "September 2023"
+        },
+        {
+            "key": "2023-08",
+            "val": "Augustus 2023"
+        },
+        {
+            "key": "2023-07",
+            "val": "Juli 2023"
+        },
+        {
+            "key": "2023-06",
+            "val": "Juni 2023"
+        },
+        {
+            "key": "2023-05",
+            "val": "Mei 2023"
+        },
+        {
+            "key": "2023-04",
+            "val": "April 2023"
+        },
+        {
+            "key": "2023-03",
+            "val": "Maart 2023"
+        },
+        {
+            "key": "2023-02",
+            "val": "Februari 2023"
+        },
+        {
+            "key": "2023-01",
+            "val": "Januari 2023"
+        },
+        {
+            "key": "2022-12",
+            "val": "December 2022"
+        },
+        {
+            "key": "2022-11",
+            "val": "November 2022"
+        },
+        {
+            "key": "2022-10",
+            "val": "Oktober 2022"
+        },
+        {
+            "key": "2022-09",
+            "val": "September 2022"
+        },
+        {
+            "key": "2022-08",
+            "val": "Augustus 2022"
+        },
+        {
+            "key": "2022-07",
+            "val": "Juli 2022"
+        },
+        {
+            "key": "2022-06",
+            "val": "Juni 2022"
+        },
+        {
+            "key": "2022-05",
+            "val": "Mei 2022"
+        },
+        {
+            "key": "2022-04",
+            "val": "April 2022"
+        },
+        {
+            "key": "2022-03",
+            "val": "Maart 2022"
+        },
+        {
+            "key": "2022-02",
+            "val": "Februari 2022"
+        },
+        {
+            "key": "2022-01",
+            "val": "Januari 2022"
+        },
+        {
+            "key": "2021-12",
+            "val": "December 2021"
+        },
+        {
+            "key": "2021-11",
+            "val": "November 2021"
+        },
+        {
+            "key": "2021-10",
+            "val": "Oktober 2021"
+        },
+        {
+            "key": "2021-09",
+            "val": "September 2021"
+        },
+        {
+            "key": "2021-08",
+            "val": "Augustus 2021"
+        },
+        {
+            "key": "2021-07",
+            "val": "Juli 2021"
+        },
+        {
+            "key": "2021-06",
+            "val": "Juni 2021"
+        },
+        {
+            "key": "2021-05",
+            "val": "Mei 2021"
+        },
+        {
+            "key": "2021-04",
+            "val": "April 2021"
+        },
+        {
+            "key": "2021-03",
+            "val": "Maart 2021"
+        },
+        {
+            "key": "2021-02",
+            "val": "Februari 2021"
+        },
+        {
+            "key": "2021-01",
+            "val": "Januari 2021"
+        },
+        {
+            "key": "2020-12",
+            "val": "December 2020"
+        },
+        {
+            "key": "2020-11",
+            "val": "November 2020"
+        },
+        {
+            "key": "2020-10",
+            "val": "Oktober 2020"
+        },
+        {
+            "key": "2020-09",
+            "val": "September 2020"
+        },
+        {
+            "key": "2020-08",
+            "val": "Augustus 2020"
+        },
+        {
+            "key": "2020-07",
+            "val": "Juli 2020"
+        },
+        {
+            "key": "2020-06",
+            "val": "Juni 2020"
+        },
+        {
+            "key": "2020-05",
+            "val": "Mei 2020"
+        },
+        {
+            "key": "2020-04",
+            "val": "April 2020"
+        },
+        {
+            "key": "2020-03",
+            "val": "Maart 2020"
+        },
+        {
+            "key": "2020-02",
+            "val": "Februari 2020"
+        },
+        {
+            "key": "2020-01",
+            "val": "Januari 2020"
+        },
+        {
+            "key": "2019-12",
+            "val": "December 2019"
+        },
+        {
+            "key": "2019-11",
+            "val": "November 2019"
+        },
+        {
+            "key": "2019-10",
+            "val": "Oktober 2019"
+        },
+        {
+            "key": "2019-09",
+            "val": "September 2019"
+        },
+        {
+            "key": "2019-08",
+            "val": "Augustus 2019"
+        },
+        {
+            "key": "2019-07",
+            "val": "Juli 2019"
+        },
+        {
+            "key": "2019-06",
+            "val": "Juni 2019"
+        },
+        {
+            "key": "2019-05",
+            "val": "Mei 2019"
+        },
+        {
+            "key": "2019-04",
+            "val": "April 2019"
+        },
+        {
+            "key": "2019-03",
+            "val": "Maart 2019"
+        },
+        {
+            "key": "2019-02",
+            "val": "Februari 2019"
+        },
+        {
+            "key": "2019-01",
+            "val": "Januari 2019"
+        },
+        {
+            "key": "2018-12",
+            "val": "December 2018"
+        },
+        {
+            "key": "2018-11",
+            "val": "November 2018"
+        },
+        {
+            "key": "2018-10",
+            "val": "Oktober 2018"
+        },
+        {
+            "key": "2018-09",
+            "val": "September 2018"
+        },
+        {
+            "key": "2018-08",
+            "val": "Augustus 2018"
+        },
+        {
+            "key": "2018-07",
+            "val": "Juli 2018"
+        },
+        {
+            "key": "2018-06",
+            "val": "Juni 2018"
+        },
+        {
+            "key": "2018-05",
+            "val": "Mei 2018"
+        },
+        {
+            "key": "2018-04",
+            "val": "April 2018"
+        },
+        {
+            "key": "2018-03",
+            "val": "Maart 2018"
+        },
+        {
+            "key": "2018-02",
+            "val": "Februari 2018"
+        },
+        {
+            "key": "2018-01",
+            "val": "Januari 2018"
+        },
+        {
+            "key": "2017-12",
+            "val": "December 2017"
+        },
+        {
+            "key": "2017-11",
+            "val": "November 2017"
+        },
+        {
+            "key": "2017-10",
+            "val": "Oktober 2017"
+        },
+        {
+            "key": "2017-09",
+            "val": "September 2017"
+        },
+        {
+            "key": "2017-08",
+            "val": "Augustus 2017"
+        },
+        {
+            "key": "2017-07",
+            "val": "Juli 2017"
+        },
+        {
+            "key": "2017-06",
+            "val": "Juni 2017"
+        },
+        {
+            "key": "2017-05",
+            "val": "Mei 2017"
+        },
+        {
+            "key": "2017-04",
+            "val": "April 2017"
+        },
+        {
+            "key": "2017-03",
+            "val": "Maart 2017"
+        },
+        {
+            "key": "2017-02",
+            "val": "Februari 2017"
+        },
+        {
+            "key": "2017-01",
+            "val": "Januari 2017"
+        },
+        {
+            "key": "2016-12",
+            "val": "December 2016"
+        },
+        {
+            "key": "2016-11",
+            "val": "November 2016"
+        },
+        {
+            "key": "2016-10",
+            "val": "Oktober 2016"
+        },
+        {
+            "key": "2016-09",
+            "val": "September 2016"
+        },
+        {
+            "key": "2016-08",
+            "val": "Augustus 2016"
+        },
+        {
+            "key": "2016-07",
+            "val": "Juli 2016"
+        },
+        {
+            "key": "2016-06",
+            "val": "Juni 2016"
+        },
+        {
+            "key": "2016-05",
+            "val": "Mei 2016"
+        },
+        {
+            "key": "2016-04",
+            "val": "April 2016"
+        },
+        {
+            "key": "2016-03",
+            "val": "Maart 2016"
+        },
+        {
+            "key": "2016-02",
+            "val": "Februari 2016"
+        },
+        {
+            "key": "2016-01",
+            "val": "Januari 2016"
+        },
+        {
+            "key": "2015-12",
+            "val": "December 2015"
+        },
+        {
+            "key": "2015-11",
+            "val": "November 2015"
+        },
+        {
+            "key": "2015-10",
+            "val": "Oktober 2015"
+        },
+        {
+            "key": "2015-09",
+            "val": "September 2015"
+        },
+        {
+            "key": "2015-08",
+            "val": "Augustus 2015"
+        },
+        {
+            "key": "2015-07",
+            "val": "Juli 2015"
+        },
+        {
+            "key": "2015-06",
+            "val": "Juni 2015"
+        },
+        {
+            "key": "2015-05",
+            "val": "Mei 2015"
+        },
+        {
+            "key": "2015-04",
+            "val": "April 2015"
+        },
+        {
+            "key": "2015-03",
+            "val": "Maart 2015"
+        },
+        {
+            "key": "2015-02",
+            "val": "Februari 2015"
+        },
+        {
+            "key": "2015-01",
+            "val": "Januari 2015"
+        },
+        {
+            "key": "2014-12",
+            "val": "December 2014"
+        },
+        {
+            "key": "2014-11",
+            "val": "November 2014"
+        },
+        {
+            "key": "2014-10",
+            "val": "Oktober 2014"
+        },
+        {
+            "key": "2014-09",
+            "val": "September 2014"
+        },
+        {
+            "key": "2014-08",
+            "val": "Augustus 2014"
+        },
+        {
+            "key": "2014-07",
+            "val": "Juli 2014"
+        },
+        {
+            "key": "2014-06",
+            "val": "Juni 2014"
+        },
+        {
+            "key": "2014-05",
+            "val": "Mei 2014"
+        },
+        {
+            "key": "2014-04",
+            "val": "April 2014"
+        },
+        {
+            "key": "2014-03",
+            "val": "Maart 2014"
+        },
+        {
+            "key": "2014-02",
+            "val": "Februari 2014"
+        },
+        {
+            "key": "2014-01",
+            "val": "Januari 2014"
+        },
+        {
+            "key": "2013-12",
+            "val": "December 2013"
+        },
+        {
+            "key": "2013-11",
+            "val": "November 2013"
+        },
+        {
+            "key": "2013-10",
+            "val": "Oktober 2013"
+        },
+        {
+            "key": "2013-09",
+            "val": "September 2013"
+        },
+        {
+            "key": "2013-08",
+            "val": "Augustus 2013"
+        },
+        {
+            "key": "2013-07",
+            "val": "Juli 2013"
+        },
+        {
+            "key": "2013-06",
+            "val": "Juni 2013"
+        },
+        {
+            "key": "2013-05",
+            "val": "Mei 2013"
+        },
+        {
+            "key": "2013-04",
+            "val": "April 2013"
+        },
+        {
+            "key": "2013-03",
+            "val": "Maart 2013"
+        },
+        {
+            "key": "2013-02",
+            "val": "Februari 2013"
+        },
+        {
+            "key": "2013-01",
+            "val": "Januari 2013"
+        }
+    ]
+}

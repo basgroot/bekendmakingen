@@ -1,0 +1,153 @@
+# Lint and format check for every push and pull request to main.
+# Runs ESLint and Prettier via `npm run check` and the unit tests via `npm test`,
+# then rebuilds the minified assets and fails when they differ from what is
+# committed. A second job
+# byte-compiles and lints the Python in scripts/ and tests the history writer
+# and staged validation used by the unattended history.yml workflow.
+# Docs: https://docs.github.com/en/actions/automating-builds-and-tests
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  lint:
+    name: Lint, format & build
+    runs-on: "ubuntu-latest"
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          # history/ holds many JSON files. A shallow clone still downloads
+          # every blob of the tip commit, so without a partial clone this job
+          # transfers gigabytes to lint a handful of files. blob:none fetches
+          # blobs on demand and the sparse checkout keeps that demand to the
+          # paths below. Cone mode always adds the files in the repository
+          # root, which is where map.js and the tool configuration live.
+          # img is there for the test that every location has an icon and a coat of arms.
+          filter: "blob:none"
+          sparse-checkout: |
+            .claude
+            .github
+            .githooks
+            .opencode
+            boundaries
+            img
+            scripts
+            test
+
+      # `eslint .` and `prettier --check .` both exit 0 when they find no
+      # files, so a sparse checkout that silently went wrong would turn this
+      # job green without checking anything.
+      - name: Verify the checkout is complete
+        run: |
+          for FILE in map.js map.css map.min.js map.min.css \
+                      index.html package.json package-lock.json eslint.config.mjs \
+                      .prettierrc .prettierignore .githooks/pre-commit.cjs \
+                      scripts/minify-css.mjs locations.json boundaries/amsterdam.json img/gemeente.png img/wapens/gm0363.webp test/bezwaartermijn.test.mjs test/gemeentes.test.mjs test/iconen.test.mjs test/locaties.test.mjs test/markers.test.mjs test/periodes.test.mjs test/publicaties.test.mjs .github/workflows/ci.yml \
+                      .claude/skills/bekendmakingen/SKILL.md .opencode/skills/bekendmakingen/SKILL.md; do
+            [ -f "$FILE" ] || { echo "ERROR: $FILE is missing from the sparse checkout"; exit 1; }
+          done
+          if [ -d history ]; then
+            echo "ERROR: history/ was checked out, so the sparse pattern is not being applied"
+            exit 1
+          fi
+          echo "Checked out $(find . -path ./.git -prune -o -type f -print | wc -l) files."
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: "package.json"
+          node-version: "lts/*"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run lint and format check
+        run: npm run check
+
+      # Runs functions taken from map.js on the publications in test/fixtures/.
+      - name: Run unit tests
+        run: npm test
+
+      # map.min.js and map.min.css are committed build output, and they are what
+      # the site actually serves. Nothing else in this job looks at them:
+      # eslint.config.mjs ignores **/*.min.js and .prettierignore excludes
+      # *.min.js and *.min.css. Until now the only thing keeping them in step
+      # with map.js and map.css was the pre-commit hook, which is skipped by
+      # `git commit --no-verify`. Rebuilding here and comparing catches that,
+      # and it also catches a dependabot bump of terser or clean-css that
+      # changes the output without anyone touching the sources.
+      # sitemap.xml is generated from locations.json the same way, so a
+      # merger of municipalities or water boards that is not reflected in the sitemap fails here.
+      - name: Verify minified assets and sitemap are up to date
+        run: |
+          npm run build
+          if ! git diff --quiet -- map.min.js map.min.css sitemap.xml; then
+            echo "ERROR: the committed build output does not match its sources."
+            git diff --stat -- map.min.js map.min.css sitemap.xml
+            echo "Run 'npm run build' and commit map.min.js, map.min.css and/or sitemap.xml."
+            exit 1
+          fi
+          echo "map.min.js, map.min.css and sitemap.xml are up to date."
+
+  python:
+    name: Python checks & tests
+    runs-on: "ubuntu-latest"
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          # Same reasoning as the job above: history/ makes a full checkout
+          # expensive. Cone mode always adds the repository root, which is where
+          # ruff.toml lives, so scripts/ is all that has to be asked for.
+          filter: "blob:none"
+          sparse-checkout: |
+            scripts
+
+      # ruff exits 0 with only a warning when it finds no Python files at all, so
+      # a sparse checkout that silently went wrong would turn this job green
+      # without checking anything.
+      - name: Verify the checkout is complete
+        run: |
+          for FILE in scripts/fetch_history.py scripts/validate_history.py scripts/test_history.py scripts/test_sru.py ruff.toml requirements-dev.txt; do
+            [ -f "$FILE" ] || { echo "ERROR: $FILE is missing from the sparse checkout"; exit 1; }
+          done
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          # "3.x" is the latest stable CPython, so new releases are picked up
+          # without anyone bumping a number. history.yml uses the same "3.x",
+          # so CI checks the script against the interpreter that runs it
+          # nightly. Keep the two in step.
+          python-version: "3.x"
+
+      # The real CPython compiler for the target version, not a third-party
+      # parser. A syntax error in a script that runs unattended at 02:00 UTC with
+      # contents: write would otherwise first surface in production.
+      - name: Byte-compile
+        run: python -m compileall -q scripts/
+
+      - name: History writer and staged validation tests
+        run: python -m unittest discover -s scripts -p 'test_*.py' -v
+
+      # The ruff version is pinned in requirements-dev.txt, where Dependabot
+      # (pip ecosystem) proposes updates as reviewable pull requests instead of
+      # an unpinned run silently changing what CI enforces. ruff.toml pins the
+      # rules themselves.
+      - name: Lint
+        run: |
+          python -m pip install --quiet -r requirements-dev.txt
+          ruff --version
+          ruff check scripts/

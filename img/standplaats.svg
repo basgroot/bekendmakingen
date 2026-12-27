@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="350" height="450" viewBox="0 0 350 450">
+  <title>Standplaats: marktkraam</title>
+  <path d="M175 12 C85 12 18 78 18 165 C18 267 92 361 175 438 C258 361 332 267 332 165 C332 78 265 12 175 12 Z" fill="#955593" stroke="#173444" stroke-width="10" stroke-linejoin="round"/>
+  <circle cx="175" cy="165" r="122" fill="#ffffff"/>
+  <path d="M104 84 H246 L270 136 H80 Z" fill="#173444"/>
+  <path d="M80 136 H118 V142 A19 19 0 0 1 80 142 Z M118 136 H156 V142 A19 19 0 0 1 118 142 Z M156 136 H194 V142 A19 19 0 0 1 156 142 Z M194 136 H232 V142 A19 19 0 0 1 194 142 Z M232 136 H270 V142 A19 19 0 0 1 232 142 Z" fill="#173444"/>
+  <path d="M129 92 H151 L148 136 V142 A11 11 0 0 1 126 142 V136 Z M199 92 H221 L224 136 V142 A11 11 0 0 1 202 142 V136 Z" fill="#ffffff"/>
+  <path d="M92 158 H103 V240 H92 Z M247 158 H258 V240 H247 Z M84 190 H266 V204 H84 Z M112 204 H238 V232 H112 Z" fill="#173444"/>
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="350" height="450" viewBox="0 0 350 450">
+  <title>Kabels en leidingen: schop boven een kabel</title>
+  <path d="M175 12 C85 12 18 78 18 165 C18 267 92 361 175 438 C258 361 332 267 332 165 C332 78 265 12 175 12 Z" fill="#a4692f" stroke="#173444" stroke-width="10" stroke-linejoin="round"/>
+  <circle cx="175" cy="165" r="122" fill="#ffffff"/>
+  <path d="M175 88 V150" fill="none" stroke="#173444" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M153 72 H197" fill="none" stroke="#173444" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M157 72 L175 92 L193 72" fill="none" stroke="#173444" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M147 140 H203 V174 C203 192 190 202 175 212 C160 202 147 192 147 174 Z" fill="#173444"/>
+  <path d="M78 156 H124 M226 156 H272" fill="none" stroke="#173444" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M92 200 C128 200 134 240 175 240 C216 240 222 200 258 200" fill="none" stroke="#173444" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

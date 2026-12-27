@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="nl">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="robots" content="noindex" />
+        <title>Pagina niet gevonden | Bekendmakingen op kaart</title>
+        <link rel="icon" href="https://basgroot.github.io/bekendmakingen/favicon.ico" />
+        <!-- Everything is in this file, without relative addresses: the server shows it for any unknown address, also in a folder. -->
+        <style>
+            * {
+                box-sizing: border-box;
+            }
+
+            body {
+                color: #333;
+                display: flex;
+                flex-direction: column;
+                font-family: Roboto, Arial, sans-serif;
+                line-height: 1.5;
+                margin: 0;
+                min-height: 100vh;
+                min-height: 100dvh;
+            }
+
+            main {
+                align-items: center;
+                background-color: #9cc0f9;
+                display: flex;
+                flex: 1;
+                flex-direction: column;
+                justify-content: center;
+                overflow: hidden;
+                padding: 24px 16px;
+                position: relative;
+            }
+
+            .background {
+                height: 100%;
+                left: 0;
+                position: absolute;
+                top: 0;
+                width: 100%;
+            }
+
+            /* Looks like the window of a publication on the map, with the point towards the marker. */
+            .infoWindow {
+                background: #fff;
+                border-radius: 8px;
+                box-shadow: 0 2px 7px 1px rgba(0, 0, 0, 0.3);
+                max-width: 460px;
+                padding: 20px 24px 24px;
+                position: relative;
+                width: 100%;
+            }
+
+            .infoWindow::after {
+                border: 12px solid transparent;
+                border-bottom: 0;
+                border-top-color: #fff;
+                content: "";
+                left: calc(50% - 12px);
+                position: absolute;
+                top: 100%;
+            }
+
+            .marker {
+                height: 90px;
+                margin-top: 16px;
+                position: relative;
+                width: 70px;
+            }
+
+            h1 {
+                color: #2a7a8a;
+                font-size: 24px;
+                line-height: 1.25;
+                margin: 0;
+            }
+
+            .subtitle {
+                color: #4f8053;
+                font-size: 18px;
+                margin-bottom: 12px;
+            }
+
+            p {
+                margin: 0 0 16px;
+            }
+
+            a {
+                color: #1b5e6c;
+            }
+
+            label {
+                display: block;
+                font-weight: bold;
+                margin-bottom: 6px;
+            }
+
+            .search {
+                display: flex;
+                gap: 8px;
+                margin-bottom: 16px;
+            }
+
+            input,
+            button {
+                border-radius: 3px;
+                font: inherit;
+                height: 44px;
+                padding: 0 12px;
+            }
+
+            input {
+                border: 1px solid #767676;
+                flex: 1;
+                min-width: 0;
+            }
+
+            button {
+                background: #1b5e6c;
+                border: 0;
+                color: #fff;
+                cursor: pointer;
+            }
+
+            button:hover {
+                background: #2a7a8a;
+            }
+
+            a:focus-visible,
+            input:focus-visible,
+            button:focus-visible {
+                outline: 3px solid #5a01a7;
+                outline-offset: 2px;
+            }
+
+            .infoWindow > p:last-child {
+                margin: 0;
+            }
+
+            footer {
+                border-top: 1px solid #ddd;
+                font-size: 13px;
+                padding: 8px 12px;
+            }
+        </style>
+    </head>
+    <body>
+        <main>
+            <svg class="background" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <defs>
+                    <g id="pin">
+                        <path d="M0 0C-9-9-16-19-16-28a16 16 0 0 1 32 0C16-19 9-9 0 0Z" stroke="#183444" stroke-width="1.5" />
+                        <circle cy="-28" r="11" fill="#fff" />
+                    </g>
+                </defs>
+                <path fill="#f3f1ec" d="M0 0h1200v800H0z" />
+                <path
+                    fill="#e7e4dc"
+                    d="M130 60h210v130H130zM400 40h190v150H400zM660 330h220v130H660zM150 520h170v120H150zM930 560h180v150H930zM400 520h200v110H400z"
+                />
+                <path fill="#c5e6c0" d="M0 260l250 40-20 160L0 440zM690 40l230 30-30 180-190-20zM660 620l200-30 20 210H640z" />
+                <path fill="none" stroke="#9cc0f9" stroke-width="58" d="M-20 720C180 660 260 700 380 480S560 300 640 250 960 330 1220 120" />
+                <path
+                    fill="none"
+                    stroke="#9cc0f9"
+                    stroke-width="16"
+                    d="M1000 240c-40 120 40 220-20 340s-40 160-30 240M380 480C300 420 280 300 60 210"
+                />
+                <g fill="none" stroke="#d5d1c7" stroke-width="16">
+                    <path
+                        d="M100-20l40 840M370-20l-20 400 40 440M630-20l10 840M900-20l-10 840M1130-20l-10 840M-20 210l620 10 620 40M-20 490l640-10 600 30M-20 660l1240 20"
+                    />
+                </g>
+                <path
+                    fill="none"
+                    stroke="#fff"
+                    stroke-width="12"
+                    d="M100-20l40 840M370-20l-20 400 40 440M630-20l10 840M900-20l-10 840M1130-20l-10 840M-20 210l620 10 620 40M-20 490l640-10 600 30M-20 660l1240 20"
+                />
+                <path fill="none" stroke="#e2b04a" stroke-width="24" d="M-20 60C260 120 420 340 700 520s380 180 540 180" />
+                <path fill="none" stroke="#fbdc8b" stroke-width="19" d="M-20 60C260 120 420 340 700 520s380 180 540 180" />
+                <use href="#pin" x="180" y="180" fill="#ab6240" />
+                <use href="#pin" x="290" y="600" fill="#588349" />
+                <use href="#pin" x="960" y="180" fill="#588349" />
+                <use href="#pin" x="1050" y="470" fill="#ab6240" />
+                <use href="#pin" x="80" y="410" fill="#2a7a8a" />
+                <use href="#pin" x="880" y="720" fill="#2a7a8a" />
+            </svg>
+            <div class="infoWindow">
+                <h1>Vergunning geweigerd</h1>
+                <p class="subtitle">Pagina niet gevonden</p>
+                <p>
+                    Op dit adres is niets bekendgemaakt. De pagina bestaat niet (meer), of er staat een typefout in het adres. Bezwaar maken heeft
+                    geen zin, verder zoeken wel.
+                </p>
+                <form action="/" method="get">
+                    <label for="place">Zoek uw gemeente, provincie of waterschap</label>
+                    <div class="search">
+                        <input id="place" name="in" type="text" placeholder="Bijvoorbeeld Hoorn" autocomplete="off" required />
+                        <button type="submit">Zoeken</button>
+                    </div>
+                </form>
+                <p><a href="/">Open de kaart</a></p>
+            </div>
+            <svg class="marker" viewBox="0 0 350 450" aria-hidden="true">
+                <path
+                    fill="#ab6240"
+                    stroke="#183444"
+                    stroke-width="10"
+                    stroke-linejoin="round"
+                    d="M175 438C90 365 18 250 18 165a157 153 0 0 1 314 0c0 85-72 200-157 273Z"
+                />
+                <circle cx="175" cy="165" r="122" fill="#fff" />
+                <text x="175" y="200" fill="#183444" font-family="Roboto, Arial, sans-serif" font-size="104" font-weight="bold" text-anchor="middle">
+                    404
+                </text>
+            </svg>
+        </main>
+        <script>
+            // On GitHub Pages the map is not in the root of the site, but in a folder with the name of the repository.
+            if (location.hostname.endsWith(".github.io")) {
+                const root = "/" + location.pathname.split("/")[1] + "/";
+                document.querySelector("form").action = root;
+                document.querySelector('a[href="/"]').href = root;
+            }
+        </script>
+        <footer><strong>Bekendmakingen op kaart</strong> — Vergunningen, besluiten en andere bekendmakingen in uw buurt.</footer>
+    </body>
+</html>

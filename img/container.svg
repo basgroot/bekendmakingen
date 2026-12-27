@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="350" height="450" viewBox="0 0 350 450">
+  <title>Object op de weg: afvalcontainer</title>
+  <path d="M175 12 C85 12 18 78 18 165 C18 267 92 361 175 438 C258 361 332 267 332 165 C332 78 265 12 175 12 Z" fill="#a4692f" stroke="#173444" stroke-width="10" stroke-linejoin="round"/>
+  <circle cx="175" cy="165" r="122" fill="#ffffff"/>
+  <path d="M106 118 L128 88 L152 98 L170 76 L198 86 L208 104 L228 96 L246 118 Z" fill="#173444"/>
+  <path d="M74 124 H276 V142 H266 L246 220 H104 L84 142 H74 Z" fill="#173444"/>
+  <path d="M124 154 L134 206 M158 154 L162 206 M192 154 L188 206 M226 154 L216 206" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M112 226 H140 V240 H112 Z M210 226 H238 V240 H210 Z" fill="#173444"/>
+</svg>
