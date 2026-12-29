@@ -53,6 +53,42 @@ class SruParsingTests(unittest.TestCase):
             "</srw:searchRetrieveResponse>", "<srw:records/></srw:searchRetrieveResponse>",
         )), ([], 0, None))
 
+    def test_decodes_html_references_left_in_title_and_description(self):
+        cases = {
+            "Jansen &amp;amp; Zn.": "Jansen & Zn.",
+            "Jansen &amp;amp;amp; Zn.": "Jansen & Zn.",
+            "Amp&amp;#232;reweg": "Ampèreweg",
+            "parti&amp;#xEB;le": "partiële",
+            "&amp;lt;50MW": "<50MW",
+            "Meze&amp;Mangal;": "Meze&Mangal;",
+            "B&amp;B &amp;notaris": "B&B &notaris",
+        }
+        for source, expected in cases.items():
+            with self.subTest(source=source):
+                pubs, _, _ = self.parse(RECORD_RESPONSE.replace("Vergunning café", source))
+                self.assertEqual((pubs[0]["title"], pubs[0]["description"]), (expected, expected))
+
+    def test_cleans_invisible_characters_tabs_and_line_breaks(self):
+        cases = {
+            "Dorpsstra\u00adat 43": "Dorpsstraat 43",
+            "Gemeente Nuenen\u200b, melding": "Gemeente Nuenen, melding",
+            "\u200eVerkeersbesluit": "Verkeersbesluit",
+            "Markt\u2060 1": "Markt 1",
+            "voor\thet bouwen": "voor het bouwen",
+            "Garderen. \r\n\r\nEr is": "Garderen. Er is",
+            "te Eersel \u200b": "te Eersel",
+            "B&amp;amp;B\u00ad&amp;#9;1": "B&B 1",
+            "Curaçao  2": "Curaçao  2",
+        }
+        for source, expected in cases.items():
+            with self.subTest(source=source):
+                pubs, _, _ = self.parse(RECORD_RESPONSE.replace("Vergunning café", source))
+                self.assertEqual((pubs[0]["title"], pubs[0]["description"]), (expected, expected))
+
+    def test_title_with_only_invisible_characters_falls_back(self):
+        pubs, _, _ = self.parse(RECORD_RESPONSE.replace("Vergunning café", "\u200b"))
+        self.assertEqual((pubs[0]["title"], pubs[0]["description"]), (pubs[0]["type"], "-"))
+
     def test_parses_records_and_response_level_metadata(self):
         xml = RECORD_RESPONSE.replace("<available>", "<numberOfRecords>999</numberOfRecords><available>")
         pubs, total, next_pos = self.parse(xml)

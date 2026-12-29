@@ -54,6 +54,8 @@ import tempfile
 import time
 import xml.etree.ElementTree as ET
 from datetime import date, datetime, timedelta
+from html import unescape
+from html.entities import html5
 from urllib.error import HTTPError, URLError
 from urllib.parse import quote
 from urllib.request import Request, urlopen
@@ -303,10 +305,46 @@ def get_publication_date(gzd_elm, fallback_date):
     return fallback_date
 
 
+# A complete HTML character reference. The closing semicolon is required: without it, plain text
+# such as "&notaris" would be damaged ("&not" is a valid reference).
+HTML_REFERENCE = re.compile(r"&(?:#\d+|#[xX][0-9a-fA-F]+|[A-Za-z][A-Za-z0-9]*);")
+
+
+def decode_html(text):
+    """Decode HTML character references that are left in the text, because some sources escape it twice.
+
+    Repeats until nothing changes, for "&amp;amp;". Unknown names, such as "Meze&Mangal;", are kept.
+    """
+    def decode(match):
+        reference = match.group(0)
+        if reference[1] == "#" or reference[1:] in html5:
+            return unescape(reference)
+        return reference
+
+    while True:
+        decoded = HTML_REFERENCE.sub(decode, text)
+        if decoded == text:
+            return text
+        text = decoded
+
+
+# Characters without any width that some sources leave in the text, where they break searching: soft
+# hyphen, zero width space, left-to-right mark and word joiner.
+INVISIBLE_CHARACTERS = re.compile("[\u00ad\u200b\u200e\u2060]")
+# A tab or line break, including the whitespace around it.
+LINE_WHITESPACE = re.compile(r"\s*[\t\r\n]\s*")
+
+
+def clean_text(text):
+    """Clean a title or description: decode HTML, drop invisible characters, replace tabs and line breaks by a space."""
+    text = INVISIBLE_CHARACTERS.sub("", decode_html(text))
+    return LINE_WHITESPACE.sub(" ", text).strip()
+
+
 def get_title(gzd_elm, type_val):
     """Extract title from gzd element."""
     for name in ("title", "abstract", "alternative"):
-        value = get_elm_text(gzd_elm, name)
+        value = clean_text(get_elm_text(gzd_elm, name) or "")
         if value:
             return value
     return type_val
@@ -315,7 +353,7 @@ def get_title(gzd_elm, type_val):
 def get_description(gzd_elm):
     """Extract description from gzd element."""
     for name in ("abstract", "title"):
-        value = get_elm_text(gzd_elm, name)
+        value = clean_text(get_elm_text(gzd_elm, name) or "")
         if value:
             return value
     return "-"
