@@ -110,9 +110,11 @@ jobs:
         with:
           # Same reasoning as the job above: history/ makes a full checkout
           # expensive. Cone mode always adds the repository root, which is where
-          # ruff.toml lives, so scripts/ is all that has to be asked for.
+          # ruff.toml and locations.json live. fetch_history.py reads boundaries/
+          # to find the province of a publication of a joint body.
           filter: "blob:none"
           sparse-checkout: |
+            boundaries
             scripts
 
       # ruff exits 0 with only a warning when it finds no Python files at all, so
@@ -120,7 +122,7 @@ jobs:
       # without checking anything.
       - name: Verify the checkout is complete
         run: |
-          for FILE in scripts/fetch_history.py scripts/validate_history.py scripts/test_history.py scripts/test_sru.py ruff.toml requirements-dev.txt; do
+          for FILE in scripts/fetch_history.py scripts/validate_history.py scripts/test_history.py scripts/test_sru.py locations.json boundaries/amsterdam.json ruff.toml requirements-dev.txt; do
             [ -f "$FILE" ] || { echo "ERROR: $FILE is missing from the sparse checkout"; exit 1; }
           done
 
