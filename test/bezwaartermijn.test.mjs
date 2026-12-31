@@ -225,6 +225,14 @@ for (const [location, published, issuer] of issuers) {
     });
 }
 
+test("een samenwerkingsverband staat onder de beschrijving, dus de provincie staat er niet bij", () => {
+    const publication = { "date": new Date("2026-12-21T00:00:00.000Z"), "source": "Provincie Noord-Holland" };
+    publication.description = "Toestemming\nDit is een publicatie van Vervoerregio Amsterdam.";
+    assert.equal(getPublishedText(publication), "Gepubliceerd: maandag 21 december 2026.");
+    publication.description = "Dit is een publicatie van Vervoerregio Amsterdam."; // Without the line break it is just text
+    assert.match(getPublishedText(publication), /\(provincie Noord-Holland\)\.$/);
+});
+
 /**
  * Click a marker of a publication with a deadline in its metadata.
  * @param {!object} fields Fields to replace.

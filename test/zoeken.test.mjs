@@ -45,7 +45,15 @@ const FUNCTION_NAMES = [
     "scheduleSearch",
     "setBoundary"
 ];
-const CONSTANT_NAMES = ["MAX_METERS_OUTSIDE_MUNICIPALITY", "ORGANISATION_CLAUSES", "SEARCH_INTERVAL", "SEARCH_MIN_LENGTH", "SEARCH_PAGE_SIZE"];
+const CONSTANT_NAMES = [
+    "JOINT_BODY_TYPE",
+    "MAX_METERS_OUTSIDE_MUNICIPALITY",
+    "NATIONAL_BODIES",
+    "ORGANISATION_CLAUSES",
+    "SEARCH_INTERVAL",
+    "SEARCH_MIN_LENGTH",
+    "SEARCH_PAGE_SIZE"
+];
 const source = readFileSync(new URL("../map.js", import.meta.url), "utf8");
 const allLocations = JSON.parse(readFileSync(new URL("../locations.json", import.meta.url), "utf8"));
 const realResponse = readFileSync(new URL("fixtures/sru-schiermonnikoog-2026-12.json", import.meta.url), "utf8");

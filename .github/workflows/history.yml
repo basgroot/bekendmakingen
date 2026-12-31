@@ -98,10 +98,11 @@ jobs:
           MONTH=$(printf "%02d" "$((10#$MONTH))")
 
           # The full working tree is large, so only check out what is needed:
-          # the script, the list of locations, periods.json and the months the
-          # script may read or write. Collect the years as well, for staging the
+          # the script, the list of locations with their boundaries, periods.json
+          # and the months the script may read or write. Collect the years as well, for staging the
           # result.
           SPARSE="/scripts/
+          /boundaries/
           /.gitignore
           /locations.json
           /periods.json"

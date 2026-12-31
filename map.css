@@ -50,6 +50,11 @@ h2.info_window_heading {
     color: #4f8053;
 }
 
+/* The name of a joint body is on a line of its own, below the description */
+.info_window_description {
+    white-space: pre-line;
+}
+
 .info_window_copy_link {
     background-color: #ffffff;
     border: 1px solid #9bc8d4;

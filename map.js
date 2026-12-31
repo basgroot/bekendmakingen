@@ -132,6 +132,17 @@ window.initMap = async function initMap() {
         "provincie": "w.organisatietype==provincie",
         "waterschap": "w.organisatietype==waterschap"
     };
+    // Joint bodies of governments, such as Vervoerregio Amsterdam. They are not in locations.json: their
+    // publications are part of those of the province in which they are located.
+    const JOINT_BODY_TYPE = "regionaal samenwerkingsorgaan";
+    // National bodies that often publish with a location, and how to refer to them. Handled as joint bodies as well.
+    // Selected by name, because their types also have many bodies without anything for a map.
+    const NATIONAL_BODIES = {
+        "Rijkswaterstaat": "Rijkswaterstaat",
+        "Inspectie Leefomgeving en Transport": "de Inspectie Leefomgeving en Transport",
+        "Ministerie van Infrastructuur en Waterstaat": "het Ministerie van Infrastructuur en Waterstaat",
+        "Ministerie van Onderwijs, Cultuur en Wetenschap": "het Ministerie van Onderwijs, Cultuur en Wetenschap"
+    };
     let originToMunicipalityCache = null;
 
     /**
@@ -397,6 +408,7 @@ window.initMap = async function initMap() {
         }
 
         const descriptionPara = document.createElement("p");
+        descriptionPara.className = "info_window_description";
         descriptionPara.textContent = description;
         body.appendChild(descriptionPara);
 
@@ -715,13 +727,20 @@ window.initMap = async function initMap() {
     }
 
     /**
-     * Get the first line of the popup, with the publication date and the government that published.
+     * Get the first line of the popup, with the publication date and the government that published. The
+     * description of a publication of a joint body or national body ends with its name, see createPublication.
+     * Its source is the province, which did not publish it.
      * @param {!object} publication Publication object.
      * @returns {string} Text, e.g. "Gepubliceerd: maandag 21 december 2026 (provincie Noord-Holland)."
      */
     function getPublishedText(publication) {
         const dateFormatOptions = { "weekday": "long", "year": "numeric", "month": "long", "day": "numeric" };
-        return "Gepubliceerd: " + publication.date.toLocaleDateString("nl-NL", dateFormatOptions) + " (" + getIssuer(publication) + ").";
+        const isFromJointBody = /\nDit is een publicatie van .+\.$/.test(publication.description);
+        return (
+            "Gepubliceerd: " +
+            publication.date.toLocaleDateString("nl-NL", dateFormatOptions) +
+            (isFromJointBody ? "." : " (" + getIssuer(publication) + ").")
+        );
     }
 
     /**
@@ -3694,23 +3713,35 @@ window.initMap = async function initMap() {
         }
 
         /**
-         * Determine which of the shown locations published the record.
+         * Get the text of a field, which can be repeated.
+         * @param {*} field Field, or a list of them.
+         * @returns {string} Text of the first one.
+         */
+        function getText(field) {
+            const value = [field].flat()[0];
+            return String(value?.$ ?? value).trim();
+        }
+
+        /**
+         * Determine whether the record was published by a joint body of governments or by one of the national bodies.
+         * @param {!object} meta originalData.meta object.
+         * @returns {boolean} True for a joint body and for a national body.
+         */
+        function isFromJointBody(meta) {
+            return (
+                getText(meta.tpmeta?.organisatietype).toLowerCase() === JOINT_BODY_TYPE ||
+                NATIONAL_BODIES.hasOwnProperty(getText(meta.owmskern?.creator))
+            );
+        }
+
+        /**
+         * Determine which of the shown locations published the record. For a joint body that is the province.
          * @param {!object} meta originalData.meta object.
          * @returns {string} Key in locations.json.
          */
         function getSource(meta) {
-            /**
-             * Get the text of a field, which can be repeated.
-             * @param {*} field Field, or a list of them.
-             * @returns {string} Text of the first one, in lower case.
-             */
-            function getText(field) {
-                const value = [field].flat()[0];
-                return String(value?.$ ?? value).toLowerCase();
-            }
-
-            const locationType = getText(meta.tpmeta?.organisatietype);
-            const creator = getText(meta.owmskern?.creator);
+            const locationType = isFromJointBody(meta) ? "provincie" : getText(meta.tpmeta?.organisatietype).toLowerCase();
+            const creator = getText(meta.owmskern?.creator).toLowerCase();
             const candidates = appState.sources.filter(function (source) {
                 return getLocationType(source) === locationType;
             });
@@ -3768,6 +3799,11 @@ window.initMap = async function initMap() {
                 });
             }
             publication.source = getSource(inputRecord.recordData.gzd.originalData.meta);
+            if (isFromJointBody(inputRecord.recordData.gzd.originalData.meta)) {
+                // The import adds the same line to the history files, see add_joint_body in scripts/fetch_history.py.
+                const creator = getText(inputRecord.recordData.gzd.originalData.meta.owmskern?.creator);
+                publication.description += "\nDit is een publicatie van " + (NATIONAL_BODIES[creator] ?? creator) + ".";
+            }
             return publication;
         } catch (error) {
             console.error("Error processing publication: " + JSON.stringify(inputRecord, null, 4) + " Error: " + error);
@@ -4390,6 +4426,35 @@ window.initMap = async function initMap() {
     }
 
     /**
+     * Build the part of the query that selects the new publications of joint and national bodies. They are
+     * requested for the entire country, about 30 per day, because the API cannot select them by municipality:
+     * limitToMunicipality keeps the ones inside. That needs a boundary, so for a province that is opened
+     * itself they only come from the history files.
+     * @returns {!Array<string>} URL-encoded CQL clauses, or an empty list.
+     */
+    function buildJointBodyClauses() {
+        const nationalBodies = Object.keys(NATIONAL_BODIES)
+            .map(function (name) {
+                return 'dt.creator=="' + name + '"';
+            })
+            .join(" OR ");
+        // The location itself is the first source.
+        return appState.sources
+            .slice(1)
+            .filter(function (source) {
+                return getLocationType(source) === "provincie";
+            })
+            .map(function (province) {
+                return (
+                    "dt.available%3E=" +
+                    appState.requestPeriod.startDates[province] +
+                    "%20AND%20" +
+                    encodeURIComponent('(w.organisatietype=="' + JOINT_BODY_TYPE + '" OR ' + nationalBodies + ")")
+                );
+            });
+    }
+
+    /**
      * Call the API to get live data.
      * @param {string} municipality Municipality to load.
      * @param {number} startRecord Start of batch.
@@ -4488,10 +4553,10 @@ window.initMap = async function initMap() {
         }
 
         setLoadingIndicatorVisibility("show");
-        const clauses = appState.sources.map(buildSourceClause);
+        const clauses = appState.sources.map(buildSourceClause).concat(buildJointBodyClauses());
         const url =
             "https://repository.overheid.nl/sru?query=c.product-area==officielepublicaties%20AND%20" +
-            // A municipality, its province and its water boards in one request:
+            // A municipality, its province, its water boards and the joint bodies in one request:
             (clauses.length === 1 ? clauses[0] : "%28%28" + clauses.join("%29%20OR%20%28") + "%29%29") +
             "%20sortBy%20dt.available%20/sort.descending&maximumRecords=500&startRecord=" +
             startRecord +

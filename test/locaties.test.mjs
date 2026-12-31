@@ -13,6 +13,7 @@ import { parse } from "espree";
 const FUNCTION_NAMES = [
     "activateClosestMunicipality",
     "buildCreatorClause",
+    "buildJointBodyClauses",
     "buildSourceClause",
     "computeDistanceBetween",
     "createCoordinate",
@@ -42,10 +43,12 @@ const CONSTANT_NAMES = [
     "COAT_OF_ARMS_VIEW_MARGIN",
     "FAVICON_SIZE",
     "FIRST_YEAR_IN_THIS_REPOSITORY",
+    "JOINT_BODY_TYPE",
     "MARKER_MERGE_SIZE_METERS",
     "MARKER_SPACING_METERS",
     "MAX_MARKERS_PER_PUBLICATION",
     "MAX_RETRIES",
+    "NATIONAL_BODIES",
     "ORGANISATION_CLAUSES"
 ];
 const source = readFileSync(new URL("../map.js", import.meta.url), "utf8");
@@ -228,7 +231,11 @@ test("gemeente, provincie en waterschappen in één verzoek, elk met een eigen b
         ),
         url
     );
-    assert.match(url, /organisatietype==waterschap\)\) sortBy /);
+    // The joint and national bodies come last, from the day of the province to which they belong.
+    assert.match(
+        url,
+        /organisatietype==waterschap\) OR \(dt\.available>=2026-11-20 AND \(w\.organisatietype=="regionaal samenwerkingsorgaan" OR dt\.creator=="Rijkswaterstaat" OR dt\.creator=="Inspectie Leefomgeving en Transport" OR dt\.creator=="Ministerie van Infrastructuur en Waterstaat" OR dt\.creator=="Ministerie van Onderwijs, Cultuur en Wetenschap"\)\)\) sortBy /
+    );
 });
 
 test("historiebestand van een provincie en een waterschap", () => {

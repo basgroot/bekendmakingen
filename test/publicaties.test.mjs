@@ -60,10 +60,12 @@ function extractFunctions() {
 // map.js logs every unusual record; that noise is kept out of the test report.
 const silentConsole = { "debug": () => {}, "error": () => {}, "log": () => {}, "warn": () => {} };
 const appState = {};
-// The distance is a constant in map.js.
+// The distance, the type of a joint body and the names of the national bodies are constants in map.js.
 const [maxDistance] = source.match(/const MAX_METERS_OUTSIDE_MUNICIPALITY = \d+;/);
+const [jointBodyType] = source.match(/const JOINT_BODY_TYPE = "[^"]+";/);
+const [nationalBodies] = source.match(/const NATIONAL_BODIES = \{[^}]+\};/);
 const { addPublications, setBoundary } = runInThisContext(
-    `(function (appState, console) {\n${maxDistance}\n${extractFunctions()}\nreturn { addPublications, setBoundary };\n})`
+    `(function (appState, console) {\n${maxDistance}\n${jointBodyType}\n${nationalBodies}\n${extractFunctions()}\nreturn { addPublications, setBoundary };\n})`
 )(appState, silentConsole);
 
 beforeEach(() => {
@@ -398,6 +400,59 @@ test("gemeente met de publicaties van provincie en waterschappen die haar raken"
         "partly": { "source": "Waterschap Amstel, Gooi en Vecht", "location": ["52.37 4.9", "52.37 4.91"] },
         "municipality without location": { "source": "Amsterdam", "location": [] }
     });
+});
+
+test("samenwerkingsverband: alleen binnen de gemeente, met de naam onder de beschrijving", () => {
+    const { province, waterBoards } = allLocations.Amsterdam;
+    openMunicipality("Amsterdam", "amsterdam");
+    appState.sources = ["Amsterdam", province, ...waterBoards];
+    const type = "regionaal samenwerkingsorgaan";
+    const createJointBodyRecord = (url, creator, ...points) => {
+        const gebiedsmarkering = points.map((locatiepunt) => ({ "Punt": { locatiepunt } }));
+        return createRecord({ "owmskern": { creator }, "tpmeta": { "organisatietype": { "$": type }, gebiedsmarkering } }, url);
+    };
+    const vervoerregio = { "$": "Vervoerregio Amsterdam", "scheme": "OVERHEID.RegionaalSamenwerkingsorgaan" };
+    const publications = load(
+        createJointBodyRecord("https://zoek.officielebekendmakingen.nl/bgr-2026-1.html", vervoerregio, "52.37 4.9", "52.64 5.06"),
+        createJointBodyRecord("Hoorn", vervoerregio, "52.64 5.06"),
+        createJointBodyRecord("Rotterdam", { "$": "Metropoolregio Rotterdam Den Haag" }, "51.92 4.48"),
+        createJointBodyRecord("no location", vervoerregio)
+    );
+    assert.equal(publications.length, 1);
+    assert.equal(publications[0].source, "Provincie Noord-Holland");
+    assert.deepEqual(publications[0].location, ["52.37 4.9"]);
+    assert.equal(publications[0].title, "Titel");
+    assert.equal(publications[0].description, "Omschrijving\nDit is een publicatie van Vervoerregio Amsterdam.");
+    assert.equal(publications[0].urlApi, "https://repository.overheid.nl/frbr/officielepublicaties/bgr/2026/bgr-2026-1/1/xml/bgr-2026-1.xml");
+});
+
+test("landelijk orgaan: als een samenwerkingsverband, maar een andere dienst niet", () => {
+    const { province, waterBoards } = allLocations.Amsterdam;
+    openMunicipality("Amsterdam", "amsterdam");
+    appState.sources = ["Amsterdam", province, ...waterBoards];
+    const createServiceRecord = (url, creator, locatiepunt) =>
+        createRecord(
+            {
+                "owmskern": { "creator": { "$": creator, "scheme": "OVERHEIDop.DienstAgentschapInstellingOfProject" } },
+                "tpmeta": { "organisatietype": { "$": "dienst en agentschap" }, "gebiedsmarkering": { "Punt": { locatiepunt } } }
+            },
+            url
+        );
+    const publications = load(
+        createServiceRecord("https://zoek.officielebekendmakingen.nl/stcrt-2026-1.html", "Rijkswaterstaat", "52.37 4.9"),
+        createServiceRecord("Hoorn", "Rijkswaterstaat", "52.64 5.06"),
+        createServiceRecord("ministry", "Ministerie van Infrastructuur en Waterstaat", "52.37 4.9"),
+        createServiceRecord("other service", "Rijksdienst voor Ondernemend Nederland", "52.37 4.9")
+    );
+    const nationalPublications = publications.filter((item) => item.description.includes("Dit is een publicatie van"));
+    assert.equal(publications.filter((item) => item.urlDoc === "Hoorn").length, 0);
+    assert.deepEqual(
+        nationalPublications.map((item) => [item.source, item.description]),
+        [
+            ["Provincie Noord-Holland", "Omschrijving\nDit is een publicatie van Rijkswaterstaat."],
+            ["Provincie Noord-Holland", "Omschrijving\nDit is een publicatie van het Ministerie van Infrastructuur en Waterstaat."]
+        ]
+    );
 });
 
 /**

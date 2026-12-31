@@ -10,6 +10,10 @@ Only the Python standard library is used.
 
 The locations -- municipalities, provinces and water boards -- come from locations.json.
 
+Joint bodies of governments, such as Vervoerregio Amsterdam, have no location of their own. Their
+publications are requested once for the entire country, and added to the files of the province in
+which they are located. Without a location they are ignored.
+
 Fetching is incremental and driven by the data, not by the calendar. Per
 location the most recent history file is located, and everything from its
 last publication date onwards is requested in a single query. When that period
@@ -70,6 +74,16 @@ ORGANISATION_CLAUSES = {
     "gemeente": 'w.organisatietype any "gemeente deelgemeente"',
     "provincie": "w.organisatietype==provincie",
     "waterschap": "w.organisatietype==waterschap",
+}
+# Joint bodies of governments. Not a type of locations.json, see split_by_province.
+JOINT_BODY_TYPE = "regionaal samenwerkingsorgaan"
+# National bodies that often publish with a location, and how to refer to them. Handled as joint bodies as well.
+# Selected by name, because their types also have many bodies without anything for a map.
+NATIONAL_BODIES = {
+    "Rijkswaterstaat": "Rijkswaterstaat",
+    "Inspectie Leefomgeving en Transport": "de Inspectie Leefomgeving en Transport",
+    "Ministerie van Infrastructuur en Waterstaat": "het Ministerie van Infrastructuur en Waterstaat",
+    "Ministerie van Onderwijs, Cultuur en Wetenschap": "het Ministerie van Onderwijs, Cultuur en Wetenschap",
 }
 PAGE_SIZE = 500
 MAX_RETRIES = 15
@@ -274,6 +288,32 @@ KNOWN_ACTIVITEITEN = [
 ]
 
 
+def correct_swapped_coordinate(coord):
+    """Swap back Rijksdriehoek x and y that the source has in the wrong order.
+
+    In RD x (at most 280 km) is always smaller than y (at least 306 km). For some publications of
+    2014 the government swapped the two before converting them to WGS84, which puts them around
+    Germany. Every swapped point in the Netherlands ends up in the area checked first, and no point
+    in the Netherlands is in it. Anything else is returned unchanged, also when it cannot be parsed.
+    """
+    try:
+        lat, lng = (float(part) for part in coord.split())
+    except ValueError:
+        return coord
+    if not (47.5 < lat < 50.7 and 7.2 < lng < 12.5):
+        return coord
+    # There is no exact inverse of convert_rijksdriehoek: approach x and y step by step.
+    x, y = 155000.0, 463000.0
+    for _ in range(60):
+        current_lat, current_lng = convert_rijksdriehoek(x, y)
+        x += (lng - current_lng) * 68000  # meters per degree
+        y += (lat - current_lat) * 111200
+    if not (300000 < x < 625000 and 0 < y < 290000):
+        return coord
+    lat, lng = convert_rijksdriehoek(y, x)
+    return f"{round(lat, 13)} {round(lng, 13)}"
+
+
 def get_type(gzd_elm, warnings):
     """Extract activity type from gzd element, matching the JS getType logic."""
     tvb = get_elm_text(gzd_elm, "typeVerkeersbesluit")
@@ -368,6 +408,7 @@ def process_coordinate(coord_list, gebiedsmarkering):
     """Extract coordinates from a gebiedsmarkering element into coord_list."""
 
     def add_coord(coord):
+        coord = correct_swapped_coordinate(coord)
         if coord not in coord_list:
             coord_list.append(coord)
 
@@ -443,6 +484,17 @@ class SruResponseError(ValueError):
     def __init__(self, message, retryable=True):
         super().__init__(message)
         self.retryable = retryable
+
+
+def add_joint_body(description, gzd_elm):
+    """Add the name of a joint body or national body on its own line: its publications are in the file of a province.
+
+    createPublication in map.js adds the same line to the live publications, and getPublishedText recognises it.
+    """
+    creator = get_elm_text(gzd_elm, "creator")
+    if (get_elm_text(gzd_elm, "organisatietype") or "").lower() != JOINT_BODY_TYPE and creator not in NATIONAL_BODIES:
+        return description
+    return f"{description}\nDit is een publicatie van {NATIONAL_BODIES.get(creator, creator)}."
 
 
 def parse_publications(xml_text, fallback_date, warnings):
@@ -525,7 +577,7 @@ def parse_publications(xml_text, fallback_date, warnings):
                 "urlApi": url or "",
                 "type": type_val,
                 "title": get_title(gzd_elm, type_val),
-                "description": get_description(gzd_elm),
+                "description": add_joint_body(get_description(gzd_elm), gzd_elm),
                 "location": location,
             }
             deadline = get_elm_text(gzd_elm, "datumEindeReactietermijn")
@@ -607,14 +659,18 @@ def build_creator_clause(creators):
 
 
 def build_url(creators, start_date, end_date, start_record, page_size, location_type="gemeente"):
-    """Build the SRU query URL for one page."""
+    """Build the SRU query URL for one page. Joint bodies are requested all at once, together with NATIONAL_BODIES."""
+    if location_type == JOINT_BODY_TYPE:
+        names = " OR ".join(f'dt.creator=="{name}"' for name in NATIONAL_BODIES)
+        selection = quote(f'(w.organisatietype=="{JOINT_BODY_TYPE}" OR {names})', safe="=()")
+    else:
+        selection = f"{build_creator_clause(creators)}%20AND%20{quote(ORGANISATION_CLAUSES[location_type], safe='=')}"
     return (
         f"{SRU_ENDPOINT}?query="
         f"c.product-area==officielepublicaties"
         f"%20AND%20dt.available%3E={start_date}"
         f"%20AND%20dt.available%3C={end_date}"
-        f"%20AND%20{build_creator_clause(creators)}"
-        f"%20AND%20{quote(ORGANISATION_CLAUSES[location_type], safe='=')}"
+        f"%20AND%20{selection}"
         f"%20sortBy%20dt.available%20/sort.descending"
         f"&maximumRecords={page_size}&startRecord={start_record}"
         f"&httpAccept=application/xml"
@@ -707,6 +763,67 @@ def fetch_publications(municipality, creators, start_date, end_date, limiter, wa
                 limiter.penalize()
 
     return all_pubs, True
+
+
+# --------------------------------------------------------------------------
+# Joint bodies
+# --------------------------------------------------------------------------
+
+
+def load_boundaries(locations):
+    """Read the boundary of every municipality. Returns a list of (province, box, rings).
+
+    A missing file raises an error: without it, publications would silently disappear.
+    """
+    boundaries = []
+    for key, data in locations.items():
+        if "province" not in data:
+            continue
+        path = os.path.join(REPO_ROOT, "boundaries", f"{get_storage_name(key, data)}.json")
+        with open(path, encoding="utf-8") as f:
+            rings = [ring for polygon in json.load(f)["coordinates"] for ring in polygon]
+        lngs = [lng for ring in rings for lng, _ in ring]
+        lats = [lat for ring in rings for _, lat in ring]
+        boundaries.append((data["province"], (min(lats), max(lats), min(lngs), max(lngs)), rings))
+    return boundaries
+
+
+def is_inside(rings, lat, lng):
+    """Whether a point is inside an area. A hole is a ring as well: every ring that is crossed switches sides."""
+    inside = False
+    for ring in rings:
+        for (lng1, lat1), (lng2, lat2) in zip(ring, ring[1:], strict=False):
+            if (lat1 > lat) != (lat2 > lat) and lng < (lng2 - lng1) * (lat - lat1) / (lat2 - lat1) + lng1:
+                inside = not inside
+    return inside
+
+
+def find_province(location, boundaries):
+    """Return the province with most of the points of a location, or None when no point is in a municipality."""
+    counts = {}
+    for point in location:
+        try:
+            lat, lng = (float(part) for part in point.split())
+        except ValueError:
+            continue
+        for province, (south, north, west, east), rings in boundaries:
+            if south <= lat <= north and west <= lng <= east and is_inside(rings, lat, lng):
+                counts[province] = counts.get(province, 0) + 1
+                break
+    return max(counts, key=counts.get) if counts else None
+
+
+def split_by_province(publications, boundaries):
+    """Divide the publications of joint and national bodies over the provinces. Without a location they are left out.
+
+    Every publication gets a single province, so it is never in two files.
+    """
+    result = {}
+    for pub in publications:
+        province = find_province(pub["location"], boundaries)
+        if province is not None:
+            result.setdefault(province, []).append(pub)
+    return result
 
 
 def normalize(pub):
@@ -977,6 +1094,33 @@ def setup_locale(require):
 # --------------------------------------------------------------------------
 
 
+def get_period(args, storage_name, target):
+    """Return the first day to request for a location, and a description of the period for the log."""
+    if not args.full:
+        # Resume from the most recent publication on disk, in whichever month that turns out to be.
+        start_date, source_month = find_resume(args.history_dir, storage_name, target, args.lookback_months, args.overlap_days)
+        if start_date is not None:
+            return start_date, f"from {start_date}" + (f" (last seen in {source_month})" if source_month else "")
+    # Only when nothing is found is the whole target month requested.
+    return f"{target[0]}-{target[1]:02d}-01", "whole target month"
+
+
+def fetch_joint_bodies(locations, start_date, end_date, limiter, warnings):
+    """Fetch the publications of all joint bodies and NATIONAL_BODIES. Returns ({province: publications}, success)."""
+    try:
+        boundaries = load_boundaries(locations)
+    except (OSError, ValueError, KeyError) as error:
+        print(f"  FAILED: joint bodies: cannot read the boundaries: {error}")
+        return {}, False
+    publications, success = fetch_publications("joint bodies", None, start_date, end_date, limiter, warnings, JOINT_BODY_TYPE)
+    if not success:
+        return {}, False
+    by_province = split_by_province(publications, boundaries)
+    used = sum(len(pubs) for pubs in by_province.values())
+    print(f"Joint and national bodies from {start_date}: {used} of {len(publications)} publications have a location in a province\n")
+    return by_province, True
+
+
 def process(args, locations, limiter):
     """Fetch every location up to and including the target month.
 
@@ -998,6 +1142,7 @@ def process(args, locations, limiter):
     # onto one file when the requested year predates the merger. See
     # build_sources for how the names are turned into queries.
     targets = {}
+    provinces = {}
     location_types = {}
     for key in keys:
         data = locations[key]
@@ -1005,6 +1150,8 @@ def process(args, locations, limiter):
         lookup_name = get_lookup_name(key, data)
         creators = data.get("creators")
         location_types[storage_name] = data.get("type", "gemeente")
+        if location_types[storage_name] == "provincie":
+            provinces[storage_name] = key
         names = get_names(data, lookup_name, args.year)
         targets.setdefault(storage_name, []).extend(build_sources(names, lookup_name, creators))
 
@@ -1014,28 +1161,22 @@ def process(args, locations, limiter):
     failed = []
     warnings = set()
 
+    # One request for the entire country, from the province that is the furthest behind.
+    joint_publications, joint_success = {}, True
+    if provinces:
+        joint_start = min(get_period(args, storage_name, target)[0] for storage_name in provinces)
+        joint_publications, joint_success = fetch_joint_bodies(locations, joint_start, end_date, limiter, warnings)
+
     total = len(targets)
     for index, storage_name in enumerate(sorted(targets), start=1):
         sources = targets[storage_name]
 
-        # Resume from the most recent publication on disk, in whichever month
-        # that turns out to be. Only when nothing is found is the whole target
-        # month requested.
-        if args.full:
-            start_date, source_month = None, None
-        else:
-            start_date, source_month = find_resume(
-                args.history_dir, storage_name, target, args.lookback_months, args.overlap_days
-            )
-        if start_date is None:
-            start_date = f"{args.year}-{args.month:02d}-01"
-            period = "whole target month"
-        else:
-            period = f"from {start_date}" + (f" (last seen in {source_month})" if source_month else "")
+        start_date, period = get_period(args, storage_name, target)
 
         publications = []
-        ok = True
-        for label, creators in sources:
+        # A province without its joint bodies would move its resume point past them, so it fails as well.
+        ok = joint_success or storage_name not in provinces
+        for label, creators in sources if ok else []:
             pubs, success = fetch_publications(
                 label, creators, start_date, end_date, limiter, warnings, location_types[storage_name]
             )
@@ -1043,6 +1184,8 @@ def process(args, locations, limiter):
                 ok = False
                 break
             publications.extend(pubs)
+        if storage_name in provinces:
+            publications.extend(pub for pub in joint_publications.get(provinces[storage_name], []) if pub["date"][:10] >= start_date)
 
         if not ok:
             failed.append(storage_name)

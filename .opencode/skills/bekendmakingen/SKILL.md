@@ -176,6 +176,10 @@ Opening a municipality also shows the publications of its `province` and `waterB
 - No point inside, but the area formed by its points encloses the `center` of the municipality (e.g. the entire province): shown at the `center`.
 - Otherwise, or without location: not shown.
 
+Joint bodies of governments (`regionaal samenwerkingsorgaan`), such as Vervoerregio Amsterdam, are not in `locations.json`. Their publications belong to the province in which they are located, with the same rules: without a location they are not shown. Four national bodies are handled in the same way everywhere: Rijkswaterstaat, the Inspectie Leefomgeving en Transport and the ministries of IenW and OCW. They are selected by name (`NATIONAL_BODIES`), because their types also have many bodies without anything for a map. They publish in the Staatscourant, mostly with a location since the Omgevingswet of 2024; publications that are only at sea are ignored. Others hardly ever have a location (counted in December 2026). The live request asks for all of these for the entire country, about 30 per day (`buildJointBodyClauses`), because the API cannot select them by municipality. For a province that is opened itself they only come from the history files, as there is no boundary of a province. `createPublication` adds the name on a line of its own below the description: „Dit is een publicatie van Vervoerregio Amsterdam.” The first line of the popup then has no issuer (`getPublishedText`).
+
+`scripts/fetch_history.py` requests the joint and national bodies once per run, for all provinces together (`fetch_joint_bodies`). `find_province` uses the boundaries of the municipalities: a publication goes to the province with most of its points, so it is never in two files. The update workflow therefore also checks out `boundaries/`. When that request fails, or a boundary is missing, all provinces fail and keep their files, otherwise their next run would skip the joint bodies.
+
 There is deliberately no exception for publications about an entire province or water board. The points of separate areas are stored as one list, so for a publication with many separate areas the second rule is an approximation.
 
 Publications of the municipality itself are always shown, but `removeDistantLocations` drops their points more than 10 km outside the boundary (`MAX_METERS_OUTSIDE_MUNICIPALITY`), also in search results. Those are mistakes in the source: a tree of Weert at 73 km. Without a point left the marker goes to the `center`. Points closer by stay, because they can be right: Rotterdam also publishes about roadworks in Rijswijk. A point inside the box around the boundary (`setBoundary`) is accepted without comparing it to the boundary, which keeps this fast. The history files keep every point, and a province or water board has no boundary, so nothing is dropped there.
@@ -499,6 +503,8 @@ Provinces and water boards use their full key: `?in=Provincie Utrecht`, `?in=Wat
 Raw location data from the SRU API sometimes uses **RD New** (Rijksdriehoekstelsel, EPSG:28992). `map.js` contains a conversion function to transform RD coordinates to WGS84 (lat/lng) for Google Maps.
 
 History files always store coordinates in WGS84 (`"lat lng"` string format).
+
+In RD x is always smaller than y. Some publications of 2014 have them swapped in the source, which puts them around Germany. `correct_swapped_coordinate` in `scripts/fetch_history.py` (and in `retrieve_history.py` of the bekendmakingen-downloader repository) swaps them back during the import. `map.js` does not: it only reads recent publications from the API, and those had no swapped coordinates (checked in December 2026).
 
 ---
 
