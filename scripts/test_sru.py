@@ -496,14 +496,21 @@ class LocationsTests(unittest.TestCase):
         self.assertEqual(failed, [])
         self.assertEqual(len(written), 3)
         self.assertEqual(files, ["provincie-utrecht-2026-11.json", "utrecht-2026-11.json", "waterschap-limburg-2026-11.json"])
-        self.assertEqual(sum("w.organisatietype==provincie" in url for url in urls), 1)
-        self.assertEqual(sum("w.organisatietype==waterschap" in url for url in urls), 1)
-        self.assertEqual(sum('any "gemeente deelgemeente"' in url for url in urls), 1)
+        self.assertEqual(sum("AND w.organisatietype==provincie" in url for url in urls), 1)
+        self.assertEqual(sum("AND w.organisatietype==waterschap" in url for url in urls), 1)
+        self.assertEqual(sum('AND w.organisatietype any "gemeente deelgemeente"' in url for url in urls), 1)
 
 
-def joint_body_record(number, points, creator="Vervoerregio Amsterdam", day="2026-11-10", organisation="regionaal samenwerkingsorgaan"):
-    """A publication of a joint body, with its points as "lat lng"."""
+# Only in the request for the other bodies.
+OTHER_BODIES_QUERY = 'NOT w.organisatietype=="rechterlijke macht"'
+
+
+def other_body_record(
+    number, points, creator="Vervoerregio Amsterdam", day="2026-11-10", organisation="regionaal samenwerkingsorgaan", towns=()
+):
+    """A publication of another body, with its points as "lat lng" and the outlines of its towns."""
     geometries = "".join(f"<gebiedsmarkering><Punt><locatiepunt>{point}</locatiepunt></Punt></gebiedsmarkering>" for point in points)
+    geometries += "".join(f"<gebiedsmarkering><Woonplaats><geometrie>{town}</geometrie></Woonplaats></gebiedsmarkering>" for town in towns)
     return f"""<srw:record><srw:recordData><gzd xmlns="urn:overheid:gzd">
       <creator>{creator}</creator><organisatietype>{organisation}</organisatietype>{geometries}
       <available>{day}</available><title>Vergunning {number}</title><type>vergunning</type>
@@ -518,24 +525,28 @@ def response_of(*records):
     )
 
 
-class JointBodyTests(unittest.TestCase):
-    """Joint bodies, such as Vervoerregio Amsterdam, in the files of the provinces."""
+class OtherBodyTests(unittest.TestCase):
+    """Other bodies, such as Vervoerregio Amsterdam and the ministries, in the files of the provinces."""
 
     AMSTERDAM, HOORN, ROTTERDAM, GERMANY = "52.37 4.9", "52.64 5.06", "51.92 4.48", "51.7 8.2"
+    # Outlines in Rijksdriehoek coordinates: squares in Winschoten and Scheemda, both in Oldambt, and in Roosendaal.
+    WINSCHOTEN = "MULTIPOLYGON(((264000 574000,266000 574000,266000 576000,264000 576000,264000 574000)))"
+    SCHEEMDA = "MULTIPOLYGON(((258000 577000,259000 577000,259000 578000,258000 578000,258000 577000)))"
+    ROOSENDAAL = "MULTIPOLYGON(((90000 393000,92000 393000,92000 395000,90000 395000,90000 393000)))"
 
     @classmethod
     def setUpClass(cls):
         cls.locations = json.loads((Path(fetch_history.REPO_ROOT) / "locations.json").read_text(encoding="utf-8"))
         cls.boundaries = fetch_history.load_boundaries(cls.locations)
 
-    def run_process(self, directory, joint_response, *keys, full=True):
-        """Run process for the given locations. Only the request for the joint bodies has a result."""
+    def run_process(self, directory, other_response, *keys, full=True):
+        """Run process for the given locations. Only the request for the other bodies has a result."""
         urls = []
 
         def respond(request, timeout):
             url = unquote(request.full_url)
             urls.append(url)
-            return Response(joint_response if "regionaal samenwerkingsorgaan" in url else EMPTY_RESPONSE)
+            return Response(other_response if OTHER_BODIES_QUERY in url else EMPTY_RESPONSE)
 
         args = SimpleNamespace(
             year=2026, month=11, municipality=None, history_dir=directory, full=full,
@@ -545,34 +556,94 @@ class JointBodyTests(unittest.TestCase):
         with patch("fetch_history.load_boundaries", return_value=self.boundaries), \
                 patch("fetch_history.urlopen", side_effect=respond), redirect_stdout(io.StringIO()):
             result = fetch_history.process(args, {key: self.locations[key] for key in keys}, Mock())
-        return result, [url for url in urls if "regionaal samenwerkingsorgaan" in url]
+        return result, [url for url in urls if OTHER_BODIES_QUERY in url]
 
     @staticmethod
     def read(directory, name):
         return json.loads((Path(directory) / "2026" / f"{name}-2026-11.json").read_text(encoding="utf-8"))["publications"]
 
     def test_name_is_below_the_description(self):
-        pubs, _, _ = fetch_history.parse_publications(response_of(joint_body_record(1, [self.AMSTERDAM])), "2026-11-01", set())
+        pubs, _, _ = fetch_history.parse_publications(response_of(other_body_record(1, [self.AMSTERDAM])), "2026-11-01", set())
         self.assertEqual(pubs[0]["title"], "Vergunning 1")
         self.assertEqual(pubs[0]["description"], "Vergunning 1\nDit is een publicatie van Vervoerregio Amsterdam.")
 
-    def test_national_bodies_are_handled_as_a_joint_body_but_other_services_are_not(self):
+    def test_every_other_body_is_named_but_not_a_government_with_its_own_files(self):
         # Years ago Rijkswaterstaat was sometimes published as a ministry.
         for creator, organisation, suffix in (
-            ("Rijkswaterstaat", "dienst en agentschap", "\nDit is een publicatie van Rijkswaterstaat."),
-            ("Rijkswaterstaat", "ministerie", "\nDit is een publicatie van Rijkswaterstaat."),
-            ("Inspectie Leefomgeving en Transport", "dienst en agentschap", "\nDit is een publicatie van de Inspectie Leefomgeving en Transport."),
+            ("Rijkswaterstaat", "dienst en agentschap", "Rijkswaterstaat"),
+            ("Rijkswaterstaat", "ministerie", "Rijkswaterstaat"),
+            ("Inspectie Leefomgeving en Transport", "dienst en agentschap", "de Inspectie Leefomgeving en Transport"),
+            ("Ministerie van Onderwijs, Cultuur en Wetenschap", "ministerie", "het Ministerie van Onderwijs, Cultuur en Wetenschap"),
+            ("Ministerie van Defensie", "Ministerie", "het Ministerie van Defensie"),
+            ("Rijksdienst voor Ondernemend Nederland", "dienst en agentschap", "de Rijksdienst voor Ondernemend Nederland"),
             (
-                "Ministerie van Onderwijs, Cultuur en Wetenschap", "ministerie",
-                "\nDit is een publicatie van het Ministerie van Onderwijs, Cultuur en Wetenschap.",
+                "Autoriteit Nucleaire Veiligheid en Stralingsbescherming", "zelfstandig bestuursorgaan",
+                "de Autoriteit Nucleaire Veiligheid en Stralingsbescherming",
             ),
-            ("Rijksdienst voor Ondernemend Nederland", "dienst en agentschap", ""),
-            ("Ministerie van Defensie", "ministerie", ""),
+            ("TenneT", "nieuwe soort", "TenneT"),
+            ("Amsterdam", "gemeente", None),
+            ("Amsterdam", "deelgemeente", None),
+            ("Utrecht", "provincie", None),
+            ("Limburg", "Waterschap", None),
         ):
             with self.subTest(creator=creator, organisation=organisation):
-                record = joint_body_record(1, [self.AMSTERDAM], creator, organisation=organisation)
+                record = other_body_record(1, [self.AMSTERDAM], creator, organisation=organisation)
                 pubs, _, _ = fetch_history.parse_publications(response_of(record), "2026-11-01", set())
-                self.assertEqual(pubs[0]["description"], f"Vergunning 1{suffix}")
+                expected = f"Vergunning 1\nDit is een publicatie van {suffix}." if suffix else "Vergunning 1"
+                self.assertEqual(pubs[0]["description"], expected)
+
+    def split(self, *records):
+        """Return {title: (province, location)} of the publications that have a location."""
+        pubs, _, _ = fetch_history.parse_publications(response_of(*records), "2026-11-01", set())
+        by_province = fetch_history.split_by_province(pubs, self.boundaries)
+        return {pub["title"]: (province, pub["location"]) for province, pubs in by_province.items() for pub in pubs}
+
+    def test_only_a_town_gives_the_center_of_its_municipality(self):
+        oldambt, roosendaal = (
+            f"{self.locations[key]['center']['lat']} {self.locations[key]['center']['lng']}" for key in ("Oldambt", "Roosendaal")
+        )
+        self.assertEqual(
+            self.split(
+                other_body_record(1, [], towns=[self.WINSCHOTEN]),
+                other_body_record(2, [], towns=[self.WINSCHOTEN, self.SCHEEMDA]),
+                other_body_record(3, [], towns=[self.WINSCHOTEN, self.ROOSENDAAL, self.SCHEEMDA]),
+                other_body_record(4, [self.AMSTERDAM], towns=[self.WINSCHOTEN]),
+                other_body_record(5, [], towns=["MULTIPOLYGON(((onleesbaar)))"]),
+                other_body_record(6, [], towns=["MULTIPOLYGON EMPTY"]),
+            ),
+            {
+                "Vergunning 1": ("Provincie Groningen", [oldambt]),
+                "Vergunning 2": ("Provincie Groningen", [oldambt]),
+                "Vergunning 3": ("Provincie Groningen", [oldambt, roosendaal]),
+                "Vergunning 4": ("Provincie Noord-Holland", [self.AMSTERDAM]),
+            },
+        )
+
+    def test_town_of_a_municipality_itself_is_still_ignored(self):
+        record = other_body_record(1, [], "Oldambt", organisation="gemeente", towns=[self.WINSCHOTEN])
+        pubs, _, _ = fetch_history.parse_publications(response_of(record), "2026-11-01", set())
+        self.assertEqual((pubs[0]["location"], pubs[0]["towns"]), ([], []))
+
+    def test_point_of_a_town_is_inside_an_irregular_outline(self):
+        # Shaped like a U that opens to the west: the middle of the outline is outside.
+        outline = "MULTIPOLYGON(((90000 393000,94000 393000,94000 397000,90000 397000,90000 396000,93000 396000,93000 394000,90000 394000,90000 393000)))"
+        lat, lng = (float(part) for part in fetch_history.get_town_point(outline).split())
+        expected = fetch_history.convert_rijksdriehoek(93500, 395000.01)
+        self.assertAlmostEqual(lat, float(expected[0]), places=6)
+        self.assertAlmostEqual(lng, float(expected[1]), places=6)
+
+    def test_summary_names_the_bodies_with_a_location(self):
+        pubs, _, _ = fetch_history.parse_publications(
+            response_of(
+                other_body_record(1, [self.AMSTERDAM]), other_body_record(2, []),
+                other_body_record(3, [], "Ministerie van Defensie", organisation="ministerie"),
+            ),
+            "2026-11-01", set(),
+        )
+        self.assertEqual(
+            fetch_history.summarize_bodies(pubs, fetch_history.split_by_province(pubs, self.boundaries)),
+            ["Vervoerregio Amsterdam: 1 of 2", "1 bodies without any location: 0 of 1"],
+        )
 
     def test_every_municipality_has_a_boundary(self):
         self.assertEqual(len(self.boundaries), sum(data["type"] == "gemeente" for data in self.locations.values()))
@@ -592,11 +663,11 @@ class JointBodyTests(unittest.TestCase):
 
     def test_one_request_for_all_provinces_and_every_publication_in_one_file(self):
         response = response_of(
-            joint_body_record(1, [self.AMSTERDAM]),
-            joint_body_record(2, [self.ROTTERDAM], "Metropoolregio Rotterdam Den Haag"),
-            joint_body_record(3, []),
-            joint_body_record(4, [self.AMSTERDAM, self.HOORN, self.ROTTERDAM]),
-            joint_body_record(5, [self.ROTTERDAM], "Rijkswaterstaat", organisation="dienst en agentschap"),
+            other_body_record(1, [self.AMSTERDAM]),
+            other_body_record(2, [self.ROTTERDAM], "Metropoolregio Rotterdam Den Haag"),
+            other_body_record(3, []),
+            other_body_record(4, [self.AMSTERDAM, self.HOORN, self.ROTTERDAM]),
+            other_body_record(5, [self.ROTTERDAM], "Rijkswaterstaat", organisation="dienst en agentschap"),
         )
         with tempfile.TemporaryDirectory() as directory:
             (_, _, _, failed), urls = self.run_process(
@@ -608,8 +679,12 @@ class JointBodyTests(unittest.TestCase):
             }
         self.assertEqual(failed, [])
         self.assertEqual(len(urls), 1)
-        names = " OR ".join(f'dt.creator=="{name}"' for name in fetch_history.NATIONAL_BODIES)
-        self.assertIn(f' AND (w.organisatietype=="regionaal samenwerkingsorgaan" OR {names}) sortBy ', urls[0])
+        self.assertIn(
+            ' AND (c.product-area==officielepublicaties NOT w.organisatietype any "gemeente deelgemeente" '
+            'NOT w.organisatietype==provincie NOT w.organisatietype==waterschap NOT w.organisatietype=="staten generaal" '
+            'NOT w.organisatietype=="rechterlijke macht" NOT w.organisatietype=="openbaar lichaam voor bedrijf en beroep") sortBy ',
+            urls[0],
+        )
         self.assertEqual(titles, {
             "provincie-noord-holland": ["Vergunning 1", "Vergunning 4"], "provincie-zuid-holland": ["Vergunning 2", "Vergunning 5"], "amsterdam": [],
         })
@@ -629,7 +704,7 @@ class JointBodyTests(unittest.TestCase):
 
     def test_missing_boundary_fails_instead_of_losing_publications(self):
         with patch.object(fetch_history, "REPO_ROOT", tempfile.gettempdir()), redirect_stdout(io.StringIO()):
-            self.assertEqual(fetch_history.fetch_joint_bodies(self.locations, "2026-11-01", "2026-11-30", Mock(), set()), ({}, False))
+            self.assertEqual(fetch_history.fetch_other_bodies(self.locations, "2026-11-01", "2026-11-30", Mock(), set()), ({}, False))
 
     def test_resumes_from_the_province_that_is_the_furthest_behind(self):
         existing = {"urlDoc": "", "urlApi": "", "type": "vergunning", "title": "Bestaand", "description": "", "location": []}
@@ -640,9 +715,9 @@ class JointBodyTests(unittest.TestCase):
                 content = fetch_history.render([{"date": f"2026-11-{day}T00:00:00.000Z", **existing}])
                 (folder / f"{name}-2026-11.json").write_text(content, encoding="utf-8")
             response = response_of(
-                joint_body_record(1, [self.AMSTERDAM], day="2026-11-12"),
-                joint_body_record(2, [self.AMSTERDAM], day="2026-11-21"),
-                joint_body_record(3, [self.ROTTERDAM], day="2026-11-12"),
+                other_body_record(1, [self.AMSTERDAM], day="2026-11-12"),
+                other_body_record(2, [self.AMSTERDAM], day="2026-11-21"),
+                other_body_record(3, [self.ROTTERDAM], day="2026-11-12"),
             )
             _, urls = self.run_process(directory, response, "Provincie Noord-Holland", "Provincie Zuid-Holland", full=False)
             north, south = (

@@ -455,6 +455,41 @@ test("landelijk orgaan: als een samenwerkingsverband, maar een andere dienst nie
     );
 });
 
+test("woonplaats van een ander orgaan: in het midden van de gemeente, als er niets preciezers is", () => {
+    const { province, waterBoards } = allLocations.Oldambt;
+    openMunicipality("Oldambt", "oldambt");
+    appState.sources = ["Oldambt", province, ...waterBoards];
+    const nuclearAuthority = "Autoriteit Nucleaire Veiligheid en Stralingsbescherming";
+    const createTown = (west, south) => {
+        const [east, north] = [west + 2000, south + 2000];
+        const geometrie = `MULTIPOLYGON(((${west} ${south},${east} ${south},${east} ${north},${west} ${north},${west} ${south})))`;
+        return { "Woonplaats": { geometrie } };
+    };
+    const winschoten = createTown(264000, 574000);
+    const roosendaal = createTown(90000, 393000);
+    const createBodyRecord = (url, organisationType, creator, gebiedsmarkering) =>
+        createRecord({ "owmskern": { creator }, "tpmeta": { "organisatietype": { "$": organisationType }, gebiedsmarkering } }, url);
+    const publications = load(
+        createBodyRecord("one", "zelfstandig bestuursorgaan", nuclearAuthority, winschoten),
+        createBodyRecord("two towns", "regionaal samenwerkingsorgaan", "Groningen Seaports", [roosendaal, winschoten]),
+        createBodyRecord("more precise", "zelfstandig bestuursorgaan", nuclearAuthority, [winschoten, { "Punt": { "locatiepunt": "53.15 7.04" } }]),
+        createBodyRecord("elsewhere", "zelfstandig bestuursorgaan", nuclearAuthority, roosendaal),
+        createBodyRecord("unusable", "zelfstandig bestuursorgaan", nuclearAuthority, { "Woonplaats": { "geometrie": "MULTIPOLYGON EMPTY" } }),
+        createBodyRecord("municipality", "gemeente", "Oldambt", winschoten)
+    );
+    const { center } = allLocations.Oldambt;
+    const locations = Object.fromEntries(publications.map((item) => [item.urlDoc, item.location]));
+    assert.deepEqual(locations, {
+        "one": [`${center.lat} ${center.lng}`],
+        "two towns": [`${center.lat} ${center.lng}`],
+        "more precise": ["53.15 7.04"],
+        "municipality": []
+    });
+    const publication = publications.find((item) => item.urlDoc === "one");
+    assert.equal(publication.source, province);
+    assert.equal(publication.description, `Omschrijving\nDit is een publicatie van de ${nuclearAuthority}.`);
+});
+
 /**
  * Open a municipality with its real boundary.
  * @param {string} municipality Key in locations.json.

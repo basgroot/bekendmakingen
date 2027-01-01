@@ -136,12 +136,14 @@ window.initMap = async function initMap() {
     // publications are part of those of the province in which they are located.
     const JOINT_BODY_TYPE = "regionaal samenwerkingsorgaan";
     // National bodies that often publish with a location, and how to refer to them. Handled as joint bodies as well.
-    // Selected by name, because their types also have many bodies without anything for a map.
+    // Selected by name, because their types also have many bodies without anything for a map. The import does
+    // request all of those (OTHER_BODIES in scripts/fetch_history.py), so the rare ones come from the history files.
     const NATIONAL_BODIES = {
         "Rijkswaterstaat": "Rijkswaterstaat",
         "Inspectie Leefomgeving en Transport": "de Inspectie Leefomgeving en Transport",
         "Ministerie van Infrastructuur en Waterstaat": "het Ministerie van Infrastructuur en Waterstaat",
-        "Ministerie van Onderwijs, Cultuur en Wetenschap": "het Ministerie van Onderwijs, Cultuur en Wetenschap"
+        "Ministerie van Onderwijs, Cultuur en Wetenschap": "het Ministerie van Onderwijs, Cultuur en Wetenschap",
+        "Autoriteit Nucleaire Veiligheid en Stralingsbescherming": "de Autoriteit Nucleaire Veiligheid en Stralingsbescherming"
     };
     let originToMunicipalityCache = null;
 
@@ -3489,6 +3491,61 @@ window.initMap = async function initMap() {
         }
 
         /**
+         * Convert a legacy Rijksdriehoek (RD / EPSG:28992) coordinate pair to WGS84 lat/lng. Reference implementation from
+         * https://thomasv.nl/2019/02/rijksdriehoek-coordinates-to-wgs84/
+         * @param {number} x RD easting in metres.
+         * @param {number} y RD northing in metres.
+         * @returns {!object} Object with numeric "lat" and "lng".
+         */
+        function convertRijksdriehoekToLatLng(x, y) {
+            // The city "Amersfoort" is used as reference "Rijksdriehoek" coordinate.
+            const referenceRdX = 155000;
+            const referenceRdY = 463000;
+            const dX = (x - referenceRdX) * Math.pow(10, -5);
+            const dY = (y - referenceRdY) * Math.pow(10, -5);
+            const sumN =
+                3235.65389 * dY +
+                -32.58297 * Math.pow(dX, 2) +
+                -0.2475 * Math.pow(dY, 2) +
+                -0.84978 * Math.pow(dX, 2) * dY +
+                -0.0655 * Math.pow(dY, 3) +
+                -0.01709 * Math.pow(dX, 2) * Math.pow(dY, 2) +
+                -0.00738 * dX +
+                0.0053 * Math.pow(dX, 4) +
+                -0.00039 * Math.pow(dX, 2) * Math.pow(dY, 3) +
+                0.00033 * Math.pow(dX, 4) * dY +
+                -0.00012 * dX * dY;
+            const sumE =
+                5260.52916 * dX +
+                105.94684 * dX * dY +
+                2.45656 * dX * Math.pow(dY, 2) +
+                -0.81885 * Math.pow(dX, 3) +
+                0.05594 * dX * Math.pow(dY, 3) +
+                -0.05607 * Math.pow(dX, 3) * dY +
+                0.01199 * dY +
+                -0.00256 * Math.pow(dX, 3) * Math.pow(dY, 2) +
+                0.00128 * dX * Math.pow(dY, 4) +
+                0.00022 * Math.pow(dY, 2) +
+                -0.00022 * Math.pow(dX, 2) +
+                0.00026 * Math.pow(dX, 5);
+            // The city "Amersfoort" is used as reference "WGS84" coordinate.
+            const referenceWgs84X = 52.15517;
+            const referenceWgs84Y = 5.387206;
+            const latitude = referenceWgs84X + sumN / 3600;
+            const longitude = referenceWgs84Y + sumE / 3600;
+            // Input
+            // x = 122202
+            // y = 487250
+            //
+            // Result
+            // "52.372143838117, 4.90559760435224"
+            return {
+                "lat": latitude,
+                "lng": longitude
+            };
+        }
+
+        /**
          * Parse a gebiedsmarkering (area marker) in any of its historical formats (POINT / LINESTRING / POLYGON / legacy Rijksdriehoek) and append the resulting "lat lng" strings to the provided list.
          * @param {!Array<string>} list Mutable target list receiving "lat lng" coordinate strings.
          * @param {*} gebiedsmarkering Area marker structure from the SRU record; may be a string, object, or array of either.
@@ -3511,61 +3568,6 @@ window.initMap = async function initMap() {
                 } else {
                     list.push(coordinate);
                 }
-            }
-
-            /**
-             * Convert a legacy Rijksdriehoek (RD / EPSG:28992) coordinate pair to WGS84 lat/lng. Reference implementation from
-             * https://thomasv.nl/2019/02/rijksdriehoek-coordinates-to-wgs84/
-             * @param {number} x RD easting in metres.
-             * @param {number} y RD northing in metres.
-             * @returns {!object} Object with numeric "lat" and "lng".
-             */
-            function convertRijksdriehoekToLatLng(x, y) {
-                // The city "Amersfoort" is used as reference "Rijksdriehoek" coordinate.
-                const referenceRdX = 155000;
-                const referenceRdY = 463000;
-                const dX = (x - referenceRdX) * Math.pow(10, -5);
-                const dY = (y - referenceRdY) * Math.pow(10, -5);
-                const sumN =
-                    3235.65389 * dY +
-                    -32.58297 * Math.pow(dX, 2) +
-                    -0.2475 * Math.pow(dY, 2) +
-                    -0.84978 * Math.pow(dX, 2) * dY +
-                    -0.0655 * Math.pow(dY, 3) +
-                    -0.01709 * Math.pow(dX, 2) * Math.pow(dY, 2) +
-                    -0.00738 * dX +
-                    0.0053 * Math.pow(dX, 4) +
-                    -0.00039 * Math.pow(dX, 2) * Math.pow(dY, 3) +
-                    0.00033 * Math.pow(dX, 4) * dY +
-                    -0.00012 * dX * dY;
-                const sumE =
-                    5260.52916 * dX +
-                    105.94684 * dX * dY +
-                    2.45656 * dX * Math.pow(dY, 2) +
-                    -0.81885 * Math.pow(dX, 3) +
-                    0.05594 * dX * Math.pow(dY, 3) +
-                    -0.05607 * Math.pow(dX, 3) * dY +
-                    0.01199 * dY +
-                    -0.00256 * Math.pow(dX, 3) * Math.pow(dY, 2) +
-                    0.00128 * dX * Math.pow(dY, 4) +
-                    0.00022 * Math.pow(dY, 2) +
-                    -0.00022 * Math.pow(dX, 2) +
-                    0.00026 * Math.pow(dX, 5);
-                // The city "Amersfoort" is used as reference "WGS84" coordinate.
-                const referenceWgs84X = 52.15517;
-                const referenceWgs84Y = 5.387206;
-                const latitude = referenceWgs84X + sumN / 3600;
-                const longitude = referenceWgs84Y + sumE / 3600;
-                // Input
-                // x = 122202
-                // y = 487250
-                //
-                // Result
-                // "52.372143838117, 4.90559760435224"
-                return {
-                    "lat": latitude,
-                    "lng": longitude
-                };
             }
 
             /**
@@ -3706,10 +3708,73 @@ window.initMap = async function initMap() {
                 gebiedsmarkering.hasOwnProperty("Waterschap") ||
                 gebiedsmarkering.hasOwnProperty("Provincie")
             ) {
-                // Ignore this.
+                // Ignore this. For the town of a joint body, see isTownInMunicipality.
             } else {
                 console.error("Format of gebiedsmarkering not supported: " + JSON.stringify(gebiedsmarkering, null, 4));
             }
+        }
+
+        /**
+         * Get a point in a town. It is halfway the height of the town, in the middle of its widest part. The middle
+         * of the entire outline can be outside the town: the one of Blaricum is in Eemnes. The import uses the same
+         * point, see get_town_point in scripts/fetch_history.py.
+         * @param {string} geometrie Outline as MULTIPOLYGON, in RD coordinates.
+         * @returns {!object} Object with numeric "lat" and "lng", which are NaN when the outline is unusable.
+         */
+        function getTownPoint(geometrie) {
+            const rings = (geometrie.match(/\([^()]+\)/g) ?? []).map(function (ring) {
+                return ring
+                    .slice(1, -1)
+                    .split(",")
+                    .map(function (position) {
+                        return position.trim().split(/\s+/).map(Number);
+                    });
+            });
+            const heights = rings.flat().map(function (position) {
+                return position[1];
+            });
+            // Just beside the middle, to stay clear of the points of the outline.
+            const height = (Math.min(...heights) + Math.max(...heights)) / 2 + 0.01;
+            const crossings = [];
+            rings.forEach(function (ring) {
+                ring.slice(1).forEach(function (end, index) {
+                    const start = ring[index];
+                    if (start[1] > height !== end[1] > height) {
+                        crossings.push(start[0] + ((end[0] - start[0]) * (height - start[1])) / (end[1] - start[1]));
+                    }
+                });
+            });
+            crossings.sort(function (a, b) {
+                return a - b;
+            });
+            let west = NaN;
+            let east = NaN;
+            for (let i = 0; i + 1 < crossings.length; i += 2) {
+                if (i === 0 || crossings[i + 1] - crossings[i] > east - west) {
+                    west = crossings[i];
+                    east = crossings[i + 1];
+                }
+            }
+            return convertRijksdriehoekToLatLng((west + east) / 2, height);
+        }
+
+        /**
+         * Determine whether a publication is about a town in the active municipality.
+         * @param {!object} meta originalData.meta object.
+         * @returns {boolean} False without a town, and for a province or water board, which has no boundary.
+         */
+        function isTownInMunicipality(meta) {
+            if (appState.boundary === null) {
+                return false;
+            }
+            return [meta.tpmeta?.gebiedsmarkering ?? []].flat().some(function (gebiedsmarkering) {
+                const geometrie = gebiedsmarkering.Woonplaats?.geometrie;
+                if (typeof geometrie !== "string") {
+                    return false;
+                }
+                const { lat, lng } = getTownPoint(geometrie);
+                return isInsideArea(appState.boundary, lat, lng);
+            });
         }
 
         /**
@@ -3800,7 +3865,12 @@ window.initMap = async function initMap() {
             }
             publication.source = getSource(inputRecord.recordData.gzd.originalData.meta);
             if (isFromJointBody(inputRecord.recordData.gzd.originalData.meta)) {
-                // The import adds the same line to the history files, see add_joint_body in scripts/fetch_history.py.
+                if (publication.location.length === 0 && isTownInMunicipality(inputRecord.recordData.gzd.originalData.meta)) {
+                    // Only the town is known: in the center, like a publication of the municipality itself without a location.
+                    const { center } = appState.municipalities[appState.activeMunicipality];
+                    publication.location.push(center.lat + " " + center.lng);
+                }
+                // The import adds the same line to the history files, see add_body_name in scripts/fetch_history.py.
                 const creator = getText(inputRecord.recordData.gzd.originalData.meta.owmskern?.creator);
                 publication.description += "\nDit is een publicatie van " + (NATIONAL_BODIES[creator] ?? creator) + ".";
             }

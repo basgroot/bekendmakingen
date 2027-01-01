@@ -234,7 +234,7 @@ test("gemeente, provincie en waterschappen in één verzoek, elk met een eigen b
     // The joint and national bodies come last, from the day of the province to which they belong.
     assert.match(
         url,
-        /organisatietype==waterschap\) OR \(dt\.available>=2026-11-20 AND \(w\.organisatietype=="regionaal samenwerkingsorgaan" OR dt\.creator=="Rijkswaterstaat" OR dt\.creator=="Inspectie Leefomgeving en Transport" OR dt\.creator=="Ministerie van Infrastructuur en Waterstaat" OR dt\.creator=="Ministerie van Onderwijs, Cultuur en Wetenschap"\)\)\) sortBy /
+        /organisatietype==waterschap\) OR \(dt\.available>=2026-11-20 AND \(w\.organisatietype=="regionaal samenwerkingsorgaan" OR dt\.creator=="Rijkswaterstaat" OR dt\.creator=="Inspectie Leefomgeving en Transport" OR dt\.creator=="Ministerie van Infrastructuur en Waterstaat" OR dt\.creator=="Ministerie van Onderwijs, Cultuur en Wetenschap" OR dt\.creator=="Autoriteit Nucleaire Veiligheid en Stralingsbescherming"\)\)\) sortBy /
     );
 });
 
