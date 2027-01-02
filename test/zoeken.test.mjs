@@ -14,6 +14,7 @@ const FUNCTION_NAMES = [
     "addLeadingZero",
     "addSearchResults",
     "buildCreatorClause",
+    "buildSearchClause",
     "buildSearchUrl",
     "cancelSearch",
     "completeSearchWords",
@@ -26,6 +27,7 @@ const FUNCTION_NAMES = [
     "getLicenseIdFromUrl",
     "getLocationType",
     "getPublicationKey",
+    "getSearchCompletions",
     "getSearchMarker",
     "getSearchResults",
     "getSearchStatus",
@@ -51,8 +53,11 @@ const CONSTANT_NAMES = [
     "NATIONAL_BODIES",
     "ORGANISATION_CLAUSES",
     "SEARCH_INTERVAL",
+    "SEARCH_KINDS",
+    "SEARCH_MAX_COMPLETIONS",
     "SEARCH_MIN_LENGTH",
-    "SEARCH_PAGE_SIZE"
+    "SEARCH_PAGE_SIZE",
+    "SEARCH_TERMS"
 ];
 const source = readFileSync(new URL("../map.js", import.meta.url), "utf8");
 const allLocations = JSON.parse(readFileSync(new URL("../locations.json", import.meta.url), "utf8"));
@@ -250,6 +255,43 @@ test("een half woord wordt aangevuld, en ook gezocht zoals getypt", () => {
     assert.deepEqual(getSentTerms(["prinsengr", "263"]), ["prinsengr 263", "prinsengracht 263"]);
     assert.deepEqual(getSentTerms(["prinsengracht"]), ["prinsengracht"]);
     assert.deepEqual(getSentTerms(["onbekend"]), ["onbekend"]);
+});
+
+test("een onderwerp wordt aangevuld met de vergunning, het besluit, de ontheffing of de melding", () => {
+    for (const isLast of [true, false]) {
+        assert.deepEqual(map.getSearchCompletions("woonvorming", isLast), ["woonvormingsvergunning"]);
+        assert.deepEqual(map.getSearchCompletions("onttrekking", isLast), ["onttrekkingsvergunning"]);
+        assert.deepEqual(map.getSearchCompletions("delegatie", isLast), ["delegatiebesluit"]);
+        assert.ok(map.getSearchCompletions("evenement", isLast).includes("evenementenvergunning"));
+        assert.deepEqual(map.getSearchCompletions("busmelding", isLast), ["bus-melding"]);
+    }
+});
+
+test("een half woord wordt aangevuld met een veelgebruikte term, of met de rest van de soort", () => {
+    for (const isLast of [true, false]) {
+        assert.deepEqual(map.getSearchCompletions("omgevingsverg", isLast), ["omgevingsvergunning"]);
+        assert.deepEqual(map.getSearchCompletions("kapvergunnin", isLast), ["kapvergunning"]);
+        assert.deepEqual(map.getSearchCompletions("stookvergunn", isLast), ["stookvergunning"]);
+        // The start of Overgang and Zilvergracht, and words that are complete.
+        for (const word of ["overg", "zilverg", "aangemeld", "boom", "schoolstraat", "omgevingsvergunning", "1016", "da"]) {
+            assert.deepEqual(map.getSearchCompletions(word, isLast), [], word);
+        }
+    }
+    assert.ok(map.getSearchCompletions("dakk", true).includes("dakkapel"));
+    assert.deepEqual(map.getSearchCompletions("dakk", false), []);
+    assert.ok(map.getSearchCompletions("ver", true).length <= 4);
+});
+
+test("aanvullingen gaan als alternatief mee in hetzelfde verzoek", () => {
+    const getQuery = (words) => new URL(map.buildSearchUrl(words, 1)).searchParams.get("query");
+    assert.match(getQuery(["woonvorming"]), / AND \(cql\.textAndIndexes any "woonvorming woonvormingsvergunning"\) sortBy/);
+    assert.match(
+        getQuery(["woonvorming", "prinsengracht"]),
+        / AND \(\(cql\.textAndIndexes all "prinsengracht" AND cql\.textAndIndexes any "woonvorming woonvormingsvergunning"\)\) sortBy/
+    );
+    // The street of the loaded publications and a postcode still work.
+    assert.match(getQuery(["kapvergunn", "prinsengr"]), /all "prinsengr" AND .* OR .*all "prinsengracht" AND /);
+    assert.match(getQuery(["kapvergunn", "1016", "gv"]), /all "1016 gv" AND .* OR .*all "1016gv" AND /);
 });
 
 test("een postcode wordt met en zonder spatie gevonden", () => {

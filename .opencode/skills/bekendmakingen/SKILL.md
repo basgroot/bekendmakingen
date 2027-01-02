@@ -455,13 +455,11 @@ From 3 characters (`SEARCH_MIN_LENGTH`):
 
 The list shows 10 publications (`SEARCH_PAGE_SIZE`). "Toon meer" adds the next 10 (`loadMoreSearchResults`).
 
-The API ignores case but only finds **whole words**: `prinsengr` and `prinsengr*` find nothing. So `completeSearchWords` completes a word with the most used word in the loaded titles, and the text as typed is searched as well. Postcodes are searched with and without a space. `getSearchWords` drops everything that has a meaning in CQL.
+The API ignores case but only finds **whole words**: `prinsengr` and `prinsengr*` find nothing. So `completeSearchWords` completes a word with the most used word in the loaded titles, and the text as typed is searched as well. `getSearchCompletions` adds terms from `SEARCH_TERMS` as alternatives in the same request: the permit, decision, exemption or notification about a subject (`woonvorming` → `woonvormingsvergunning`), an unfinished kind at the end (`stookvergunn` → `stookvergunning`), and for the last word any term that starts with it. Postcodes are searched with and without a space. `getSearchWords` drops everything that has a meaning in CQL.
 
 `requestSearchResults` starts at most one request per 800 ms (`SEARCH_INTERVAL`), also for "Toon meer", and while typing only with the last input. An older request is aborted, the same words are not requested twice, and there is no retry after an error.
 
 Selecting a result opens its popup (`selectSearchResult`). A publication outside the selected period gets a temporary marker (`getSearchMarker`), without location in the center; the period stays as it is. "Kopieer link" then contains the month of the publication (`getUrlToShare`), because otherwise the link opens a map without it.
-
-The site bouwmelding.nl loads `map.min.js` and `map.min.css` from GitHub Pages in a page of its own, with another search field and without `#siteBar`: there `#siteInfoClose` is inside `#siteInfo`. Keep both pages working.
 
 ---
 
