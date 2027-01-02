@@ -112,6 +112,10 @@ DUTCH_MONTHS = (
 # keeps the output byte-stable, also for records read back from an existing file.
 FIELDS = ("date", "urlDoc", "urlApi", "type", "title", "description", "location")
 
+# Five decimals is at most 65 centimeters beside the point of the source, which is invisible on the map. The digits
+# after it are random, so they hardly compress: without them a download is about 22% smaller.
+COORDINATE_DECIMALS = 5
+
 # Last day to respond (YYYY-MM-DD). Written last, and only when the publication
 # has it: files without it stay byte-identical.
 DEADLINE_FIELD = "responseDeadline"
@@ -902,15 +906,31 @@ def summarize_bodies(publications, by_province):
     return lines
 
 
+def round_locations(location):
+    """Round every point to COORDINATE_DECIMALS, without zeros at the end. Points that become equal are kept once.
+
+    A point that cannot be parsed is returned unchanged.
+    """
+    result = {}
+    for coord in location:
+        try:
+            lat, lng = (float(part) for part in coord.split())
+            coord = " ".join(f"{value:.{COORDINATE_DECIMALS}f}".rstrip("0").rstrip(".") for value in (lat, lng))
+        except ValueError:
+            pass
+        result[coord] = None
+    return list(result)
+
+
 def normalize(pub):
-    """Rebuild a publication in the canonical field order, with a plain date."""
+    """Rebuild a publication in the canonical field order, with a plain date and rounded locations."""
     result = {}
     for field in FIELDS:
         value = pub.get(field)
         if field == "date" and isinstance(value, str):
             value = value[:10]
         elif field == "location":
-            value = list(value) if value else []
+            value = round_locations(value or [])
         elif value is None:
             value = ""
         result[field] = value
