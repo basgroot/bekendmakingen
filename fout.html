@@ -2,6 +2,7 @@
 <html lang="nl">
     <head>
         <meta charset="UTF-8" />
+        <meta name="color-scheme" content="light dark" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="robots" content="noindex" />
         <title>Er ging iets mis | Bekendmakingen op kaart</title>
@@ -144,6 +145,89 @@
                 border-top: 1px solid #ddd;
                 font-size: 13px;
                 padding: 8px 12px;
+            }
+
+            /* The dark theme follows the browser. */
+            @media (prefers-color-scheme: dark) {
+                body {
+                    color: #e4e6e9;
+                }
+
+                main {
+                    background-color: #0b1433;
+                }
+
+                .background [fill="#f3f1ec"] {
+                    fill: #1f2c49;
+                }
+
+                .background [fill="#e7e4dc"] {
+                    fill: #27365a;
+                }
+
+                .background [fill="#c5e6c0"] {
+                    fill: #1b3f45;
+                }
+
+                .background [stroke="#9cc0f9"] {
+                    stroke: #0b1433;
+                }
+
+                .background [stroke="#d5d1c7"] {
+                    stroke: #172240;
+                }
+
+                .background [stroke="#fff"] {
+                    stroke: #3a5272;
+                }
+
+                .background [stroke="#e2b04a"] {
+                    stroke: #172240;
+                }
+
+                .background [stroke="#fbdc8b"] {
+                    stroke: #4f6f94;
+                }
+
+                .infoWindow {
+                    background: #2b2f34;
+                }
+
+                .infoWindow::after {
+                    border-top-color: #2b2f34;
+                }
+
+                h1 {
+                    color: #7cc4d4;
+                }
+
+                .subtitle {
+                    color: #a5cfa8;
+                }
+
+                a {
+                    color: #8ab4f8;
+                }
+
+                input {
+                    background: #1f2226;
+                    border-color: #7d848c;
+                    color: #e8eaed;
+                }
+
+                input::placeholder {
+                    color: #a5abb2;
+                }
+
+                a:focus-visible,
+                input:focus-visible,
+                button:focus-visible {
+                    outline-color: #b98cf0;
+                }
+
+                footer {
+                    border-color: #3a3f45;
+                }
             }
         </style>
     </head>

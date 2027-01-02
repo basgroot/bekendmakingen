@@ -1,8 +1,85 @@
+/* The colors that differ between the light and the dark theme. */
+:root {
+    --border: #ddd;
+    --border-field: #767676;
+    --border-list: #eee;
+    --focus: #5a01a7;
+    --label: #000;
+    --label-halo: #fff;
+    --link: #1a73e8;
+    --map-background: #9cc0f9; /* Also in map.js */
+    --map-button: #fff;
+    --map-button-icon: #666;
+    --map-button-icon-hover: #111;
+    --placeholder: #666;
+    --publication-border: #9bc8d4;
+    --publication-heading: #2a7a8a;
+    --publication-text: #4f8053;
+    --surface: #fff;
+    --surface-hover: #ebebeb;
+    --surface-raised: #fff;
+    --text: #333;
+    --text-muted: #555;
+    --text-strong: #191919;
+    --toast: rgba(0, 0, 0, 0.75);
+}
+
+/* The dark theme follows the browser, but only on a page with <meta name="color-scheme" content="light dark" />.
+   Other sites use this file as well, on pages that are always light. See isDarkTheme in map.js. */
+@media (prefers-color-scheme: dark) {
+    :root:has(meta[name="color-scheme"]) {
+        --border: #3a3f45;
+        --border-field: #7d848c;
+        --border-list: #3f444a;
+        --focus: #b98cf0;
+        --label: #fff;
+        --label-halo: #000;
+        --link: #8ab4f8;
+        --map-background: #17263c; /* Also in map.js */
+        --map-button: #444;
+        --map-button-icon: #b3b3b3;
+        --map-button-icon-hover: #fff;
+        --placeholder: #a5abb2;
+        --publication-border: #5b8f9d;
+        --publication-heading: #7cc4d4;
+        --publication-text: #a5cfa8;
+        --surface: #1f2226;
+        --surface-hover: #3a3f45;
+        --surface-raised: #2b2f34;
+        --text: #e4e6e9;
+        --text-muted: #b4b9bf;
+        --text-strong: #e8eaed;
+        --toast: rgba(70, 75, 82, 0.95);
+    }
+
+    /* The gray of the loading indicator is part of the image */
+    :root:has(meta[name="color-scheme"]) #idLoadingIndicator {
+        filter: invert(1);
+    }
+
+    /* Google Maps keeps the info window white on a dark map */
+    :root:has(meta[name="color-scheme"]) .gm-style-iw-c,
+    :root:has(meta[name="color-scheme"]) .gm-style-iw-d,
+    :root:has(meta[name="color-scheme"]) .gm-style-iw-tc::after,
+    :root:has(meta[name="color-scheme"]) .gm-style-iw-d::-webkit-scrollbar-track,
+    :root:has(meta[name="color-scheme"]) .gm-style-iw-d::-webkit-scrollbar-track-piece {
+        background: var(--surface-raised) !important;
+    }
+
+    :root:has(meta[name="color-scheme"]) .gm-style-iw-d::-webkit-scrollbar-thumb {
+        background-color: var(--border-field) !important;
+    }
+
+    :root:has(meta[name="color-scheme"]) .gm-style-iw-chr button > span {
+        background-color: var(--text-strong) !important;
+    }
+}
+
 #map {
     width: 100%;
     flex: 1;
     min-height: 0;
-    background-color: #9cc0f9;
+    background-color: var(--map-background);
 }
 
 #idLoadingIndicator {
@@ -43,11 +120,11 @@ body {
 }
 
 h2.info_window_heading {
-    color: #2a7a8a;
+    color: var(--publication-heading);
 }
 
 .info_window_body {
-    color: #4f8053;
+    color: var(--publication-text);
 }
 
 /* The name of a joint body is on a line of its own, below the description */
@@ -56,10 +133,10 @@ h2.info_window_heading {
 }
 
 .info_window_copy_link {
-    background-color: #ffffff;
-    border: 1px solid #9bc8d4;
+    background-color: var(--surface-raised);
+    border: 1px solid var(--publication-border);
     border-radius: 3px;
-    color: #4f8053;
+    color: var(--publication-text);
     cursor: pointer;
     font-family: Roboto, Arial, sans-serif;
     font-size: 13px;
@@ -67,16 +144,16 @@ h2.info_window_heading {
 }
 
 .info_window_copy_link:hover {
-    background-color: #ebebeb;
+    background-color: var(--surface-hover);
     transition: 0.2s;
 }
 
 .controlStyle {
-    background-color: #ffffff;
-    border: 2px solid #ffffff;
+    background-color: var(--surface-raised);
+    border: 2px solid var(--surface-raised);
     border-radius: 3px;
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
-    color: rgb(25, 25, 25);
+    color: var(--text-strong);
     cursor: pointer;
     font-family: Roboto, Arial, sans-serif;
     font-size: 16px;
@@ -88,15 +165,15 @@ h2.info_window_heading {
 }
 
 .controlStyle:hover {
-    background-color: #ebebeb;
-    border: 2px solid #ebebeb;
+    background-color: var(--surface-hover);
+    border: 2px solid var(--surface-hover);
     transition: 0.4s;
 }
 
 .controlStyle:focus {
     outline-color: transparent;
     outline-style: solid;
-    box-shadow: 0 0 0 4px #5a01a7;
+    box-shadow: 0 0 0 4px var(--focus);
 }
 
 @media (forced-colors: active) {
@@ -109,11 +186,11 @@ h2.info_window_heading {
 /* The button "Mijn locatie", in the style of the round camera button of Google Maps below it */
 .locationButton {
     align-items: center;
-    background-color: #ffffff;
+    background-color: var(--map-button);
     border: 0;
     border-radius: 50%;
     box-shadow: rgba(0, 0, 0, 0.3) 0 1px 4px -1px;
-    color: #666666;
+    color: var(--map-button-icon);
     cursor: pointer;
     display: flex;
     height: 40px;
@@ -124,19 +201,19 @@ h2.info_window_heading {
 }
 
 .locationButton:hover {
-    color: #111111;
+    color: var(--map-button-icon-hover);
 }
 
 .locationButton:focus-visible {
-    outline: 3px solid #5a01a7;
+    outline: 3px solid var(--focus);
 }
 
 /* The bar below the map: information, search field and close button */
 #siteBar {
     align-items: flex-start;
-    background: #fff;
-    border-top: 1px solid #ddd;
-    color: #333;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    color: var(--text);
     display: flex;
     flex-shrink: 0;
     font-family: Roboto, Arial, sans-serif;
@@ -151,10 +228,11 @@ h2.info_window_heading {
 }
 
 #searchInput {
-    border: 1px solid #767676;
+    background: var(--surface-raised);
+    border: 1px solid var(--border-field);
     border-radius: 3px;
     box-sizing: border-box;
-    color: #191919;
+    color: var(--text-strong);
     font-family: inherit;
     font-size: 14px;
     height: 36px;
@@ -163,17 +241,17 @@ h2.info_window_heading {
 }
 
 #searchInput::placeholder {
-    color: #666;
+    color: var(--placeholder);
 }
 
 #searchInput:focus {
-    border-color: #5a01a7;
-    outline: 2px solid #5a01a7;
+    border-color: var(--focus);
+    outline: 2px solid var(--focus);
 }
 
 /* Opens upwards, on top of the map and the ad */
 #searchResults {
-    background: #fff;
+    background: var(--surface-raised);
     border-radius: 3px;
     bottom: calc(100% + 8px);
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
@@ -194,7 +272,7 @@ h2.info_window_heading {
 
 #searchList li {
     align-items: center;
-    border-bottom: 1px solid #eee;
+    border-bottom: 1px solid var(--border-list);
     cursor: pointer;
     display: flex;
     font-size: 14px;
@@ -207,11 +285,11 @@ h2.info_window_heading {
 
 #searchList li:hover,
 #searchList li[aria-selected="true"] {
-    background: #ebebeb;
+    background: var(--surface-hover);
 }
 
 #searchList li[aria-selected="true"] {
-    box-shadow: inset 3px 0 0 #5a01a7;
+    box-shadow: inset 3px 0 0 var(--focus);
 }
 
 #searchList img {
@@ -221,15 +299,15 @@ h2.info_window_heading {
 }
 
 #searchList small {
-    color: #555;
+    color: var(--text-muted);
     display: block;
     font-size: 12px;
 }
 
 #searchStatus {
-    background: #fff;
-    border-bottom: 1px solid #eee;
-    color: #555;
+    background: var(--surface-raised);
+    border-bottom: 1px solid var(--border-list);
+    color: var(--text-muted);
     font-size: 12px;
     margin: 0;
     padding: 8px 10px;
@@ -238,10 +316,10 @@ h2.info_window_heading {
 }
 
 #searchMore {
-    background: #fff;
-    border: 1px solid #1a73e8;
+    background: var(--surface-raised);
+    border: 1px solid var(--link);
     border-radius: 3px;
-    color: #1a73e8;
+    color: var(--link);
     cursor: pointer;
     font-family: inherit;
     font-size: 14px;
@@ -250,22 +328,22 @@ h2.info_window_heading {
 }
 
 #searchMore:hover {
-    background: #ebebeb;
+    background: var(--surface-hover);
 }
 
 #searchMore:focus-visible {
-    outline: 3px solid #5a01a7;
+    outline: 3px solid var(--focus);
 }
 
 /* On the page of bouwmelding.nl there is no #siteBar around it */
 #siteInfo {
-    background: #fff;
-    color: #333;
+    background: var(--surface);
+    color: var(--text);
     font-family: Roboto, Arial, sans-serif;
     font-size: 13px;
     line-height: 1.4;
     padding: 6px 12px;
-    border-top: 1px solid #ddd;
+    border-top: 1px solid var(--border);
     flex-shrink: 0;
     max-height: 50vh;
     overflow-y: auto;
@@ -288,15 +366,15 @@ h2.info_window_heading {
     padding: 0;
     border: 0;
     border-radius: 3px;
-    background: #fff;
-    color: #555;
+    background: var(--surface);
+    color: var(--text-muted);
     cursor: pointer;
     font-size: 22px;
     line-height: 32px;
 }
 
 .closeButton:hover {
-    background: #ebebeb;
+    background: var(--surface-hover);
 }
 
 #siteInfo details {
@@ -305,14 +383,14 @@ h2.info_window_heading {
 
 #siteInfo summary {
     cursor: pointer;
-    color: #1a73e8;
+    color: var(--link);
     font-size: 12px;
 }
 
 #siteInfo details p {
     margin: 6px 0;
     font-size: 12px;
-    color: #555;
+    color: var(--text-muted);
 }
 
 #siteInfo details h2 {
@@ -324,14 +402,15 @@ h2.info_window_heading {
     margin: 0 0 6px;
     padding-left: 18px;
     font-size: 12px;
-    color: #555;
+    color: var(--text-muted);
 }
 
 #siteInfo details a {
-    color: #1a73e8;
+    color: var(--link);
 }
 
 #adOverlay {
+    color-scheme: light; /* Otherwise the browser puts a white box behind the frame of an ad on a dark page */
     position: fixed;
     top: 50%;
     right: 0;
@@ -453,17 +532,18 @@ h2.info_window_heading {
 }
 
 .coatOfArms .municipalityLabel {
+    color: var(--label);
     top: 44px;
     transform: translateX(-50%);
     font-size: 14px;
     font-weight: 500;
     line-height: 15px;
     text-shadow:
-        0 0 2px #fff,
-        0 0 2px #fff,
-        0 0 3px #fff,
-        0 0 3px #fff,
-        0 0 4px #fff;
+        0 0 2px var(--label-halo),
+        0 0 2px var(--label-halo),
+        0 0 3px var(--label-halo),
+        0 0 3px var(--label-halo),
+        0 0 4px var(--label-halo);
 }
 
 .toastNotification {
@@ -471,7 +551,7 @@ h2.info_window_heading {
     bottom: 60px;
     left: 50%;
     transform: translateX(-50%);
-    background: rgba(0, 0, 0, 0.75);
+    background: var(--toast);
     color: #fff;
     padding: 8px 16px;
     border-radius: 4px;

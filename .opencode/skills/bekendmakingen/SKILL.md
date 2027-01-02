@@ -494,12 +494,25 @@ Provinces and water boards use their full key: `?in=Provincie Utrecht`, `?in=Wat
 ## Provinces and water boards on the map (`map.js`)
 
 - Every location has a marker with the icon of its type: `img/gemeente.png`, `img/provincie.png` or `img/waterschap.png` (100×122, shown at 50×61). From zoom level 10 (`COAT_OF_ARMS_MIN_ZOOM`) its coat of arms replaces that icon. `getMarkerLabel` puts "Provincie" on a line above the name of a province, and leaves out the type of a water board ("Waterschap Limburg" → "Limburg"). They are visible at every zoom level, like the municipalities.
+- There are hundreds, and creating them all at once kept a phone busy for a second while none was in view. `addMunicipalityMarkersInView` therefore runs on every `idle` and only creates those in or near the view (`MUNICIPALITY_MARKER_VIEW_MARGIN`), in chunks of `MUNICIPALITY_MARKER_CHUNK_SIZE`. `appState.municipalityMarkers` only has the created ones; the names of the others are in `municipalitiesWithoutMarker`. `hiddenMunicipality` keeps the marker of the active location hidden when it is created later.
 - From zoom level 11 they overlap no other marker; further out there is no room, and municipalities overlap each other as well. Where the `center` is too close to one, the location has a `marker` position beside it. `test/locaties.test.mjs` checks this, including the width of the labels.
 - The coats of arms are in `img/wapens/<code>.webp`: the `code` in lower case (`gm0361.webp`), at most 80×80 pixels (shown at 38, so sharp on a phone) and about 3 KB each. `updateCoatsOfArms` runs on every `idle` and only loads the ones in or just outside the view, each one once, so opening a municipality at level 16 loads next to nothing. Until an image is there, or when it is missing, the icon of the type stays (`setMunicipalityMarkerImage`). The border has the colour of the type: blue, brown or teal (`.coatOfArms` in `map.css`).
 - The coat of arms of the active location is also the favicon (`updateFavicon`), drawn on a square canvas as PNG. `favicon.ico` stays until it is loaded, and returns when it is missing.
 - Source of the coats of arms: Wikimedia Commons, public domain. Drents Overijsselse Delta, Rijn en IJssel, Scheldestromen and Zuiderzeeland have none; those show the symbol from the logo on their website. After a merger, add the file of the new municipality and delete those of the old ones: `test/locaties.test.mjs` checks that every location has exactly one.
 - They open at zoom level 11 (`initialZoomLevelRegion`) instead of 16. `getMapScale` spreads and thins out the publication markers accordingly, and the limits of `getPeriodForZoom` shift along.
 - The location of the visitor only selects a municipality (`activateClosestMunicipality`).
+
+---
+
+## Dark theme (`map.css`, `map.js`)
+
+The page follows the browser (`prefers-color-scheme`), without a setting of its own. It is only on for a page with `<meta name="color-scheme" content="light dark" />`, like `index.html`. bouwmelding.nl loads `map.min.css` and `map.min.js` from GitHub Pages too, for its home page and for the statistics pages with their own light map. Those stay light until they get this tag as well, which needs dark colors in their `site.css` first.
+
+- `map.css`: the colors that differ are variables at the top of the file. Use those for new elements.
+- `map.js`: `isDarkTheme()` has the same condition and sets `colorScheme` and `backgroundColor` of the map. Google Maps only accepts `colorScheme` when the map is created, so after switching the theme of the browser the page changes at once, and the map when reloading.
+- Google Maps keeps its info window white on a dark map, so `map.css` colors it.
+- `#adOverlay` stays `color-scheme: light`. Otherwise the browser puts a white box behind the frame of an ad.
+- `404.html` and `fout.html` have their own dark colors, because everything is in those files.
 
 ---
 

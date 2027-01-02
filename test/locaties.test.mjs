@@ -12,9 +12,12 @@ import { parse } from "espree";
 
 const FUNCTION_NAMES = [
     "activateClosestMunicipality",
+    "addMunicipalityMarker",
+    "addMunicipalityMarkersInView",
     "buildCreatorClause",
     "buildJointBodyClauses",
     "buildSourceClause",
+    "clearMarkers",
     "computeDistanceBetween",
     "createCoordinate",
     "findUniquePosition",
@@ -31,9 +34,12 @@ const FUNCTION_NAMES = [
     "getOriginToMunicipality",
     "getSources",
     "getStorageName",
+    "getViewFilter",
+    "hideActiveMunicipalityMarker",
     "limitLocations",
     "loadDataForMunicipality",
     "selectSpreadCoordinates",
+    "setMarkerVisibility",
     "setMunicipalityMarkerImage",
     "updateCoatsOfArms",
     "updateFavicon"
@@ -48,6 +54,8 @@ const CONSTANT_NAMES = [
     "MARKER_SPACING_METERS",
     "MAX_MARKERS_PER_PUBLICATION",
     "MAX_RETRIES",
+    "MUNICIPALITY_MARKER_CHUNK_SIZE",
+    "MUNICIPALITY_MARKER_VIEW_MARGIN",
     "NATIONAL_BODIES",
     "ORGANISATION_CLAUSES"
 ];
@@ -84,7 +92,8 @@ function extractSource() {
 }
 
 const appState = {};
-const browser = { URLSearchParams, "location": { "search": "" } };
+const scheduled = []; // Functions passed to setTimeout
+const browser = { URLSearchParams, "location": { "search": "" }, "setTimeout": (callback) => scheduled.push(callback) };
 const requestedUrls = [];
 const images = [];
 const drawnBoxes = [];
@@ -119,6 +128,17 @@ const cdnHost = "https://cdn";
 let originToMunicipalityCache = null;
 const updateUrlForLocation = () => {};
 const setLoadingIndicatorVisibility = () => {};
+const loadData = () => {};
+const createMarkerIcon = (src) => {
+    const icon = { src };
+    return { "classList": { "contains": () => false, "toggle": () => {} }, "getElementsByTagName": () => [icon] };
+};
+class AdvancedMarkerElement {
+    constructor(options) {
+        Object.assign(this, options);
+    }
+    addEventListener() {}
+}
 ${extractSource()}
 return { ${FUNCTION_NAMES.join(", ")} };
 })`)(
@@ -140,10 +160,14 @@ return { ${FUNCTION_NAMES.join(", ")} };
 beforeEach(() => {
     Object.assign(appState, {
         "activeMunicipality": "Hoorn",
+        "hiddenMunicipality": "",
         "initialZoomLevel": 16,
         "initialZoomLevelRegion": 11,
+        "isAddingMunicipalityMarkers": false,
         "map": {},
+        "markersArray": [],
         "municipalities": locations,
+        "municipalitiesWithoutMarker": Object.keys(locations),
         "municipalityMarkers": [],
         "occupiedPositions": new Set(),
         "requestPeriod": { "startDates": Object.fromEntries(Object.keys(locations).map((name) => [name, "2026-12-01"])) }
@@ -151,6 +175,7 @@ beforeEach(() => {
     browser.location.search = "";
     requestedUrls.length = 0;
     images.length = 0;
+    scheduled.length = 0;
     drawnBoxes.length = 0;
     Object.assign(favicon, { "href": "favicon.ico", "type": "image/x-icon" });
     appState.faviconMunicipality = null;
@@ -281,7 +306,7 @@ test("elke locatie heeft een wapen, en er zijn geen andere", () => {
 });
 
 /**
- * Create a marker of a municipality, province or water board, as in addMunicipalityMarkers.
+ * Create a marker of a municipality, province or water board, as in addMunicipalityMarker.
  * @param {string} municipalityName Key in locations.json.
  * @param {boolean} isOnMap False for the active municipality, whose marker is hidden.
  * @returns {{markerObject: object, icon: {src: string}, classes: Set<string>}} Marker, its image and its CSS classes.
@@ -376,6 +401,65 @@ test("geen wapens zolang de kaart nog niet getekend is", () => {
     appState.map.getBounds = () => undefined;
     map.updateCoatsOfArms();
     assert.equal(images.length, 0);
+});
+
+const getMarkerNames = () => appState.municipalityMarkers.map((markerObject) => markerObject.municipalityName);
+
+test("alleen locaties in of vlak bij beeld krijgen een marker, en maar één keer", () => {
+    showMap(13, "Alkmaar");
+    map.addMunicipalityMarkersInView();
+    while (scheduled.length > 0) {
+        scheduled.shift()();
+    }
+    const names = getMarkerNames();
+    assert.ok(names.includes("Alkmaar"));
+    assert.ok(names.includes("Heiloo"));
+    assert.ok(!names.includes("Maastricht"));
+    map.addMunicipalityMarkersInView();
+    assert.deepEqual(getMarkerNames(), names);
+    assert.equal(appState.municipalitiesWithoutMarker.length + names.length, Object.keys(locations).length);
+
+    showMap(13, "Maastricht");
+    map.addMunicipalityMarkersInView();
+    assert.ok(getMarkerNames().includes("Maastricht"));
+});
+
+test("uitgezoomd komen alle markers er in groepjes bij, ook als de kaart intussen beweegt", () => {
+    const bounds = { "north": 54, "south": 50, "east": 8, "west": 3 };
+    Object.assign(appState.map, { "getBounds": () => ({ "toJSON": () => bounds }), "getZoom": () => 7 });
+    map.addMunicipalityMarkersInView();
+    const chunkSize = getMarkerNames().length;
+    assert.ok(chunkSize > 0 && chunkSize <= 20, `${chunkSize} markers at once`);
+    map.addMunicipalityMarkersInView(); // The next "idle" of the map does not start a second series
+    assert.equal(getMarkerNames().length, chunkSize);
+    assert.equal(scheduled.length, 1);
+    while (scheduled.length > 0) {
+        scheduled.shift()();
+    }
+    assert.deepEqual(getMarkerNames().sort(), Object.keys(locations).sort());
+    assert.equal(images.length, 0);
+});
+
+test("zonder kaartbeeld komen er nog geen markers", () => {
+    appState.map.getBounds = () => undefined;
+    map.addMunicipalityMarkersInView();
+    assert.equal(appState.municipalityMarkers.length, 0);
+});
+
+test("de marker van de geopende gemeente blijft verborgen, ook als hij later wordt gemaakt", () => {
+    const isOnMap = (name) => appState.municipalityMarkers.find((markerObject) => markerObject.municipalityName === name).marker.map !== null;
+    appState.activeMunicipality = "Alkmaar";
+    map.hideActiveMunicipalityMarker();
+    showMap(13, "Alkmaar");
+    map.addMunicipalityMarkersInView();
+    while (scheduled.length > 0) {
+        scheduled.shift()();
+    }
+    assert.ok(!isOnMap("Alkmaar"));
+    assert.ok(isOnMap("Heiloo"));
+    map.clearMarkers("Heiloo");
+    assert.ok(isOnMap("Alkmaar"));
+    assert.ok(!isOnMap("Heiloo"));
 });
 
 /**

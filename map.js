@@ -28,8 +28,14 @@ window.initMap = async function initMap() {
         "initialZoomLevelRegion": 11,
         // The initial period to show:
         "initialPeriod": null,
-        // The marker objects of the municipalities, provinces and water boards:
+        // The marker objects of the municipalities, provinces and water boards that have been in view:
         "municipalityMarkers": [],
+        // The names of the other ones, see addMunicipalityMarkersInView:
+        "municipalitiesWithoutMarker": [],
+        // The location whose marker is hidden, or an empty string:
+        "hiddenMunicipality": "",
+        // True while the next chunk of these markers is scheduled:
+        "isAddingMunicipalityMarkers": false,
         // The location whose coat of arms is the favicon (see updateFavicon):
         "faviconMunicipality": null,
         // The locations of which publications are shown: the active one and, for a municipality, its province and water boards.
@@ -115,6 +121,10 @@ window.initMap = async function initMap() {
     const COAT_OF_ARMS_MIN_ZOOM = 10;
     // Also load the coats of arms this far outside the view (part of its size), for the markers that stick out at the edge:
     const COAT_OF_ARMS_VIEW_MARGIN = 0.1;
+    // Creating a marker takes a phone a few milliseconds, and there are hundreds. So only those in view or this far outside it are
+    // created, in chunks that are short enough to keep the map responsive:
+    const MUNICIPALITY_MARKER_CHUNK_SIZE = 15;
+    const MUNICIPALITY_MARKER_VIEW_MARGIN = 0.5;
     const FAVICON_SIZE = 64; // Pixels
     const MARKER_MERGE_SIZE_METERS = 50; // An area whose diagonal is shorter than this gets one marker in its middle: a marker icon is 35 pixels wide, which covers about 50 meters at the default zoom level of 16, so separate markers would only stack.
 
@@ -2572,39 +2582,85 @@ window.initMap = async function initMap() {
     }
 
     /**
-     * Add the markers of municipalities, provinces and water boards to the map.
+     * Get a function that tells if a municipality, province or water board is in or near the view.
+     * @param {number} margin How far outside the view still counts, as part of its size.
+     * @returns {?function(string): boolean} Function with the name as parameter, or null before the first "idle" of the map.
+     */
+    function getViewFilter(margin) {
+        const bounds = appState.map.getBounds();
+        if (!bounds) {
+            return null;
+        }
+        const { north, south, east, west } = bounds.toJSON();
+        const latMargin = (north - south) * margin;
+        const lngMargin = (east - west) * margin;
+        return function (municipalityName) {
+            const municipalityObject = appState.municipalities[municipalityName];
+            // A province or water board can have its marker beside the center, to keep it clear of the municipalities:
+            const { lat, lng } = municipalityObject.marker || municipalityObject.center;
+            return lat > south - latMargin && lat < north + latMargin && lng > west - lngMargin && lng < east + lngMargin;
+        };
+    }
+
+    /**
+     * Add the marker of a municipality, province or water board to the map.
+     * @param {string} municipalityName Key in locations.json.
      * @returns {void}
      */
-    function addMunicipalityMarkers() {
-        const municipalityNames = Object.keys(appState.municipalities);
-        municipalityNames.forEach(function (municipalityName) {
-            const municipalityObject = appState.municipalities[municipalityName];
-            const iconUrl = cdnHost + "/img/" + getLocationType(municipalityName) + ".png";
-            const marker = new AdvancedMarkerElement({
-                "map": municipalityName === appState.activeMunicipality ? null : appState.map,
-                "gmpClickable": true,
-                // A province or water board can have its marker beside the center, to keep it clear of the municipalities:
-                "position": municipalityObject.marker || municipalityObject.center,
-                "content": createMarkerIcon(iconUrl, 50, 61, getMarkerLabel(municipalityName)),
-                "title": municipalityName
-            });
-            appState.municipalityMarkers.push({
-                "municipalityName": municipalityName,
-                "marker": marker,
-                "iconUrl": iconUrl,
-                // Loaded when the marker comes into view, see updateCoatsOfArms:
-                "coatOfArms": null
-            });
-            marker.addEventListener("gmp-click", function () {
-                const municipalityComboElm = document.getElementById("idCbxMunicipality");
-                if (municipalityComboElm !== null) {
-                    municipalityComboElm.value = municipalityName;
-                }
-                appState.activeMunicipality = municipalityName;
-                loadData(true);
-            });
+    function addMunicipalityMarker(municipalityName) {
+        const municipalityObject = appState.municipalities[municipalityName];
+        const iconUrl = cdnHost + "/img/" + getLocationType(municipalityName) + ".png";
+        const marker = new AdvancedMarkerElement({
+            "map": municipalityName === appState.hiddenMunicipality ? null : appState.map,
+            "gmpClickable": true,
+            "position": municipalityObject.marker || municipalityObject.center,
+            "content": createMarkerIcon(iconUrl, 50, 61, getMarkerLabel(municipalityName)),
+            "title": municipalityName
         });
+        appState.municipalityMarkers.push({
+            "municipalityName": municipalityName,
+            "marker": marker,
+            "iconUrl": iconUrl,
+            // Loaded when the marker comes into view, see updateCoatsOfArms:
+            "coatOfArms": null
+        });
+        marker.addEventListener("gmp-click", function () {
+            const municipalityComboElm = document.getElementById("idCbxMunicipality");
+            if (municipalityComboElm !== null) {
+                municipalityComboElm.value = municipalityName;
+            }
+            appState.activeMunicipality = municipalityName;
+            loadData(true);
+        });
+    }
+
+    /**
+     * Add the markers of the municipalities, provinces and water boards that came into view, each one only once. Zoomed out
+     * that can be all of them, so they are added in chunks. Every chunk looks at the view of that moment.
+     * @returns {void}
+     */
+    function addMunicipalityMarkersInView() {
+        const isInView = getViewFilter(MUNICIPALITY_MARKER_VIEW_MARGIN);
+        if (isInView === null || appState.isAddingMunicipalityMarkers) {
+            return;
+        }
+        const names = appState.municipalitiesWithoutMarker.filter(isInView);
+        const chunk = new Set(names.slice(0, MUNICIPALITY_MARKER_CHUNK_SIZE));
+        if (chunk.size === 0) {
+            return;
+        }
+        appState.municipalitiesWithoutMarker = appState.municipalitiesWithoutMarker.filter(function (municipalityName) {
+            return !chunk.has(municipalityName);
+        });
+        chunk.forEach(addMunicipalityMarker);
         updateCoatsOfArms();
+        if (names.length > chunk.size) {
+            appState.isAddingMunicipalityMarkers = true;
+            globalThis.setTimeout(function () {
+                appState.isAddingMunicipalityMarkers = false;
+                addMunicipalityMarkersInView();
+            }, 0);
+        }
     }
 
     /**
@@ -2640,19 +2696,13 @@ window.initMap = async function initMap() {
      * @returns {void}
      */
     function updateCoatsOfArms() {
-        const bounds = appState.map.getBounds();
-        if (!bounds) {
-            return; // Before the first "idle" of the map
+        const isInView = getViewFilter(COAT_OF_ARMS_VIEW_MARGIN);
+        if (isInView === null) {
+            return;
         }
         const isZoomedIn = appState.map.getZoom() >= COAT_OF_ARMS_MIN_ZOOM;
-        const { north, south, east, west } = bounds.toJSON();
-        const latMargin = (north - south) * COAT_OF_ARMS_VIEW_MARGIN;
-        const lngMargin = (east - west) * COAT_OF_ARMS_VIEW_MARGIN;
         appState.municipalityMarkers.forEach(function (markerObject) {
-            const municipalityObject = appState.municipalities[markerObject.municipalityName];
-            const { lat, lng } = municipalityObject.marker || municipalityObject.center;
-            const isInView = lat > south - latMargin && lat < north + latMargin && lng > west - lngMargin && lng < east + lngMargin;
-            if (isZoomedIn && isInView && markerObject.coatOfArms === null && markerObject.marker.map !== null) {
+            if (isZoomedIn && markerObject.coatOfArms === null && markerObject.marker.map !== null && isInView(markerObject.municipalityName)) {
                 const image = new Image();
                 image.crossOrigin = "anonymous"; // The same as the icon of the marker, to load the file only once
                 image.addEventListener("load", function () {
@@ -3213,6 +3263,15 @@ window.initMap = async function initMap() {
     }
 
     /**
+     * Find out if the page is dark. It follows the browser, but only on a page that supports it: map.css has the same
+     * condition.
+     * @returns {boolean} True for the dark theme.
+     */
+    function isDarkTheme() {
+        return document.querySelector('meta[name="color-scheme"]') !== null && globalThis.matchMedia("(prefers-color-scheme: dark)").matches;
+    }
+
+    /**
      * Setup map.
      * @returns {void}
      */
@@ -3229,6 +3288,7 @@ window.initMap = async function initMap() {
 
         const containerElm = document.getElementById("map");
         const mapSettings = getInitialMapSettings();
+        const isDark = isDarkTheme();
         appState.loadingIndicator.id = "idLoadingIndicator";
         appState.loadingIndicator.alt = "";
         // Part of the code, so it shows at once and needs no download. Redrawn after the loader of ConnectedWizard,
@@ -3251,7 +3311,9 @@ window.initMap = async function initMap() {
         });
         // https://developers.google.com/maps/documentation/javascript/overview#MapOptions
         appState.map = new google.maps.Map(containerElm, {
-            "backgroundColor": "#9CC0F9", // https://developers.google.com/maps/documentation/javascript/reference/map#MapOptions.backgroundColor
+            "backgroundColor": isDark ? "#17263C" : "#9CC0F9", // Also in map.css. https://developers.google.com/maps/documentation/javascript/reference/map#MapOptions.backgroundColor
+            // Google Maps can't change this later: after switching the theme of the browser, the map follows when reloading.
+            "colorScheme": isDark ? google.maps.ColorScheme.DARK : google.maps.ColorScheme.LIGHT, // https://developers.google.com/maps/documentation/javascript/mapcolorscheme
             "clickableIcons": false, // https://developers.google.com/maps/documentation/javascript/reference/map#MapOptions.clickableIcons
             "center": new google.maps.LatLng(mapSettings.center.lat, mapSettings.center.lng),
             "mapTypeId": google.maps.MapTypeId.ROADMAP, // https://developers.google.com/maps/documentation/javascript/reference/map#MapTypeId
@@ -3264,7 +3326,7 @@ window.initMap = async function initMap() {
         });
         determineRequestPeriod();
         createMapsControls();
-        addMunicipalityMarkers();
+        appState.municipalitiesWithoutMarker = Object.keys(appState.municipalities);
         // Maps events: https://developers.google.com/maps/documentation/javascript/events
         appState.map.addListener("dragend", closeInfoWindow);
         appState.map.addListener("click", closeInfoWindow);
@@ -3335,6 +3397,7 @@ window.initMap = async function initMap() {
                 }
             }
             updateCoatsOfArms();
+            addMunicipalityMarkersInView();
             updateUrlForLocation(appState.map.getZoom(), appState.map.getCenter());
             console.log("Remaining items to add to the map: " + appState.delayedMarkersArray.length);
             // After delayed markers became real markers, retry deep-link.
@@ -4020,6 +4083,7 @@ window.initMap = async function initMap() {
      * @returns {void}
      */
     function hideActiveMunicipalityMarker() {
+        appState.hiddenMunicipality = appState.activeMunicipality;
         appState.municipalityMarkers.forEach(function (markerObject) {
             if (markerObject.municipalityName === appState.activeMunicipality) {
                 setMarkerVisibility(markerObject.marker, false);
@@ -5291,6 +5355,7 @@ window.initMap = async function initMap() {
             markerObject.marker.map = null;
             markerObject.marker = null;
         });
+        appState.hiddenMunicipality = municipalityToHide;
         appState.municipalityMarkers.forEach(function (markerObject) {
             setMarkerVisibility(markerObject.marker, markerObject.municipalityName !== municipalityToHide);
         });
