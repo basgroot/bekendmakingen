@@ -507,7 +507,7 @@ Provinces and water boards use their full key: `?in=Provincie Utrecht`, `?in=Wat
 
 Raw location data from the SRU API sometimes uses **RD New** (Rijksdriehoekstelsel, EPSG:28992). `map.js` contains a conversion function to transform RD coordinates to WGS84 (lat/lng) for Google Maps.
 
-History files always store coordinates in WGS84 (`"lat lng"` string format).
+History files always store coordinates in WGS84 (`"lat lng"` string format). Rounded to 5 decimals (`COORDINATE_DECIMALS`, `round_locations`), which is at most 65 centimeters.
 
 In RD x is always smaller than y. Some publications of 2014 have them swapped in the source, which puts them around Germany. `correct_swapped_coordinate` in `scripts/fetch_history.py` (and in `retrieve_history.py` of the bekendmakingen-downloader repository) swaps them back during the import. `map.js` does not: it only reads recent publications from the API, and those had no swapped coordinates (checked in December 2026).
 

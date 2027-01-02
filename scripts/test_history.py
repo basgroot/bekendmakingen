@@ -153,6 +153,36 @@ class PeriodsUpdateTests(unittest.TestCase):
         self.assertEqual(fetch_history.completed_through((2026, 12), date(2026, 11, 20)), (2026, 10))
 
 
+class RoundLocationsTests(unittest.TestCase):
+    def test_rounds_to_five_decimals_without_zeros_at_the_end(self):
+        for coordinate, expected in (
+            ("52.3883 4.6163306", "52.3883 4.61633"),
+            ("52.3883 4.6163371", "52.3883 4.61634"),  # not cut off
+            ("52.155172 5.387206", "52.15517 5.38721"),
+            ("52.000001 5", "52 5"),
+            ("50.1000049 10.2000051", "50.1 10.20001"),
+        ):
+            with self.subTest(coordinate=coordinate):
+                self.assertEqual(fetch_history.round_locations([coordinate]), [expected])
+                self.assertEqual(fetch_history.round_locations([expected]), [expected])
+
+    def test_equal_points_are_kept_once_in_the_same_order(self):
+        location = ["52.3883001 4.61633", "52.4 4.7", "52.3883002 4.616331", "52.3 4.6"]
+        self.assertEqual(fetch_history.round_locations(location), ["52.3883 4.61633", "52.4 4.7", "52.3 4.6"])
+
+    def test_unparseable_points_are_left_alone(self):
+        self.assertEqual(fetch_history.round_locations(["", "52.1", "a b"]), ["", "52.1", "a b"])
+
+    def test_only_more_decimals_is_not_a_change(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = os.path.join(directory, "hoorn-2026-12.json")
+            pub = dict.fromkeys(fetch_history.FIELDS, "x") | {"date": "2026-12-01", "location": ["52.6412345 5.0612345"]}
+            Path(path).write_text(fetch_history.render([pub]), encoding="utf-8")
+            _, existing = fetch_history.load_existing(path)
+            self.assertEqual(fetch_history.signature(existing), fetch_history.signature([fetch_history.normalize(pub)]))
+            self.assertEqual(existing[0]["location"], ["52.64123 5.06123"])
+
+
 class ValidationTests(unittest.TestCase):
     def test_workflow_staging_ignores_interrupted_write_remnants(self):
         gitignore = Path(fetch_history.__file__).resolve().parent.parent / ".gitignore"
