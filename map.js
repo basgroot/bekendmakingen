@@ -126,6 +126,34 @@ window.initMap = async function initMap() {
     const SEARCH_INTERVAL = 800; // Milliseconds between two search requests
     const SEARCH_PAGE_SIZE = 10; // Publications per request, see loadMoreSearchResults
     const SEARCH_MIN_ZOOM = 14; // Zoom in to at least this level when opening a search result
+    const SEARCH_MAX_COMPLETIONS = 4; // Per word
+    // Common words in the titles of 2024 to 2026, the most common first, see getSearchCompletions. The same list and rules
+    // are in public/zoek.js of the bouwmelding.nl repository.
+    const SEARCH_TERMS = (
+        "omgevingsvergunning aanvraag besluit vergunning kennisgeving melding woning bouwen evenementenvergunning kappen verkeersbesluit " +
+        "dakkapel beschikking ontheffing uitschrijving gehandicaptenparkeerplaats grond verordening boom bomen evenement " +
+        "exploitatievergunning dakopbouw woningen vakantieverhuur ingetrokken omgevingsplan sloopmelding asbest schuur container uitrit " +
+        "aanbouw bijgebouw verkoop appartementen kozijnen kabels markt alcoholwet kavel bodem slopen alcoholwetvergunning uitweg " +
+        "overkapping leidingen zonnepanelen subsidieregeling parkeerplaats aanwijzingsbesluit garage bestemmingsplan rectificatie " +
+        "ontwerpbesluit duiker inrit standplaatsvergunning verduurzamen nieuwbouw uitbouw brandveilig bedrijfspand steiger watervergunning " +
+        "berging gebouw geweigerd carport verhuur verkeersmaatregel houtopstand standplaats terras koningsdag loods water grondwater " +
+        "bodemenergiesysteem festival dakterras brug splitsingsvergunning horeca woonunit kermis kantoor reclame terrasvergunning " +
+        "gevelreclame monument geluid beschoeiing alcoholvergunning draagmuur verhuurvergunning omgevingsverordening beleidsregel winkel " +
+        "erker mandaatbesluit airco nokverhoging hijskraan legalisatie warmtepomp omzettingsvergunning bedrijfshal rijksmonument balkon " +
+        "restaurant oprit mantelzorgwoning kamerverhuur tuinhuis apv-vergunning maatwerkvoorschrift onttrekkingsvergunning schutting " +
+        "verlengingsbesluit parkeerverbod erfafscheiding cameratoezicht carnaval laadpaal fietspad sinterklaas intocht huisnummerbesluit " +
+        "wijzigingsbesluit veranda sportpark zwembad bestuursdwang kerk isolatie boerderij vuurwerk maatwerkbesluit muziek kerstmarkt " +
+        "geluidsontheffing ligplaatsvergunning evenementenmelding hotel aanwezigheidsvergunning serre school kinderopvang " +
+        "woonvormingsvergunning objectvergunning avondvierdaagse milieumelding collectevergunning collecte rommelmarkt snippergroen " +
+        "bouwmelding stookontheffing kunstwerk woningsplitsing optocht horecavergunning woonboot loterij glasvezel ligplaats braderie " +
+        "wijzigingsplan kapvergunning circus huisvestingsvergunning intrekkingsbesluit tiny instemmingsbesluit natuurvergunning " +
+        "loterijvergunning carbid begraafplaats molen camping speeltuin huisvestingsverordening legesverordening alcoholontheffing " +
+        "mandaatregeling gebruiksmelding milieuvergunning voorbereidingsbesluit windmolen delegatiebesluit weigeringsbesluit " +
+        "revisievergunning windturbine gereedmelding kampeerontheffing projectbesluit peilbesluit beheerplan parkeervergunning " +
+        "speeltoestel padel parkeerontheffing kapmelding bus-melding vleermuizen bouwvergunning woningvormingsvergunning camper " +
+        "schaatsbaan gedoogverklaring kamerverhuurvergunning beheerregeling standbeeld drone crossen"
+    ).split(" ");
+    const SEARCH_KINDS = ["vergunning", "besluit", "ontheffing", "melding"];
 
     const ORGANISATION_CLAUSES = {
         "gemeente": 'w.organisatietype any "gemeente deelgemeente"',
@@ -4720,6 +4748,77 @@ window.initMap = async function initMap() {
     }
 
     /**
+     * Find the words to search for as well, because the API only finds whole words:
+     * - the permit, decision, exemption or notification about a subject: "woonvorming" gives "woonvormingsvergunning";
+     * - a word with an unfinished kind at the end: "stookvergunn" gives "stookvergunning", also when it is not in SEARCH_TERMS;
+     * - terms that start with the last word, as it may be unfinished: "dakk" gives "dakkapel".
+     * Hyphens do not matter: "busmelding" gives "bus-melding".
+     * @param {string} word Word in lower case.
+     * @param {boolean} isLast True for the last word.
+     * @returns {!Array<string>} At most SEARCH_MAX_COMPLETIONS words, without the word itself.
+     */
+    function getSearchCompletions(word, isLast) {
+        const start = word.replaceAll("-", "");
+        const completions = [];
+        let canBeUnfinished = isLast && !SEARCH_TERMS.includes(word);
+        if (word.length < SEARCH_MIN_LENGTH) {
+            return [];
+        }
+        const subjects = SEARCH_KINDS.flatMap(function (kind) {
+            return [start + kind, start + "s" + kind, start + "en" + kind];
+        });
+        completions.push(
+            ...SEARCH_TERMS.filter(function (term) {
+                return subjects.includes(term.replaceAll("-", ""));
+            })
+        );
+        SEARCH_KINDS.forEach(function (kind) {
+            for (let length = kind.length - 1; length >= 4; length -= 1) {
+                if (start.length >= length + 3 && word.endsWith(kind.slice(0, length))) {
+                    canBeUnfinished = true;
+                    // Four letters can be something else: "overg" is the start of "overgang".
+                    if (length > 4) {
+                        completions.push(word.slice(0, -length) + kind);
+                    }
+                }
+            }
+        });
+        completions.push(
+            ...SEARCH_TERMS.filter(function (term) {
+                const plainTerm = term.replaceAll("-", "");
+                return canBeUnfinished ? plainTerm.startsWith(start) : plainTerm === start;
+            })
+        );
+        return [...new Set(completions)]
+            .filter(function (completion) {
+                return completion !== word;
+            })
+            .slice(0, SEARCH_MAX_COMPLETIONS);
+    }
+
+    /**
+     * Build the clause that finds the publications with all words, or with one of the completions instead of a word.
+     * @param {!Array<string>} words Words.
+     * @returns {string} CQL.
+     */
+    function buildSearchClause(words) {
+        const singleWords = [];
+        const clauses = [];
+        words.forEach(function (word, index) {
+            const completions = getSearchCompletions(word, index === words.length - 1);
+            if (completions.length === 0) {
+                singleWords.push(word);
+            } else {
+                clauses.push('cql.textAndIndexes any "' + [word, ...completions].join(" ") + '"');
+            }
+        });
+        if (singleWords.length > 0) {
+            clauses.unshift('cql.textAndIndexes all "' + singleWords.join(" ") + '"');
+        }
+        return clauses.length === 1 ? clauses[0] : "(" + clauses.join(" AND ") + ")";
+    }
+
+    /**
      * Build the URL that searches the whole archive of the active location, newest first.
      * @param {!Array<string>} words Words that must all be present, somewhere in the text.
      * @param {number} startRecord Number of the first record.
@@ -4734,7 +4833,7 @@ window.initMap = async function initMap() {
             terms.add(term.replace(/\b(\d{4})([a-z]{2})\b/g, "$1 $2"));
         });
         const clauses = [...terms].map(function (term) {
-            return 'cql.textAndIndexes all "' + term + '"';
+            return buildSearchClause(term.split(" "));
         });
         return (
             "https://repository.overheid.nl/sru?query=c.product-area==officielepublicaties%20AND%20" +
